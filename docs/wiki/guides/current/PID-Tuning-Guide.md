@@ -95,7 +95,7 @@ voltage chart vs remaining capacity.
 
 # PID
 
-![PID animation](https://github.com/bw1129/PIDtoolbox/raw/master/images/PID_Compensation_Animated.gif)
+![Animation of a PID controller bringing a process to its setpoint as the P, I and D gains are raised in turn](/img/pid-compensation-animated.gif)
 
 - **P** = The Present (proportional)
 - **I** = The Past (integral)
@@ -700,7 +700,7 @@ D-term always works against P-term:
 
 ## PID Toolbox
 
-https://github.com/bw1129/PIDtoolbox/wiki/PIDtoolbox-user-guide
+[PIDtoolbox](https://pidtoolbox.com) analyses Blackbox logs in the browser, with step response, noise spectra and filter and PID simulators.
 
 PID-error = Setpoint - Gyro
 
