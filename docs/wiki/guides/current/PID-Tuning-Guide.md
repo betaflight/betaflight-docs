@@ -591,9 +591,6 @@ never get up to 100% Throttle
 
 ## Blackbox Viewer
 
-Use UAV-Tech's JSON File to have the most important views available
-https://drive.google.com/drive/folders/1hWgcADCI3Aa4XLUiGsGQbPHxdkE94taP
-
 1. Holistic Flight performance
 2. PID Operations
 3. Prop wash eval. \*
