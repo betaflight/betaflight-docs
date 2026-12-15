@@ -144,23 +144,23 @@ Depending on the device some shortcut keys are also supported. For example keepi
 
 #### List of confirmed compatible cameras
 
-| Series | Camera | Compatible |
-| --- | --- | --- |
-| Swift | Swift 2 | Yes |
-| Swift | Micro Swift 2 | Yes |
-| Swift | Swift 2 Rotor Riot | Yes |
-| Swift | Micro Swift | Yes |
-| Swift | Swift Mini 2 | Yes |
-| Swift | Swift Mini | Yes |
-| Eagle | Micro Eagle | Yes |
-| Eagle | Eagle 2 Pro | Yes |
-| Eagle | Night Eagle 2 | Yes |
-| Eagle | Eagle 2 | Yes |
-| Eagle | Eagle | No |
-| Sparrow | Sparrow | Yes |
-| Sparrow | Micro Sparrow | Yes |
-| Owl | Owl 2 | Yes |
-| Owl | Owl | No |
-| Sky | SKYPLUS | Yes |
-| Sky | SKY | Yes |
-| Nano | Nano | No |
+| Series  | Camera             | Compatible |
+| ------- | ------------------ | ---------- |
+| Swift   | Swift 2            | Yes        |
+| Swift   | Micro Swift 2      | Yes        |
+| Swift   | Swift 2 Rotor Riot | Yes        |
+| Swift   | Micro Swift        | Yes        |
+| Swift   | Swift Mini 2       | Yes        |
+| Swift   | Swift Mini         | Yes        |
+| Eagle   | Micro Eagle        | Yes        |
+| Eagle   | Eagle 2 Pro        | Yes        |
+| Eagle   | Night Eagle 2      | Yes        |
+| Eagle   | Eagle 2            | Yes        |
+| Eagle   | Eagle              | No         |
+| Sparrow | Sparrow            | Yes        |
+| Sparrow | Micro Sparrow      | Yes        |
+| Owl     | Owl 2              | Yes        |
+| Owl     | Owl                | No         |
+| Sky     | SKYPLUS            | Yes        |
+| Sky     | SKY                | Yes        |
+| Nano    | Nano               | No         |
