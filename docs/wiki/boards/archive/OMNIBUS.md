@@ -40,7 +40,7 @@ For maximum ease of use, the OmnibusF3 has an onboard voltage regulator that can
 
 Available here: http://shop.myairbot.com/index.php/flight-control/cleanflight-baseflight/omnibusv11.html
 
-#### Distributors
+### Distributors
 
 - http://www.readytoflyquads.com/
 
@@ -76,7 +76,7 @@ _(add FAQs, known issues and workarounds specifically related to this board. ple
 
 _format is reporter [name], (status): issue contents_
 
-#### REMAP SERVOS AIRPLANE / FLYING WING
+### REMAP SERVOS AIRPLANE / FLYING WING
 
 You will need to remap the pins currently assigned from the motors to servos in the CLI to get servo functionality!!!
 

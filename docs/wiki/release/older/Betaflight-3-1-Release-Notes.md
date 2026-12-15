@@ -122,7 +122,7 @@ Link to Release: https://github.com/betaflight/betaflight/releases/tag/v3.1.5
 - Fix Tramp display issue for Raceband Channel 7 (was showing F8)
 - Decouple min_throttle and max_throttle from altitude hold
 
-#### Known Bugs/Issues::
+### Known Bugs/Issues::
  - limit of 6 aux channels. Scheduled to be fixed in next release on 1 March 2017.
  - 1 softserial is enough. But in 3.1.6 you will be able to assign it manually through resource command.
 Also it will not be required to short TX and RX anymore for smartport on softserial.
@@ -157,7 +157,7 @@ Ok here this one should be the last one. Lets move to 3.2 now!
 I know they still maybe be some target related issues, but there is not much to do about.
 Soon there will be a list of targets divided in 2 categories. There will be a list of FULLY supported FC's where devs spend time to make it all work and there will be the list of best effort supported targets there from those we don't own or where the manufacturers don't provide enough support for it. That doesn't mean that targets will get removed, just less guaranteed support of features ! So if someone reports dshot or blackbox not working on targets he or she will have to complain to the actual shop where they got it from.
 
-##### Note: Throttle expo works as regular expo now without even throttle mid involved.
+### Note: Throttle expo works as regular expo now without even throttle mid involved.
 This is actually a temporary situation until custom throttle curve is finished (expected in 3.2).
 The reason for current temporary situation is because this part of code was mixing min_throttle into throttle value.
 Maybe its best to not use it for now.
@@ -165,7 +165,7 @@ Maybe its best to not use it for now.
 ## Betaflight 3.1.1 - Maintenance Release
 Link to Release: https://github.com/betaflight/betaflight/releases/tag/v3.1.1
 
-#### New:
+### New:
 - Resource remapping command doesn't require to set it to NONE first. (you can paste your diff output now) @blckmn
 - Added KISSCC target @borisbstyle @ronlix
 - Added more OSD configurable features and warnings @jflyper @DanNixon
@@ -173,7 +173,7 @@ Link to Release: https://github.com/betaflight/betaflight/releases/tag/v3.1.1
 - Added Blackbox to CMS @DanNixon
 - Added VTX config over MSP @raphaelcoeffic
 
-#### Fixed:
+### Fixed:
 - Improved Iterm windup handling @borisbstyle @martinbudden
 - Fixed "diff" output for few OSD parameters @DanNixon
 - Simplified cli on F1 and F3 targets for more flash space @mikeller
@@ -260,11 +260,11 @@ There is no check for the D Term Notch Filter to ensure that the cutoff frequenc
 
 - Some are reporting issue with copter shaking or oscillating with BB logging directly to and SD card. This is in [Github Issue #2631](https://github.com/betaflight/betaflight/issues/2631).
 
-##### Note: With v3.1 and later, servos must be configured manually by resource cli command.Do NOT use  CHANNEL_FORWARDING. It does something really nasty.
+#### Note: With v3.1 and later, servos must be configured manually by resource cli command.Do NOT use  CHANNEL_FORWARDING. It does something really nasty.
 [See Teralift's post here](https://www.rcgroups.com/forums/showpost.php?p=36792606&postcount=44331)
 [Servo mapping on a Naze32 to use Servo_tilt by TeraLift](https://www.rcgroups.com/forums/showpost.php?p=36821753&postcount=44612)
 
-##### Notes from Boris:
+#### Notes from Boris:
 DSHOT1200 does work now but only on kiss24 that I know.
 We decided to add a lot of new stuff available from cli for testing purposes and try to only add proven things in the configurator.
 

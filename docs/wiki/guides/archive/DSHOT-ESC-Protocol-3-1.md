@@ -25,7 +25,7 @@ https://github.com/betaflight/betaflight/issues?q=is%3Aissue+is%3Aclosed+sort%3A
 
 The Latest Development version of the Configurator is recommended.
 
-### Some known limitations are:
+## Some known limitations are:
 
 3.1 seems most issues are fixed. Any issues discovered should be in the 3.1.X wiki page now.
 
@@ -34,7 +34,7 @@ The Latest Development version of the Configurator is recommended.
 - Some targets have a DMA conflict between a motor and the LEDs. Some have work-arounds but some do not. If no work-around is listed then disable LEDs and contact the FC designer/support.
 - No reports of DShot working for HEX copter.
 
-### A quick way to determine IF the Firmware flashed into the FC supports DShot:
+## A quick way to determine IF the Firmware flashed into the FC supports DShot:
 
 Go to the CLI and type "get pwm". All settings with 'pwm' in the name will be shown with all options.
 If DSHOT150, DSHOT300, DSHOT600 is NOT in the list for the "motor_pwm_protocol" then this firmware does NOT support DShot.
@@ -43,13 +43,13 @@ Example for a target that does NOT support DShot:
 motor_pwm_protocol = ONESHOT42
 Allowed values: OFF, ONESHOT125, ONESHOT42, MULTISHOT, BRUSHED
 
-### Setting Minimum Throttle
+## Setting Minimum Throttle
 
 Note: In Firmware 3.1.1 and earlier min_check and min_throttle are affecting the DShot idle value so adjusting the motor idle speed is not straight forward. If running these earlier versions of firmware try defaults and then adjust 'digital_idle_percent' until the motors ilde at the desired speed.
 This got fixed in 3.1.2 and up so now digital_idle_percent Only sets the DShot idle speed.
 Be aware that DShot ESCs can run motors at much slower speeds but if idle speed is too low the motor may Stall in flight during hard maneuvers and you get a 'death roll'. If this happens increase the value of digital_idle_percent.
 
-##### Post by Cheredanine on setting up IDLE in ßF 3.1.2 and up:
+### Post by Cheredanine on setting up IDLE in ßF 3.1.2 and up:
 
 Ok first Point - dshot does not use min and max throttle, you don't need to do that.
 Second point - when not using min and max throttle you should calibrate from bf, not manually set in blheli.
@@ -82,7 +82,7 @@ save
 
 Hit return and done
 
-### ESC Cal and min/max throttle
+## ESC Cal and min/max throttle
 
 ßF firmware with DShot does Not use the min_throttle or max_throttle setting, these are ignored.
 Just ensure that in the ESCs (BLHeli Suite) that PPM_MIN_THROTTLE is set to 1000 and PPM_MAX_THROTTLE is set to 2000.
@@ -90,11 +90,11 @@ Note: This is not needed in BLHeli_S 16.43 and up since the PPM_MIN & MAX values
 
 **This means that when DSHOT is use NO ESC Calibration is required. Just Select DSHOT.**
 
-#### Max ESC update speed supported by different dshot versions:
+### Max ESC update speed supported by different dshot versions:
 
-##### WARNING: due to processor tasks, FC and/or ESC, the maximum update rate may not work-
+#### WARNING: due to processor tasks, FC and/or ESC, the maximum update rate may not work-
 
-##### TEST without props and a Current Limiter.
+#### TEST without props and a Current Limiter.
 
 Theoretical speeds are a lot higher. The speed is limited in firmware to give more spreading between signals.
 
@@ -105,27 +105,27 @@ Theoretical speeds are a lot higher. The speed is limited in firmware to give mo
 
 Note: When DSHOT is enabled Unsyced PWM is disabled. DSHOT always runs at the PID loop rate.
 
-#### DShot digital Values:
+### DShot digital Values:
 
 0 = disarmed.
 1 to 47 = Reserved for special commands.
 48 to 2047 = Active throttle control.
 
-### Originally Posted by airmaxx23
+## Originally Posted by airmaxx23
 
 I recently finished building a new quad with the BFF3 controller and Armattan 20a ESCs with DShot 300 enabled. The first thing I've noticed is that the ESCs tones are out of sync when I plug a battery in and I'm having a flip/roll of death once in a while. What should I check first?
 
-#### Answer from AILERON8
+### Answer from AILERON8
 
 I've been reloading the BLHeli configurator and reflashing the ESCs, then setting the ESCs to MS, syncing my FC/ESC loop, and calibrating. Then I've been going back to DShot and setting things up normally. Don't ask me why or how it works, but I've had to do this on more than one occasion now or I get a distant ESC song or two playing out of sequence in the background like you have now. This worked each time, but not saying it will work for you with certainty.
 
-### Does DShot work on other models besides the Quad-X, like hex and tri-copters?
+## Does DShot work on other models besides the Quad-X, like hex and tri-copters?
 
 They should surely work if the FC was designed for them.
 You will need to re-map a motor to a Servo for a Tri-copter. See the SERVO_TILT wiki page for help.
 There is also info for Tri-copter setup on the MOTOLAB page.
 
-### It all start with the DShot thread (link above):
+## It all start with the DShot thread (link above):
 
 The information posted herein is all provided on an AS-IS basis.
 It has been derived from posts on this forum (RCGroups/Boris' Betaflight, FC, DSHOT and ESC threads), and direct correspondences with users.
@@ -136,7 +136,7 @@ BETAFLIGHT AND DSHOT -
 
 Betaflight may not be able to support all Targets ( or specific boards) due to the design of each one differing on the DMA pinout. Look below to find what may or may not be working.
 
-### Flight Controllers Tested to Support DShot on Betaflight 3.1 without Mods or remapping:
+## Flight Controllers Tested to Support DShot on Betaflight 3.1 without Mods or remapping:
 
 - AIORACERF3
 - Airbot F3 (SPRACINGF3)
@@ -173,12 +173,12 @@ Betaflight may not be able to support all Targets ( or specific boards) due to t
 - X-Racer V2.1 (SPRACINGF3)
 - X-Racer F303 (X_RACERSPI) -
 
-### FC Targets that work with DShot but require hardware mods and re-mapping pins with the Resource command:
+## FC Targets that work with DShot but require hardware mods and re-mapping pins with the Resource command:
 
 Boris' comment:
 I had many requests for MOTOLAB (and other FCs) but that one doesn't have DMA available on all motors. It may be that we will assign one of the motors to PPM pin so you can resolder it. Not great, but better than nothing I guess?
 
-##### General instructions for re-mapping pins:
+### General instructions for re-mapping pins:
 
 1- All FCs that require using the FC's PPM input pin as a motor output therefore can NOT use a PPM RX. Any of the Serial RXs that use a UART do work. Set-up Serial RX normally as needed for the FC board.
 2- Check pins for the FC board below on which STM32 pins need to be re-mapped. It is a Good Idea to first type in the CLI:
@@ -202,7 +202,7 @@ save
 
 See: [CLI resource command](/docs/wiki/guides/current/Resource-remapping)
 
-##### ALIENFLIGHTF4
+### ALIENFLIGHTF4
 
 Move the motor 2 wire to the PPM pad at the bottom of the board. You can also directly connect the motor 2 signal pad with the PPM pad. There are updated board designs available with an added DSHOT solder jumper at the bottom which is making this connection. In this case, you can leave the motor 2 soldered output #2. Note: a PPM receiver can not be used in this configuration.
 If your controller has an SDCard slot (V2.0) you also need to use the following command in addition to get motor 4 working with DSHOT: `set sdcard_dma=off `.
@@ -214,7 +214,7 @@ resource motor 2 A08
 save
 ```
 
-##### MOTOLAB - (MotoF3, Cyclone & Tempest)
+### MOTOLAB - (MotoF3, Cyclone & Tempest)
 
 Move motor 1 from Output #1 header pin to the PPM input header pin.
 [See MOTOLAB board for wiring detail ](/docs/wiki/boards/legacy/MOTOLAB)
@@ -228,7 +228,7 @@ save
 
 See the [MOTOLAB](/docs/wiki/boards/legacy/MOTOLAB) Wiki page for other Remapping info.
 
-##### PIKOBLX - Re-map motor 1 to the PPM pin (same as MotoLab). Solder motor 1 signal to the PPM pad leaving the SBUS jumper 'shorted'.
+### PIKOBLX - Re-map motor 1 to the PPM pin (same as MotoLab). Solder motor 1 signal to the PPM pad leaving the SBUS jumper 'shorted'.
 
 To allow the use of the LED pin Re-map motor 4 to motor 5 signal out a01, which must also be soldered as such.
 
@@ -245,7 +245,7 @@ save
 
 Starting with BetaFlight 3.3 no hardware mode or remap is needed anymore.
 
-##### SPRACINGF3EVO - Must move MOTOR 4 to new pin assignment (CLI = resource MOTOR 4 A06). Then solder ESC for motor #4 to motor output #5, fixes DMA conflict with motor outputs 2 and 4.
+### SPRACINGF3EVO - Must move MOTOR 4 to new pin assignment (CLI = resource MOTOR 4 A06). Then solder ESC for motor #4 to motor output #5, fixes DMA conflict with motor outputs 2 and 4.
 
 Follow above and to re-map output type in CLI:
 
@@ -268,7 +268,7 @@ resource motor 1 B01
 save
 ```
 
-##### SPRACINGF3MINI - Move motor #4 to the PPM pin. Then use resource command to disable PPM and map motor 4 output to B04.
+### SPRACINGF3MINI - Move motor #4 to the PPM pin. Then use resource command to disable PPM and map motor 4 output to B04.
 
 Follow above and to re-map output type in CLI:
 
@@ -280,7 +280,7 @@ save
 
 Limitation: BlackBox on the internal SDCard works with MultiShot but not with DShot.
 
-##### KOMBINI V1 - Move motor #1 from Output #1 header pin to the PPM input header pin.
+### KOMBINI V1 - Move motor #1 from Output #1 header pin to the PPM input header pin.
 
 Follow above and to re-map output type in CLI:
 
@@ -295,7 +295,7 @@ Video on getting this FC working: https://www.rcgroups.com/forums/showpost.php?p
 
 Starting with BetaFlight 3.3 no hardware mode or remap is needed anymore. LED stripe will also work.
 
-##### AIORACERF3
+### AIORACERF3
 
 Move MOTOR 2 to new pin assignment since it has a DMA conflict with MOTOR 1:
 
@@ -309,7 +309,7 @@ save
 
 The new mapping for motor 2 conflicts wit `LED_STRIP` and `TRANSPONDER`, so make sure these two features are disabled in the configurator.
 
-##### EMAX FEMTO F3
+### EMAX FEMTO F3
 
 Motor 4 needs to be moved to the LED pad on the underside of the fc.
 
@@ -330,31 +330,31 @@ Connect motor 4 to PPM pad and enter following in the CLI.
 
 See Github Issue #2282 [Emax Femto (SPRACING F3EVO) - DSHOT 600 Motor 4 not spinning BF 3.1](https://github.com/betaflight/betaflight/issues/2282) for more details.
 
-##### BeeRotor F4 - (for use with a Hexacopter) Motor 6 needs to be moved to the LED pin on the 'SC' connector.
+### BeeRotor F4 - (for use with a Hexacopter) Motor 6 needs to be moved to the LED pin on the 'SC' connector.
 
 `LED_STRIP` needs to be disabled, and then motor 6 gets remapped to this pin:
 `feature -LED_STRIP`
 `resource motor 6 B08`
 `save`
 
-##### AIR32 - [instructions](/docs/wiki/boards/legacy/AIR32#faq-and-known-issues)
+### AIR32 - [instructions](/docs/wiki/boards/legacy/AIR32#faq-and-known-issues)
 
-#### FC Target reported NOT working
+### FC Target reported NOT working
 
 - SPARKY2 - Oz reports: I tried DS600 and only motors 2 & 4 will spin, 1 & 3 will not spin, I am guessing motor output 1 & 3 don't have dma's or ?
 
-#### FC Targets with DSHOT code added but in need of testing:
+### FC Targets with DSHOT code added but in need of testing:
 
 - All other targets not listed above.
 
-### ESCs supporting DShot:
+## ESCs supporting DShot:
 
-#### BLHeli_32
+### BLHeli_32
 
 Announced on 3 April 2017:
 https://www.rcgroups.com/forums/showthread.php?2864611-BLHeli_32-Power-to-perform#post37240208
 
-#### KISS 24
+### KISS 24
 
 https://www.rcgroups.com/forums/showthread.php?2555162-KISS-ESC-24A-Race-Edition-Flyduino-32bit-ESC
 
@@ -377,7 +377,7 @@ https://www.rcgroups.com/forums/showthread.php?2555162-KISS-ESC-24A-Race-Edition
   regards, Felix
   Alpha fix: https://www.rcgroups.com/forums/showpost.php?p=37048819&postcount=3510
 
-#### BLheli-S:
+### BLheli-S:
 
 DSHOT on BLHELI_S ESCs is supported starting with v16.43 and Offically supported in v16.5 and Up.
 Older ESCs with BB1 processor will likely only support DShot150 & 300.
@@ -398,43 +398,43 @@ https://www.rcgroups.com/forums/showpost.php?p=36713066&postcount=3133
 https://www.rcgroups.com/forums/showpost.php?p=36718584&postcount=3144
 https://www.rcgroups.com/forums/showpost.php?p=36720323&postcount=3157
 
-#### An Over View from Cheredanine:
+### An Over View from Cheredanine:
 
 Folks there are various people posting stuff that clearly don't understand or haven't read the wiki. So to straighten stuff out:
 Min and max throttle
 D shot does not use it. "I changed min throttle" - well that's nice but pointless
 
-##### Calibration
+#### Calibration
 
 You don't need to do it, it doesn't make any difference to dshot, claibration is about calibrating PWM pulse length, dshot is a serial protocol, not PWM, don't waste your time
 
 And the most important -
 
-##### Caps on or off and the wiki
+#### Caps on or off and the wiki
 
 Caps on the signal line smooth the signal, removing jitter. DShot is a rapid change of signal, it looks like jitter, the faster the signal, the more chance the caps will smooth it out, obliterating the signal. Because dshot is 16bits, some signal,values look more like jitter than others. The signal is also effected by other factors than just the caps
 
 So removing caps makes dshot more likely to work BUT the records in the wiki are not black and white, they are a record of what people have claimed to work, your quad with the same escs may not react the same. (I have 2 quads with exactly the same escs, one works fine up to dshot300 with caps on, the other needs caps off for dshot at all)
 
-##### What if the ESC I have is not listed or the Picture does not match?
+#### What if the ESC I have is not listed or the Picture does not match?
 
 You are then the Experimental Tester for this ESC. Here is a link to Generic instructions on how to find signal input and cap on any BLHeli ESC:
 https://www.rcgroups.com/forums/showpost.php?p=36216745&postcount=1645
 Another Post on finding the signal filter cap:
 https://www.rcgroups.com/forums/showpost.php?p=36897835&postcount=3488
 
-##### with caps off Motors are smooth from the motor tab but I get jitter on sticks
+#### with caps off Motors are smooth from the motor tab but I get jitter on sticks
 
 So dshot is fine, when you use your sticks the radio, the receiver, the wiring to the receiver, the gyro, the physical components of the quad and the PID loops are all combining, something somewhere is causing the flight controller to command the shakes you are seeing, fix the problem and stop worrying about dshot
 
-##### Will dshot work with these escs ......
+#### Will dshot work with these escs ......
 
 DShot will work on blheli_s escs (and of course kiss but there is now a separate thread for kiss) if the escs are flashed with a version of blheli_s that supports it and the caps don't interfere with the signal. Bb1 processors will not do faster speeds, but bb2 will do up to dshot600. Just because the esc doesn't overtly say it on the literature - dshot came out after many blheli_s escs - or because it is 4 in 1 or 2 in 1 or 0.5 in 1 , well perhaps not the last, but if it is blheli_s bb2 make sure the caps are removed from the signal line and it will run dshot
 
 So if you want to run dshot - TAKE THE CAPS OFF (manufacturers are starting to ship with out the caps on)
 If you don't and you have problems, then guess what?
 
-#### Tested BLheli ESC:s
+### Tested BLheli ESC:s
 
 **Note: there are ESCs that are exactly the Same sold by different names.
 It is good to check the pictures in the Cap removal links and compare to the ESC you have in your hand.**
@@ -534,7 +534,7 @@ It is good to check the pictures in the Cap removal links and compare to the ESC
 - XRotor Micro BLHeli-S 30A - need signal cap removed
 - ZTW polaris 30A (A_H_20 16.42) -
 
-#### Cap Removal Methods:
+### Cap Removal Methods:
 
 **Caution - if improper done can render the ESC unusable and have the possibility to burning the ESC upon applying power.**
 
@@ -543,11 +543,11 @@ It is good to check the pictures in the Cap removal links and compare to the ESC
 - Method 3. Soldering iron - Heat both ends of the cap with a tinned iron. Then wipe the cap off the pads with the iron's tip. Be Careful NOT to unsolder any other parts and examine the board with a good magnifier for any solder splashes.
 - BeeRotor BS20A video- http://scontent.cdninstagram.com/t50.2886-16/15378420_376830535984172_2316137375807307776_n.mp4
 
-#### Components tried and are not currently working:
+### Components tried and are not currently working:
 
 None To Report
 
-#### Components that will NOT likely ever work:
+### Components that will NOT likely ever work:
 
 - Naze32 and clones
 - All FCs with STM32F1 processor

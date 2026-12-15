@@ -1,20 +1,20 @@
 # OMNIBUS F4 AIO, F4 V2/V3/V4, F4 Pro v2/V3 and ASGARD
 
-### Board identification
+## Board identification
 
 For board identification, see
 [OMNIBUS F4 V2 & V3 : Identifying revisions](https://www.rcgroups.com/forums/showthread.php?2837385-OMNIBUS-F4-V2-Identifying-revisions)
 
-### Note for Omnibus F4 V6 and Omnibus F4 Nano V6 users (2019-01-17)
+## Note for Omnibus F4 V6 and Omnibus F4 Nano V6 users (2019-01-17)
 
 - Firmware target for V6 is `OMNIBUSF4V6`and for Nano V6 is `OMNIBUSF4FW`.
 
-### Note for Omnibus F4 Nano V4, V5 and V6 users (2018-08-24)
+## Note for Omnibus F4 Nano V4, V5 and V6 users (2018-08-24)
 
 - Serial RX port for inverted protocols (e.g., S.BUS) is UART1, and there is no programmable inverters.
 - Flit10 Rx works only on UART3
 
-### Note for OMNIBUS F4 V3, V4, V5 and ASGARD users
+## Note for OMNIBUS F4 V3, V4, V5 and ASGARD users
 
 - On OMNIBUS F4 V3 and later, serial RX is **UART6**, not UART1.
 - ASGARD also uses UART6 RX (J5) for serial RX.
@@ -33,7 +33,7 @@ resource inverter 6 c9
 - Note Spektrum users can use stock 3.1.7.
 - IBUS users probably need the full inverter support (for stability reasons).
 
-### v3.1.7 and later: LED strip pin assignment has changed for OMNIBUSF4SD target
+## v3.1.7 and later: LED strip pin assignment has changed for OMNIBUSF4SD target
 
 _THIS ALSO APPLIES TO ASGARD_
 
@@ -62,7 +62,7 @@ Users who choose (or forced in PPM case) not to migrate to the new assignment ha
 resource led_strip a8
 ```
 
-### Board naming (needs updating)
+## Board naming (needs updating)
 
 These boards are called differently depending on the distributor.
 

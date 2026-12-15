@@ -2,7 +2,7 @@
 
 This document describes the current variables used to configure specific elements depending on the measurement unit applied.
 
-### Units
+## Units
 
 | Unit     | Speed | Distance | Temperature |
 | -------- | ----- | -------- | ----------- |
@@ -10,7 +10,7 @@ This document describes the current variables used to configure specific element
 | Metric   | KPH   | KM       | Celcius     |
 | British  | MPH   | KM       | Celcius     |
 
-### Affected OSD Elements
+## Affected OSD Elements
 
 | OSD Element     | Imperial | Metric | British |
 | --------------- | -------- | ------ | ------- |
@@ -23,7 +23,7 @@ This document describes the current variables used to configure specific element
 
 Note: Configuration is done in cli with `set osd_units = <UNIT>` or in the OSD tab in the Betaflight App. For example `set osd_units = BRITISH`
 
-### Affected FrSky Hub Telemetry Elements
+## Affected FrSky Hub Telemetry Elements
 
 | Element | Imperial   | Metric  | British |
 | ------- | ---------- | ------- | ------- |

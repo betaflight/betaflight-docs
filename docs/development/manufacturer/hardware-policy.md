@@ -40,7 +40,7 @@ There are two separate ways Betaflight firmware reaches a pilot, and they are no
 
 A board accepted into the cloud build can also be distributed by its manufacturer, for example with their own defaults. Acceptance into the cloud build is about what Betaflight hosts and vouches for. It does not limit what a manufacturer may ship themselves.
 
-|                             | Betaflight Supported                          | Manufacturer supported                                             | Legacy                             | Manufacturer's own distribution                  |
+| Aspect                      | Betaflight Supported                          | Manufacturer supported                                             | Legacy                             | Manufacturer's own distribution                  |
 | :-------------------------- | :-------------------------------------------- | :----------------------------------------------------------------- | :--------------------------------- | :----------------------------------------------- |
 | Route                       | Cloud build                                   | Cloud build                                                        | Cloud build                        | The manufacturer's website or other channel      |
 | Betaflight review           | Design review with schematics, and the config | The config, against the guidance and acceptance criteria           | Accepted in the past               | None                                             |

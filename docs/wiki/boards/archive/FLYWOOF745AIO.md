@@ -19,7 +19,7 @@ This board use the STM32F745VGT6 microcontroller and have the following features
 
 ![FLYWOOF745AIO v1.2](images/flywooF745AIO_v1-2_std_front.jpg)
 
-### All uarts have pad on board
+## All uarts have pad on board
 
 | Value | Identifier | RX   | TX   | Notes                          |
 | ----- | ---------- | ---- | ---- | ------------------------------ |
@@ -31,21 +31,21 @@ This board use the STM32F745VGT6 microcontroller and have the following features
 | 6     | USART6     | PC7  | PC6  | PAD                            |
 | 7     | USART7     | PE7  | PE8  | PAD                            |
 
-### I2C with GPS port together.Use for BARO or compass etc
+## I2C with GPS port together.Use for BARO or compass etc
 
 | Value | Identifier | function | pin | Notes           |
 | ----- | ---------- | -------- | --- | --------------- |
 | 1     | I2C1       | SDA      | PB7 | with GPS outlet |
 | 2     | I2C1       | SCL      | PB6 | with GPS outlet |
 
-### Buzzer/LED output
+## Buzzer/LED output
 
 | Value | Identifier | function | pin  | Notes |
 | ----- | ---------- | -------- | ---- | ----- |
 | 1     | LED0       | LED      | PC15 |
 | 2     | BEEPER     | BEE      | PC14 |
 
-### VBAT input with 1/10 divider ratio,Current signal input,Analog/digit RSSI input
+## VBAT input with 1/10 divider ratio,Current signal input,Analog/digit RSSI input
 
 | Value | Identifier | function | pin | Notes |
 | ----- | ---------- | -------- | --- | ----- |

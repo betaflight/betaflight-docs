@@ -104,7 +104,7 @@ Rcgroups Thread: http://www.rcgroups.com/forums/showthread.php?t=2593106
 - 4th hardware UART (UART4) is supported on motor outputs 1 and 2, but it is hidden until explicitly turned on by resource commands.
 - Motor outputs 1 and 2 must be remapped to avoid collision with UART4.
 
-### Example
+## Example
 
 Below is a sequence of resource commands to configure UART4, shift motor outputs by two (Motor 1 to motor output 3, motor 2 to motor output 4 and so on) and use DEBUG pad for LED strip.
 

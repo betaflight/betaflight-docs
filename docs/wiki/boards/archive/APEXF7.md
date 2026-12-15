@@ -4,7 +4,7 @@ id: APEXF7
 
 # ApexF7
 
-### Features
+## Features
 
 - STM32F722
 
@@ -32,7 +32,7 @@ id: APEXF7
 
 - Up to 6s Input
 
-### Connections
+## Connections
 
 |   Function    | SolderPad/SilkScreen | Resource  |   MCU Pin    |                 Notes                  |
 | :-----------: | :------------------: | :-------: | :----------: | :------------------------------------: |
@@ -54,7 +54,7 @@ id: APEXF7
 |      SDA      |         SDA          | I2C1_SDA  |     PB9      |                                        |
 |      SCL      |         SCL          | I2C1_SCL  |     PB8      |                                        |
 
-### Picture
+## Picture
 
 ![front](./images/APEXF7_small_front.png)
 

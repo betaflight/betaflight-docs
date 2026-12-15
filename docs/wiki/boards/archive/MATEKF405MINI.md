@@ -54,7 +54,7 @@ Matek FC Facebook Group: https://www.facebook.com/groups/1882519175321708/
 
 ---
 
-#### Example 5: Setup for Matek F411 mini for Tricopter in Betaflight 3.2.2 by Flashted
+### Example 5: Setup for Matek F411 mini for Tricopter in Betaflight 3.2.2 by Flashted
 
 If Firmware update is needed on F411, it is best done in the CLI.
 

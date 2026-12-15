@@ -2,7 +2,7 @@
 
 Pre-requisites: python3, python3-intelhex
 
-### Make and Flash via dfu-util:
+## Make and Flash via dfu-util:
 
 For Betaflight 4.5 and later use the command syntax:
 

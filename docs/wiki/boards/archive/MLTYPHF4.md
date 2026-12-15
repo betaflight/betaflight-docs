@@ -98,7 +98,7 @@ _(add your name here if you help test or contribute code for this board)_
 
 ## FAQ & Known Issues
 
-#### I can't get it to connect properly in DFU mode!
+### I can't get it to connect properly in DFU mode!
 
 There are two reason the board might not appear as the correct device:
 
@@ -106,11 +106,11 @@ There are two reason the board might not appear as the correct device:
 
 2. The wrong drivers are installed. Zadig should be used to install only the DFU mode driver. Connect in DFU mode with the boot pins, and then install the driver listed in post #1. The default Windows drivers should work for VCP mode.
 
-#### how do I configure the vtx like change channels?
+### how do I configure the vtx like change channels?
 
 Stick commands are shown on the OSD startup screen. Mid throttle, yaw left and roll centered, pitch up.
 
-#### Can the Typhoon's stackable Vtx's power, band, and channel be controlled/adjusted via the radio/goggles? Asking because I'm trying to decide between it and a tbs Unify, which has SmartAudio. Could only see reference to controlling the power via dipswitches and band/channel via CLI commands.
+### Can the Typhoon's stackable Vtx's power, band, and channel be controlled/adjusted via the radio/goggles? Asking because I'm trying to decide between it and a tbs Unify, which has SmartAudio. Could only see reference to controlling the power via dipswitches and band/channel via CLI commands.
 
 The Typhoon band and channel can be selected through the Betaflight OSD or CLI. Power selection is on the switches, although there is a power setting in the OSD that affects the RF preamp gain and not the power amp gain.
 

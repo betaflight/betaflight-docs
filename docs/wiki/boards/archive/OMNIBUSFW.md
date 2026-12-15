@@ -75,13 +75,13 @@ Some devices (e.g. receivers connected to SBUS/IBUS port or devices connected to
 
 ** From Betaflight 3.3 **
 
-#### Voltage:
+### Voltage:
 
 - Scale: 110
 - Divider: 10
 - Multiplier: 1
 
-#### Current:
+### Current:
 
 - Scale: 176
 - Offset: -18500

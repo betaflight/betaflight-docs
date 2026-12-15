@@ -1,9 +1,9 @@
-### Firmware targets
+## Firmware targets
 
 - For Asgard32 F4, use `AG3XF4`.
 - For Asgard32 F7, use `AG3XF7`.
 
-### Known problems and workarounds of Asgard32 F4 and Asgard32 F7.
+## Known problems and workarounds of Asgard32 F4 and Asgard32 F7.
 
 1. The pad for LED strip (PB6) does not work due to timer collision with Motor 4.
    There is a very little choice of pads for workaround;
@@ -17,13 +17,13 @@
    Workaround is described below
    ([Adding a (real) beeper function](#adding-a-real-beeper-function).
 
-### Pad/Pin function map for Asgard32 F4
+## Pad/Pin function map for Asgard32 F4
 
 ![https://user-images.githubusercontent.com/14850998/43266681-f9381526-9126-11e8-974e-eaa5d4129487.png]
 
 [https://github.com/betaflight/betaflight/files/2232258/AG3XF4-function_map-20180626.pdf]
 
-### Adding a (real) beeper function
+## Adding a (real) beeper function
 
 The beeper feature is configured but no pin is assigned by default for v3.4.1 and later.
 

@@ -88,10 +88,10 @@ default). If you are having issues with your tail rotor contacting the ground du
         <th colspan="5">Is yaw control of the tricopter allowed?</th>
     </tr>
     <tr>
-        <th></th><th colspan="2">Disarmed</th><th colspan="2">Armed</th>
+        <th rowspan="2">Setting</th><th colspan="2">Disarmed</th><th colspan="2">Armed</th>
     </tr>
     <tr>
-        <th></th><th>Throttle low</th><th>Throttle normal</th><th>Throttle low</th><th>Throttle normal</th>
+        <th>Throttle low</th><th>Throttle normal</th><th>Throttle low</th><th>Throttle normal</th>
     </tr>
     <tr>
         <td rowspan="2">tri_unarmed_servo = OFF</td><td>No</td><td>No</td><td>No</td><td>Yes</td>

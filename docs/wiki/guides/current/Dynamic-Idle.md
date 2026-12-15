@@ -86,7 +86,7 @@ Low authority quads (larger props, weaker motors, ducted cine quads, endurance q
 
 High authority quads often fly best with idle values around 4-4.5%.
 
-#### I'm after lots of inverted hang time in 4.2
+### I'm after lots of inverted hang time in 4.2
 
 To get longer inverted hang time, go for the lowest possible values of both DShot idle percentage and `dyn_idle_min_rpm`. Keep `dyn_idle_min_rpm` adjusted relative to DShot as described above (20% lower than the idle rpm).
 
@@ -100,13 +100,13 @@ When hard flip stops or throttle chops get ragged, or you start tumbling out of 
 
 Really low idle settings may maximise inverted time but will adversely affect stability as described above.
 
-#### Is this useful for whoops?
+### Is this useful for whoops?
 
 Yes, for sure. 4.3 is better. Whoops have low authority at idle that is often improved significantly with the combination of Thrust Linear and Dynamic Idle.
 
 Whoops may require higher than default idle values to keep their motors spinning reliably.
 
-#### I'm a very high turn rate Acro LOS pilot
+### I'm a very high turn rate Acro LOS pilot
 
 When targeting very high maximum turn rates - 1800 deg/s for example - desyncs can be more of a problem than for quads with lower target rates.
 
@@ -114,7 +114,7 @@ For maximum acrobatic and hang performance in a high power to weight LOS quad, t
 
 Note that if the rpm from `dyn_idle_min_rpm` is higher than that of DShot idle, hovers may not be smooth, since the dynamic idle controller may hunt around a little, but desyncs are less likely.
 
-#### I'm a race pilot
+### I'm a race pilot
 
 Mostly a high minimum RPM of 3500 - 4000 works best. The DSHot Idle value can be set low, eg 2-3%
 

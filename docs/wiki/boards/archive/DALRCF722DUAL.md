@@ -18,7 +18,7 @@ This board use the STM32F722RET6 microcontroller and have the following features
 - Supports I2C device extend(baro/compass/OLED etc)(socket)
 - Supports GPS (socket)
 
-### All uarts have pad on board
+## All uarts have pad on board
 
 | Value | Identifier | RX   | TX   | Notes                                  |
 | ----- | ---------- | ---- | ---- | -------------------------------------- |
@@ -28,21 +28,21 @@ This board use the STM32F722RET6 microcontroller and have the following features
 | 4     | USART4     | PA1  | PA0  | PA0 FOR RSSI/FPORT/TEL etc             |
 | 5     | USART5     | PD2  | PC12 | PAD                                    |
 
-### I2C with GPS port together.Use for BARO or compass etc
+## I2C with GPS port together.Use for BARO or compass etc
 
 | Value | Identifier | function | pin | Notes |
 | ----- | ---------- | -------- | --- | ----- |
 | 1     | I2C1       | SDA      | PB9 |
 | 2     | I2C1       | SCL      | PB8 |
 
-### Buzzer/LED output
+## Buzzer/LED output
 
 | Value | Identifier | function | pin  | Notes    |
 | ----- | ---------- | -------- | ---- | -------- |
 | 1     | LED0       | LED      | PC14 | On board |
 | 2     | BEEPER     | BEE      | PC13 | Pad      |
 
-### VBAT input with 1/10 divider ratio,Current signal input,Analog/digit RSSI input
+## VBAT input with 1/10 divider ratio,Current signal input,Analog/digit RSSI input
 
 | Value | Identifier | function | pin | Notes |
 | ----- | ---------- | -------- | --- | ----- |
@@ -50,7 +50,7 @@ This board use the STM32F722RET6 microcontroller and have the following features
 | 2     | ADC1       | CURR     | PC0 |
 | 3     | ADC1       | RSSI     | PA0 |
 
-### 8 Outputs
+## 8 Outputs
 
 | Value | Identifier | function | pin  | Notes                    |
 | ----- | ---------- | -------- | ---- | ------------------------ |
@@ -66,7 +66,7 @@ This board use the STM32F722RET6 microcontroller and have the following features
 | 10    | TIM2_CH1   | PWM      | PA15 | DMA LED_STRIP            |
 | 11    | TIM3_CH4   | PWM      | PB1  | FPV Camera Control(FCAM) |
 
-### Gyro & ACC ,support ICM20602 and MPU6000
+## Gyro & ACC ,support ICM20602 and MPU6000
 
 | Value | Identifier | function | pin  | Notes              |
 | ----- | ---------- | -------- | ---- | ------------------ |
@@ -78,7 +78,7 @@ This board use the STM32F722RET6 microcontroller and have the following features
 | 6     | SPI1       | INT1     | PB10 | MPU6000            |
 | 7     | SPI1       | INT2     | PC4  | ICM20602           |
 
-### OSD MAX7456
+## OSD MAX7456
 
 | Value | Identifier | function | pin  | Notes |
 | ----- | ---------- | -------- | ---- | ----- |
@@ -87,7 +87,7 @@ This board use the STM32F722RET6 microcontroller and have the following features
 | 3     | SPI2       | MOSI     | PB15 |
 | 4     | SPI2       | CS       | PB12 |
 
-### 16Mbyte flash
+## 16Mbyte flash
 
 | Value | Identifier | function | pin | Notes |
 | ----- | ---------- | -------- | --- | ----- |
@@ -96,7 +96,7 @@ This board use the STM32F722RET6 microcontroller and have the following features
 | 3     | SPI3       | MOSI     | PB4 |
 | 4     | SPI3       | CS       | PB2 |
 
-### SWD
+## SWD
 
 | Pin | Function | Notes |
 | --- | -------- | ----- |

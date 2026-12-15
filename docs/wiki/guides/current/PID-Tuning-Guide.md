@@ -37,7 +37,7 @@ I am a **freestyle pilot**, so keep in mind, that these settings are in this sco
 - **Blackbox:** 2-4k sampling
 - **Bardwell's starting rates (mostly 5" copters):**
 
-|       | P   | I   | D   | FF  | RC   | SR   | RCexpo |
+| Axis  | P   | I   | D   | FF  | RC   | SR   | RCexpo |
 | ----- | --- | --- | --- | --- | ---- | ---- | ------ |
 | Roll  | 46  | 45  | 25  | 100 | 1.55 | 0.73 | 0.3    |
 | Pitch | 50  | 50  | 27  | 100 | 1.55 | 0.73 | 0.3    |
@@ -257,9 +257,9 @@ Finally, refine the relationship between P and I by looking for a tendency to re
 2. P that is too high
 3. or even P that is too low (a low P gain can cause slow, sloppy oscillations because it's not providing enough authority to get to the intended end-state).
 
-##### Trashcan PIDs
+### Trashcan PIDs
 
-|       | P   | I   | D   | FF  | RC   | SR   | RCexpo |
+| Axis  | P   | I   | D   | FF  | RC   | SR   | RCexpo |
 | ----- | --- | --- | --- | --- | ---- | ---- | ------ |
 | Roll  | 45  | 45  | 25  | 100 | 1.20 | 0.75 | 0.0    |
 | Pitch | 50  | 50  | 27  | 100 | 1.20 | 0.75 | 0.0    |
@@ -284,19 +284,19 @@ If your quad "bumps" or "flip out" or fly away, you may have too less filtering
 2. Raise D-Gain about 5 points
 3. Each filter introduces delay/lag
 
-#### Default / Optimal flight performance:
+## Default / Optimal flight performance:
 
 gyro_lowpass = 100
 dterm_lowpass = 110
 gyro_lpf = OFF
 
-#### Slightly noisy setup:
+## Slightly noisy setup:
 
 gyro_lowpass = 80
 dterm_lowpass = 100
 gyro_lpf = OFF
 
-#### Very noisy setup
+## Very noisy setup
 
 gyro_lowpass = 50
 dterm_lowpass = 100
@@ -584,12 +584,12 @@ never get up to 100% Throttle
 
 # Analysis Tools
 
-- Blackbox Explorer
+- Blackbox Viewer in the Betaflight App
 - PID Toolbox
 - Plasmatree
 - blackbox-tools
 
-## BLACKBOX EXPLORER
+## Blackbox Viewer
 
 Use UAV-Tech's JSON File to have the most important views available
 https://drive.google.com/drive/folders/1hWgcADCI3Aa4XLUiGsGQbPHxdkE94taP
@@ -638,14 +638,14 @@ Mostly `set debug_mode = GYRO_SCALED` could be used.
 - If PID-error is Zero, you have a perfectly tuned quad (also if in windy condition)
 - D-term should be soft (not noisy), otherwise you cant handle Propwash
 
-### I-term
+## I-term
 
 - below zero your quad is more heavy to the right
 - above zero your quad is more heavy to the left
 - could also occur on windy days (force from outside)
 - is your gyro multiplied by a gain
 
-### PID error
+## PID error
 
 - is the offset of your setpoint and gyro
 - the "perfect tuned quad" always has zero PID error
@@ -654,7 +654,7 @@ Mostly `set debug_mode = GYRO_SCALED` could be used.
 - propwash also generates PID error
 - drives the PID
 
-### PID SUM
+## PID SUM
 
 - is the Setpoint minus Gyro
 
@@ -721,7 +721,7 @@ PID-error = Setpoint - Gyro
 
 # CameraControl
 
-### Mamba F405 (FURYF4OSD)
+## Mamba F405 (FURYF4OSD)
 
 - 1kohm resistor
 - `resource LED_STRIP 1 NONE`
@@ -893,7 +893,7 @@ Q to 200
 Make a slight test flight, if motors cool or slightly warm you can reduce filter by move "Gyro Filter Multiplier" and "D term Filter multiplier" to the right (less filtering)
 Do not use very new props (to prevent too less filtering)
 
-##### you can use this too
+## you can use this too
 
 remove other filers (only Version == 4.0)
 d-term lp 1 dyn min cutoff 60
@@ -909,9 +909,9 @@ Another thing to take into account is the tuning of your transmitter antenna and
 
 See [VTX Tables](/docs/wiki/guides/current/VTX#vtx-tables).
 
-### TBS UNIFY PRO 5G8 HV
+## TBS UNIFY PRO 5G8 HV
 
-### vtx
+## vtx
 
 ```text
 vtxtable bands 5
@@ -926,7 +926,7 @@ vtxtable powervalues 0 1 2 3
 vtxtable powerlabels 25 200 500 800
 ```
 
-### master
+## master
 
 ```text
 set vtx_power = 3
@@ -937,13 +937,13 @@ set vtx_freq = 5665
 
 # Personal PID Tunes
 
-#### Trashcan
+## Trashcan
 
 - `set dshot_idle_value = 250` (instead of 450, was too floaty)
 - `set throttle_limit_type = SCALE`
 - `set throttle_limit_percent = 80` // or 70 or 50
 
-##### Throttle
+### Throttle
 
 `set thr_mid = 0`
 `set thr_expo = 25`

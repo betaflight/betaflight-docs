@@ -1,6 +1,6 @@
 # HAKRCF722
 
-### Hardware and Features
+## Hardware and Features
 
 - STM32CubeMX
 - MCU STM32F722RET6

@@ -15,7 +15,7 @@ Plot any function $f: \mathbb{R} \to \mathbb{R}$ with a simple inline definition
 
 <Plot fn={(x) => x**2} />
 
-###### MDX Example:
+### MDX Example:
 
 ```tsx
 import Plot from '@site/src/components/Plot'
@@ -41,7 +41,7 @@ Line colors automatically cycle through this color pattern:
   <Series label="cos(2πx)" fn={(x) => Math.cos(2 * Math.PI * x)} />
 </Plot>
 
-###### MDX Example:
+### MDX Example:
 
 ```tsx
 import Plot, { Series } from '@site/src/components/Plot'
@@ -61,7 +61,7 @@ You can override styling properties `color`, `strokeWidth` and `strokeDasharray`
   <Series label="cos(2πx)" fn={(x) => Math.cos(2 * Math.PI * x)} color="#335e96ff" strokeWidth={8} />
 </Plot>
 
-###### MDX Example:
+### MDX Example:
 
 ```tsx
 import Plot, { Series } from '@site/src/components/Plot'
@@ -81,7 +81,7 @@ Change the domain to highlight interesting ranges using `xmin` and `xmax`.
   <Series label="tanh" fn={(x) => Math.tanh(x)} />
 </Plot>
 
-###### MDX Example:
+### MDX Example:
 
 ```tsx
 import Plot, { Series } from '@site/src/components/Plot'
@@ -100,7 +100,7 @@ Point property `lookup` to the file URL to load data.
 
 <Plot lookup="/data/example_noise.csv" label="Noisy Data" strokeWidth={1} />
 
-###### MDX Example:
+### MDX Example:
 
 ```tsx
 import Plot from '@site/src/components/Plot'
@@ -108,7 +108,7 @@ import Plot from '@site/src/components/Plot'
 <Plot lookup="/data/example_noise.csv" label="Noisy Data" strokeWidth={1} />
 ```
 
-###### JSON File Structure:
+### JSON File Structure:
 
 ```tsx
 {
@@ -117,7 +117,7 @@ import Plot from '@site/src/components/Plot'
 }
 ```
 
-###### CSV File Structure:
+### CSV File Structure:
 
 ```tsx
 0.0, 0.0
@@ -141,7 +141,7 @@ export function df(x, k = 0) {
 
 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1rem' }}>
   <div>
-    <h6 className="text-center">$f_k(x) = k x (1 - x)^2 + x$</h6>
+    <p className="text-center">$f_k(x) = k x (1 - x)^2 + x$</p>
     <Plot>
       <Series label="k=0.5" fn={(x) => f(x, 0.5)} />
       <Series label="k=1.0" fn={(x) => f(x, 1.0)} />
@@ -149,7 +149,7 @@ export function df(x, k = 0) {
     </Plot>
   </div>
   <div>
-    <h6 className="text-center">$f'_k(x) = k (1-x)^2 - 2 k x (1-x) + 1$</h6>
+    <p className="text-center">$f'_k(x) = k (1-x)^2 - 2 k x (1-x) + 1$</p>
     <Plot>
       <Series label="k=0.5" fn={(x) => df(x, 0.5)} />
       <Series label="k=1.0" fn={(x) => df(x, 1.0)} />
@@ -158,7 +158,7 @@ export function df(x, k = 0) {
   </div>
 </div>
 
-###### MDX Example:
+### MDX Example:
 
 ```tsx
 import Plot, { Series } from '@site/src/components/Plot'
@@ -173,7 +173,7 @@ export function df(x, k = 0) {
 
 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1rem' }}>
   <div>
-    <h6 className="text-center">$f_k(x) = k x (1 - x)^2 + x$</h6>
+    <p className="text-center">$f_k(x) = k x (1 - x)^2 + x$</p>
     <Plot>
       <Series label="k=0.5" fn={(x) => f(x, 0.5)} />
       <Series label="k=1.0" fn={(x) => f(x, 1.0)} />
@@ -181,7 +181,7 @@ export function df(x, k = 0) {
     </Plot>
   </div>
   <div>
-    <h6 className="text-center">$f'_k(x) = k (1-x)^2 - 2 k x (1-x) + 1$</h6>
+    <p className="text-center">$f'_k(x) = k (1-x)^2 - 2 k x (1-x) + 1$</p>
     <Plot>
       <Series label="k=0.5" fn={(x) => df(x, 0.5)} />
       <Series label="k=1.0" fn={(x) => df(x, 1.0)} />
@@ -201,16 +201,16 @@ export function g(x) {
 
 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1rem' }}>
   <div>
-    <h6 className="text-center">Low Samples (10)</h6>
+    <p className="text-center">Low Samples (10)</p>
     <Plot fn={g} samples={10} dot={true} />
   </div>
   <div>
-    <h6 className="text-center">High Samples (50)</h6>
+    <p className="text-center">High Samples (50)</p>
     <Plot fn={g} samples={50} dot={true} />
   </div>
 </div>
 
-###### MDX Example:
+### MDX Example:
 
 ```tsx
 import Plot, { Series } from '@site/src/components/Plot'
@@ -221,11 +221,11 @@ export function g(x) {
 
 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1rem' }}>
   <div>
-    <h6 className="text-center">Low Samples (10)</h6>
+    <p className="text-center">Low Samples (10)</p>
     <Plot fn={g} samples={10} dot={true} />
   </div>
   <div>
-    <h6 className="text-center">High Samples (50)</h6>
+    <p className="text-center">High Samples (50)</p>
     <Plot fn={g} samples={50} dot={true} />
   </div>
 </div>

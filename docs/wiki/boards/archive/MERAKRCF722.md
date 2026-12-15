@@ -2,7 +2,7 @@
 
 MERAKRCF405 flight control is carefully optimized layout, so that users can be more concise,convenient wiring,.For ensure a good flight experience ,we use of high-performance MPU6000 gyroscope. After a long flight verification test, the flight control ensures stable flight performance.
 
-### Hardware
+## Hardware
 
 - Processors and Sensors
 
@@ -19,9 +19,9 @@ MERAKRCF405 flight control is carefully optimized layout, so that users can be m
 
 - Independent camera control.
 
-### Pinout
+## Pinout
 
-### All uarts have pad on board
+## All uarts have pad on board
 
 | Value | Identifier |  RX  |  TX  |  Notes   |
 | :---: | :--------: | :--: | :--: | :------: |
@@ -31,14 +31,14 @@ MERAKRCF405 flight control is carefully optimized layout, so that users can be m
 |   4   |   USART4   | PC11 | PC10 |          |
 |   5   |   USART5   | PD2  | PC12 | Rx input |
 
-### Buzzer/LED output
+## Buzzer/LED output
 
 | Value | Identifier | function | pin  | Notes |
 | :---: | :--------: | :------: | :--: | :---: |
 |   1   |    LED0    |   LED    | PC13 |       |
 |   2   |   BEEPER   |   BEEP   | PC14 |       |
 
-### VBAT input, Current input, Analog RSSI input
+## VBAT input, Current input, Analog RSSI input
 
 | Value | Identifier | function | pin | Notes |
 | :---: | :--------: | :------: | :-: | :---: |
@@ -46,7 +46,7 @@ MERAKRCF405 flight control is carefully optimized layout, so that users can be m
 |   2   |    ADC1    | CURRENT  | PC1 |       |
 |   3   |    ADC1    |   RSSI   | PC3 |       |
 
-### PWM Input & PWM Output & LED strip & Camera control
+## PWM Input & PWM Output & LED strip & Camera control
 
 | Value | Identifier |  function   | pin | Notes |
 | :---: | :--------: | :---------: | :-: | :---: |
@@ -60,7 +60,7 @@ MERAKRCF405 flight control is carefully optimized layout, so that users can be m
 |   8   |  TIM4_CH3  |  LED strip  | PB8 |       |
 |   9   | TIM11_CH1  | CAM Control | PB9 |       |
 
-### Gyro & ACC MPU6000
+## Gyro & ACC MPU6000
 
 | Value | Identifier | function | pin  |    Notes    |
 | :---: | :--------: | :------: | :--: | :---------: |
@@ -70,7 +70,7 @@ MERAKRCF405 flight control is carefully optimized layout, so that users can be m
 |   4   |    SPI2    |   CS1    | PB12 | MPU6000_CS  |
 |   5   |     IO     |   INT2   | PC4  | MPU6000_INT |
 
-### OSD MAX7456
+## OSD MAX7456
 
 | Value | Identifier | function | pin  | Notes |
 | :---: | :--------: | :------: | :--: | :---: |
@@ -79,7 +79,7 @@ MERAKRCF405 flight control is carefully optimized layout, so that users can be m
 |   3   |    SPI3    |   MOSI   | PB5  |       |
 |   4   |    SPI3    |    CS    | PA15 |       |
 
-### FLash Blackbox
+## FLash Blackbox
 
 | Value | Identifier | function | pin | Notes |
 | :---: | :--------: | :------: | :-: | :---: |

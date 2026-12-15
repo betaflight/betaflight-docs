@@ -14,7 +14,7 @@ This board use the STM32F405RGT6 microcontroller and have the following features
 - Supports I2C device extend(baro/compass/OLED etc)
 - Supports GPS
 
-### All uarts have pad on board
+## All uarts have pad on board
 
 | Value | Identifier | RX   | TX   | Notes                              |
 | ----- | ---------- | ---- | ---- | ---------------------------------- |
@@ -24,21 +24,21 @@ This board use the STM32F405RGT6 microcontroller and have the following features
 | 4     | USART4     | PA1  | PA0  | PA0 FOR RSSI/FPORT/TEL etc         |
 | 5     | USART5     | PD2  | PC12 | PAD                                |
 
-### I2C with GPS port together.Use for BARO or compass etc
+## I2C with GPS port together.Use for BARO or compass etc
 
 | Value | Identifier | function | pin | Notes           |
 | ----- | ---------- | -------- | --- | --------------- |
 | 1     | I2C1       | SDA      | PB9 | with GPS outlet |
 | 2     | I2C1       | SCL      | PB8 | with GPS outlet |
 
-### Buzzer/LED output
+## Buzzer/LED output
 
 | Value | Identifier | function | pin  | Notes |
 | ----- | ---------- | -------- | ---- | ----- |
 | 1     | LED0       | LED      | PC14 |
 | 2     | BEEPER     | BEE      | PC13 |
 
-### VBAT input with 1/10 divider ratio,Current signal input,Analog/digit RSSI input
+## VBAT input with 1/10 divider ratio,Current signal input,Analog/digit RSSI input
 
 | Value | Identifier | function | pin | Notes                                     |
 | ----- | ---------- | -------- | --- | ----------------------------------------- |
@@ -47,7 +47,7 @@ This board use the STM32F405RGT6 microcontroller and have the following features
 | 3     | ADC1       | RSSI     | PA0 | DMA2_Stream0                              |
 | 4     | ADC1       | extend   | PC0 | DMA2_Stream0 extend for other senser(PAD) |
 
-### 8 Outputs, 1 PPM input
+## 8 Outputs, 1 PPM input
 
 | Value | Identifier | function | pin  | Notes                    |
 | ----- | ---------- | -------- | ---- | ------------------------ |
@@ -63,7 +63,7 @@ This board use the STM32F405RGT6 microcontroller and have the following features
 | 10    | TIM4_CH1   | PWM      | PB6  | DMA1_Stream0 LED_STRIP   |
 | 11    | TIM2_CH1   | PWM      | PA5  | FPV Camera Control(FCAM) |
 
-### Gyro & ACC ,suppose ICM20689/MPU6000
+## Gyro & ACC ,suppose ICM20689/MPU6000
 
 | Value | Identifier | function | pin | Notes |
 | ----- | ---------- | -------- | --- | ----- |
@@ -72,7 +72,7 @@ This board use the STM32F405RGT6 microcontroller and have the following features
 | 3     | SPI1       | MOSI     | PA7 |
 | 4     | SPI1       | CS       | PC4 |
 
-### OSD MAX7456
+## OSD MAX7456
 
 | Value | Identifier | function | pin  | Notes |
 | ----- | ---------- | -------- | ---- | ----- |
@@ -81,7 +81,7 @@ This board use the STM32F405RGT6 microcontroller and have the following features
 | 3     | SPI3       | MOSI     | PB5  |
 | 4     | SPI3       | CS       | PA15 |
 
-### 16Mbyte flash
+## 16Mbyte flash
 
 | Value | Identifier | function | pin  | Notes |
 | ----- | ---------- | -------- | ---- | ----- |
@@ -90,7 +90,7 @@ This board use the STM32F405RGT6 microcontroller and have the following features
 | 3     | SPI2       | MOSI     | PC3  |
 | 4     | SPI2       | CS       | PB12 |
 
-### SWD
+## SWD
 
 | Pin | Function | Notes |
 | --- | -------- | ----- |

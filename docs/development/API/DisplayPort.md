@@ -63,25 +63,25 @@ One of the following sub-commands will then follow.
 
 ## DisplayPort sub-commands
 
-#### MSP_DP_HEARTBEAT
+### MSP_DP_HEARTBEAT
 
 | Command          | Msg Id | Notes                                                            |
 | ---------------- | ------ | ---------------------------------------------------------------- |
 | MSP_DP_HEARTBEAT | 0      | Prevent OSD Slave boards from displaying a 'disconnected' status |
 
-#### MSP_DP_RELEASE
+### MSP_DP_RELEASE
 
 | Command        | Msg Id | Notes                                                                                                   |
 | -------------- | ------ | ------------------------------------------------------------------------------------------------------- |
 | MSP_DP_RELEASE | 1      | Clears the display and allows local rendering on the display device based on telemetry information etc. |
 
-#### MSP_DP_CLEAR_SCREEN
+### MSP_DP_CLEAR_SCREEN
 
 | Command             | Msg Id | Notes             |
 | ------------------- | ------ | ----------------- |
 | MSP_DP_CLEAR_SCREEN | 2      | Clear the display |
 
-#### MSP_DP_WRITE_STRING
+### MSP_DP_WRITE_STRING
 
 | Command             | Msg Id | Notes          |
 | ------------------- | ------ | -------------- |
@@ -103,19 +103,19 @@ The `attribute` parameter is encoded thus.
 | Reserved                   | 2 - 5 | Must be 0                                                     |
 | Font number                | 0 - 1 | Selects one of four fonts, each of 256 8 bit characters       |
 
-#### MSP_DP_DRAW_SCREEN
+### MSP_DP_DRAW_SCREEN
 
 | Command            | Msg Id | Notes                                                              |
 | ------------------ | ------ | ------------------------------------------------------------------ |
 | MSP_DP_DRAW_SCREEN | 4      | Triggers the display of a frame after it has been cleared/rendered |
 
-#### MSP_DP_OPTIONS
+### MSP_DP_OPTIONS
 
 | Command        | Msg Id | Notes                                                                                                                                                                                                            |
 | -------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | MSP_DP_OPTIONS | 5      | Not used by Betaflight. Used by INAV and Ardupilot to set display resolution. 0 = SD (30x16), 1 = HD (50x18), 2 = 30x16 SD grid centered in an HD 50x18 grid (HDZero uses), 3 = 60x22 ( used by INAV / DJI WTF ) |
 
-#### MSP_DP_SYS
+### MSP_DP_SYS
 
 | Command    | Msg Id | Notes                                                                  |
 | ---------- | ------ | ---------------------------------------------------------------------- |

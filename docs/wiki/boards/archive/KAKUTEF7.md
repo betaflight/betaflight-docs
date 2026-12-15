@@ -20,10 +20,10 @@ IMU updated to MPU6000,Re-designed and more reliable damping structure
 ## Image
 
 Top View
-![](/img/boards/kakutef7/kakutef7_top.jpg?raw=true)
+![Kakute F7 top](/img/boards/kakutef7/kakutef7_top.jpg?raw=true)
 
 Bottom View
-![](/img/boards/kakutef7/kakutef7_bottom.jpg?raw=true)
+![Kakute F7 bottom](/img/boards/kakutef7/kakutef7_bottom.jpg?raw=true)
 
 ## Specifications
 
@@ -43,7 +43,7 @@ Bottom View
 ## Pinout Diagram
 
 `Top View`
-![](/img/boards/kakutef7/kakutef7_pin_diagram.jpg?raw=true)
+![Kakute F7 pin diagram](/img/boards/kakutef7/kakutef7_pin_diagram.jpg?raw=true)
 
 ## Target Code
 

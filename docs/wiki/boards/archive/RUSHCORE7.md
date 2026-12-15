@@ -19,7 +19,7 @@ This board use the STM32F722RET6 microcontroller and have the following features
 - Supports GPS
 - More about: www.rushfpv.com
 
-### Uarts
+## Uarts
 
 | Value | Identifier | RX   | TX   | Notes                              |
 | ----- | ---------- | ---- | ---- | ---------------------------------- |
@@ -29,21 +29,21 @@ This board use the STM32F722RET6 microcontroller and have the following features
 | 4     | USART4     | PA1  | PA0  | PA0 FOR RSSI/FPORT/TEL etc         |
 | 5     | USART5     | PD2  | PC12 | PC12 TRAMP/SmartAudio              |
 
-### I2C
+## I2C
 
 | Value | Identifier | function | pin | Notes |
 | ----- | ---------- | -------- | --- | ----- |
 | 1     | I2C1       | SDA      | PB9 |
 | 2     | I2C1       | SCL      | PB8 |
 
-### Buzzer/LED output
+## Buzzer/LED output
 
 | Value | Identifier | function | pin  | Notes    |
 | ----- | ---------- | -------- | ---- | -------- |
 | 1     | LED0       | LED      | PC13 | On board |
 | 2     | Buzzer     | BEE      | PB1  |
 
-### VBAT input with 1/10 divider ratio,Current signal input,Analog/digit RSSI input
+## VBAT input with 1/10 divider ratio,Current signal input,Analog/digit RSSI input
 
 | Value | Identifier | function | pin | Notes |
 | ----- | ---------- | -------- | --- | ----- |
@@ -51,7 +51,7 @@ This board use the STM32F722RET6 microcontroller and have the following features
 | 2     | ADC1       | CURR     | PC3 |
 | 3     | ADC1       | RSSI     | PA0 |
 
-### 9 Outputs
+## 9 Outputs
 
 | Value | Identifier | function | pin  | Notes                    |
 | ----- | ---------- | -------- | ---- | ------------------------ |
@@ -65,7 +65,7 @@ This board use the STM32F722RET6 microcontroller and have the following features
 | 8     | TIM2_CH4   | PWM      | PB11 | DMA LED_STRIP            |
 | 9     | TIM3_CH3   | PWM      | PB0  | FPV Camera Control(FCAM) |
 
-### Gyro & ACC ,support ICM20602 and MPU6000
+## Gyro & ACC ,support ICM20602 and MPU6000
 
 | Value | Identifier | function | pin | Notes              |
 | ----- | ---------- | -------- | --- | ------------------ |
@@ -75,7 +75,7 @@ This board use the STM32F722RET6 microcontroller and have the following features
 | 4     | SPI1       | CS       | PA4 | MPU6000 & ICM20602 |
 | 5     | SPI1       | INT      | PC4 | MPU6000 & ICM20602 |
 
-### OSD MAX7456
+## OSD MAX7456
 
 | Value | Identifier | function | pin  | Notes |
 | ----- | ---------- | -------- | ---- | ----- |
@@ -84,7 +84,7 @@ This board use the STM32F722RET6 microcontroller and have the following features
 | 3     | SPI2       | MOSI     | PB15 |
 | 4     | SPI2       | CS       | PB12 |
 
-### 16Mbyte flash
+## 16Mbyte flash
 
 | Value | Identifier | function | pin  | Notes |
 | ----- | ---------- | -------- | ---- | ----- |
@@ -93,7 +93,7 @@ This board use the STM32F722RET6 microcontroller and have the following features
 | 3     | SPI3       | MOSI     | PB5  |
 | 4     | SPI3       | CS       | PC15 |
 
-### SWD
+## SWD
 
 | Pin | Function | Notes |
 | --- | -------- | ----- |

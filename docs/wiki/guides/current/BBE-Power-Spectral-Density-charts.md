@@ -1,6 +1,6 @@
-# Blackbox Explorer Power Spectral Density Charts
+# Blackbox Viewer Power Spectral Density Charts
 
-The Blackbox Explorers spectrum analyser can show power spectral density (PSD) charts
+The spectrum analyser in the Blackbox Viewer of the Betaflight App can show power spectral density (PSD) charts
 ![image](/img/blackbox/psd_1.jpg)
 
 The power spectral density charts show the noises level in standard dBm/Hz units.
@@ -38,7 +38,7 @@ It looks like power spectral density by RPM.
 But the power spectral density by RPM is more helpfull, when the RPM filter works.
 ![image](/img/blackbox/psd_7.jpg)
 
-## Blackbox Explorer Power spectral density curves comparison
+## Blackbox Viewer power spectral density curves comparison
 
 It possible to compare several spectrums by using of power spectral density spectrum chart.
 It possible to compare up to 6 spectrums.

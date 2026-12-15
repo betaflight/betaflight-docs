@@ -32,7 +32,7 @@ DO NOT PASTE OLD DUMPS INTO THE CLI!
 The defaults are OK for a normal 4S 2400-2600kV 5" quad. For high thrust to weight ratio quads, eg 6S or ultralight builds, cut all the PID values by at least a third for your first flights.
 :::
 
-### What should I notice if I fly defaults?
+## What should I notice if I fly defaults?
 
 - Cooler motors
 - Similar propwash at low rpm, improved propwash control when throttle is maintained through turns
@@ -40,7 +40,7 @@ The defaults are OK for a normal 4S 2400-2600kV 5" quad. For high thrust to weig
 - Greater precision in tight, fast turns
 - A 'smoother' feel and cleaner sound to the motors
 
-### I'm a freestyle pilot, what should I paste into the CLI?
+## I'm a freestyle pilot, what should I paste into the CLI?
 
 The goal is smoothness. Using your old PID's is fine, set D_MIN to about 75% of your previous D value, and take a bit off your old P and D values.
 
@@ -73,7 +73,7 @@ set f_yaw = 35
 set iterm_rotation = OFF
 ```
 
-### My freestyle quad has a single slow bounce-back after a flip...
+## My freestyle quad has a single slow bounce-back after a flip...
 
 This is usually caused by the `iterm_relax_cutoff` value being too high for your quad. Test by increasing the value in the CLI to confirm that a higher value makes it worse, then try progressively lower values until it no longer bothers you. The optimal value is the highest value that doesn't give you the bounce-back. If it's a freestyle quad, also `set iterm_relax_type = gyro`, which prolongs the I inhibition and is better for freestyle quads with this particular issue. The snippet above should be sufficient for most freestyle machines.
 
@@ -81,7 +81,7 @@ The downside of using gyro type iterm_relax, and low cutoff values, is that the 
 
 The defaults are a bit of a compromise; use the snippets as starting points.
 
-### I'm more of a race pilot... or 6S/lightweight responsive machines
+## I'm more of a race pilot... or 6S/lightweight responsive machines
 
 Here the goal is responsiveness, lots of I, the least D possible to better handle bent props, with propwash and flip control of lesser importance.
 
@@ -115,7 +115,7 @@ set iterm_rotation = OFF
 set thrust_linear = 0
 ```
 
-### Help! It just took off straight up when I armed!
+## Help! It just took off straight up when I armed!
 
 This is hypersensitivity to D that has as the underlying cause either flexy arms, high power to weight ratio, faulty gyros or other prop/frame resonance issues.
 For 6S quads you should first cut PIDs by about a third.
@@ -156,7 +156,7 @@ set d_yaw = 0
 
 Sometimes prop / arm resonance requires a fixed D notch as well, but usually not. RPM based multiple notch filtering should be great for these machines.
 
-### I've already got a perfect tune on 3.5, I just want it to fly the same
+## I've already got a perfect tune on 3.5, I just want it to fly the same
 
 The snippet below configures the 4.0 filtering to match 3.5. Provided you have a really good tune in 3.5, these settings should have your quad flying almost exactly the same in 4.0. Latency will be slightly reduced at higher rpm and motors may be a little bit cooler, but overall it should be much the same. Try these settings if you're having trouble getting a good result in 4.0 and know it was good in 3.5.
 

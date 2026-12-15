@@ -1,23 +1,23 @@
 # Setup for Fixed Wing Aircraft
 
-### **_If you're looking to fly a simple delta wing, scroll to bottom._**
+## **_If you're looking to fly a simple delta wing, scroll to bottom._**
 
 Some have asked if BetaFlight can control a Fixed wing aircraft.
 
-### Boris' Note:
+## Boris' Note:
 
-#### I would not trust this as nobody is testing it, but it may work.
+### I would not trust this as nobody is testing it, but it may work.
 
-#### iNav fork puts a lot of effort in airplane modes. Its better to try them.
+### iNav fork puts a lot of effort in airplane modes. Its better to try them.
 
-#### The page is to help those that wish to Experiment and Test Fixed Wing functionality with BetaFlight.
+### The page is to help those that wish to Experiment and Test Fixed Wing functionality with BetaFlight.
 
-#### Do Remember that YOU are the TESTER.
+### Do Remember that YOU are the TESTER.
 
 Reference the [Betaflight resource remapping](/docs/wiki/guides/current/Resource-remapping).
 Note: Pin re-mapping requires BetaFlight 3.1 an higher.
 
-#### AresFPV asked this in Boris' ßF Thread and then did research on how to do this. His findings are:
+### AresFPV asked this in Boris' ßF Thread and then did research on how to do this. His findings are:
 
 Fixed wing success:
 For the few of you that are trying to get fixed wing working in BetaFlight, I've been able to have some success on the bench. I'm using BetaFlight because iNAV doesn't have the piko blx target yet. This post helped a lot: https://www.rcgroups.com/forums/showpost.php?p=36886595&postcount=45058
@@ -31,7 +31,7 @@ The modes and mixes work fine for me as-is and I expect that everything else wil
 
 ---
 
-#### A note from Maine_Guy 1-25-20
+### A note from Maine_Guy 1-25-20
 
 The notes below did not help me in my quest to get my 4 channel micro F4 board running (although helpful). Persistence, luck, and the latest build did.
 
@@ -75,7 +75,7 @@ The new version of Betaflight allows for timer remapping, which may alleviate is
 
 ---
 
-#### A Post by RCvehicleGuy:
+### A Post by RCvehicleGuy:
 
 Well I messed with trying to get betaflight to work with an airplane. It was clearly not intended to work.
 What I wanted to do was use the resource command to put servos 1-4 on motor outputs 1-4 on my naze board and do a custom smix to assign stabilized roll, stabilized elevator, rc throttle, and stabilized rudder to the outputs respectively. Like a futaba radio. It sounds simple but for the life of me couldn't get it to work last night. I think something is broken somewhere, these possibilities haven't been tested I would think, seeing as betaflight is designed for acro-quad flying it really only gets tested on acro-quads.
@@ -141,7 +141,7 @@ I'm not aware of a servo update frequency parameter but having one could be good
 
 I think that's everything I learned so far regarding betaflight and planes.
 
-#### Post by: touchthebitum
+### Post by: touchthebitum
 
 Not a great video (first test in LOS flight) but it is only to illustrate that Betaflight can work pretty good with a fixed wing.
 I'm impressed of the landing speed in acc mode. It was very windy (about 20kmh)
@@ -151,7 +151,7 @@ https://youtu.be/DpmqeoRGwgA
 
 # Betaflight-Compatible FC on an EPP Foam Plane
 
-#### by etheli
+## by etheli
 
 I wanted to add a Betaflight-compatible flight controller to a 28" EPP foam plane to get support for OSD, FrSky SBUS receiver, easy VTX frequency configuration, and stabilized flight modes. It took a bit of research and tweaking to come up with a good Betaflight configuration for airplane use. The configuration I came up with lays out on the F3 Omnibus board like this:
 
@@ -206,7 +206,7 @@ For the self-leveling flight mode to work well, the plane should be in a somewha
 
 # Betaflight for a **Flying Delta Wing** (Using a Betaflight F3)
 
-#### by DangerFlite
+## by DangerFlite
 
 I've been reading the above text and following the thread on rcgroups trying to get a simple rate mode working on my delta wing using a Betaflight F3. I ran into problems because:
 
@@ -217,7 +217,7 @@ I've been reading the above text and following the thread on rcgroups trying to 
 
 So far I have the flight controller working great in passthrough mode (manual flight), Acro/rate mode (stabilised), and Angle mode (self-level). Even in passthrough mode the BFF3 is still useful as it enabled the use of an SBUS receiver, telemetry, battery monitoring, and an excellent OSD.
 
-#### Wiring configuration
+## Wiring configuration
 
 - Connect the ESC to 'M1' pad on the Betaflight F3 (1/2 in below image)
 - Connect left elevon servo to 'M3' pad on the Betaflight F3 (3 in below image)
@@ -225,7 +225,7 @@ So far I have the flight controller working great in passthrough mode (manual fl
 
 ![betaflight mixer](http://i.imgur.com/EU7EVEJ.png)
 
-#### Betaflight Settings
+## Betaflight Settings
 
 - Flash betaflight with full chip erase
 - Configure your ports / receiver / other settings as normal
@@ -243,9 +243,9 @@ So far I have the flight controller working great in passthrough mode (manual fl
 
 # Betaflight for a **Flying Delta Wing** (Using a Matek F405 and Matek FCHUB-W PDB)
 
-#### by druckgott
+## by druckgott
 
-#### Wiring configuration
+## Wiring configuration
 
 - Connect the ESC to 'M1' pad on the Matek FCHUB-W PDB
 - Connect left elevon servo to 'SV3' pad on the Matek FCHUB-W PDB
@@ -261,7 +261,7 @@ You have now to MAP the Servos to this Pins:
 
 Now it works
 
-#### Some troubleshooting and extra notes:
+## Some troubleshooting and extra notes:
 
 If your plane reacts correctly to roll but wrongly to pitch (or vice versa), swap the resource assignments of the servos
 

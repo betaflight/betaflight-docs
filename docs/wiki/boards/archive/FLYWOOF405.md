@@ -14,7 +14,7 @@ This board use the STM32F405RGT6 microcontroller and have the following features
 - Supports I2C device extend(baro/compass/OLED etc)
 - Supports GPS
 
-### All uarts have pad on board
+## All uarts have pad on board
 
 | Value | Identifier | RX   | TX   | Notes                          |
 | ----- | ---------- | ---- | ---- | ------------------------------ |
@@ -24,21 +24,21 @@ This board use the STM32F405RGT6 microcontroller and have the following features
 | 4     | USART5     | PD2  | /    | PAD ESC sensor                 |
 | 5     | USART6     | PC7  | PC6  | PAD USE FOR GPS/BLE etc        |
 
-### I2C with GPS port together.Use for BARO or compass etc
+## I2C with GPS port together.Use for BARO or compass etc
 
 | Value | Identifier | function | pin | Notes           |
 | ----- | ---------- | -------- | --- | --------------- |
 | 1     | I2C1       | SDA      | PB9 | with GPS outlet |
 | 2     | I2C1       | SCL      | PB8 | with GPS outlet |
 
-### Buzzer/LED output
+## Buzzer/LED output
 
 | Value | Identifier | function | pin  | Notes |
 | ----- | ---------- | -------- | ---- | ----- |
 | 1     | LED0       | LED      | PC14 |
 | 2     | BEEPER     | BEE      | PC13 |
 
-### VBAT input with 1/10 divider ratio,Current signal input,Analog/digit RSSI input
+## VBAT input with 1/10 divider ratio,Current signal input,Analog/digit RSSI input
 
 | Value | Identifier | function | pin | Notes        |
 | ----- | ---------- | -------- | --- | ------------ |
@@ -46,7 +46,7 @@ This board use the STM32F405RGT6 microcontroller and have the following features
 | 2     | ADC1       | CURR     | PC2 | DMA2_Stream0 |
 | 3     | ADC1       | RSSI     | PC1 | DMA2_Stream0 |
 
-### 8 Outputs, 1 PPM input
+## 8 Outputs, 1 PPM input
 
 | Value | Identifier | function | pin | Notes                    |
 | ----- | ---------- | -------- | --- | ------------------------ |
@@ -62,7 +62,7 @@ This board use the STM32F405RGT6 microcontroller and have the following features
 | 10    | TIM8_CH3   | LED      | PC8 | DMA2_Stream2 LED_STRIP   |
 | 11    | TIM1_CH2   | PWM      | PA9 | FPV Camera Control(FCAM) |
 
-### Gyro & ACC ICM20689
+## Gyro & ACC ICM20689
 
 | Value | Identifier | function | pin | Notes |
 | ----- | ---------- | -------- | --- | ----- |
@@ -71,7 +71,7 @@ This board use the STM32F405RGT6 microcontroller and have the following features
 | 3     | SPI1       | MOSI     | PA7 |
 | 4     | SPI1       | CS       | PC4 |
 
-### OSD MAX7456
+## OSD MAX7456
 
 | Value | Identifier | function | pin  | Notes |
 | ----- | ---------- | -------- | ---- | ----- |
@@ -80,7 +80,7 @@ This board use the STM32F405RGT6 microcontroller and have the following features
 | 3     | SPI3       | MOSI     | PC12 |
 | 4     | SPI3       | CS       | PB14 |
 
-### 16Mbyte flash
+## 16Mbyte flash
 
 | Value | Identifier | function | pin  | Notes |
 | ----- | ---------- | -------- | ---- | ----- |
@@ -89,7 +89,7 @@ This board use the STM32F405RGT6 microcontroller and have the following features
 | 3     | SPI3       | MOSI     | PC12 |
 | 4     | SPI3       | CS       | PB3  |
 
-### SWD
+## SWD
 
 | Pin | Function | Notes |
 | --- | -------- | ----- |

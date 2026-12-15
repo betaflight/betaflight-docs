@@ -43,8 +43,8 @@ following principles in mind:
 With the above principles in mind we can distill three attributes we
 should optimize for:
 
-|                    |                                                                                                                                                                                                                                                                                                                                        |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Goal | Meaning |
+| --- | --- |
 | **Consistency**    | Consistency is the ability of the craft to behave based in a consistent and predictable manner given the provided stick inputs. The more predictable is the quad behaving the more **precision and confidence the pilot will gain**.                                                                                                   |
 | **Attitude Hold**  | Attitude hold is the ability of the craft to keep it’s trajectory and behave as expected. A quadcopter with good attitude resists changes in orientation from outside forces, and responds only to user stick inputs. These outside forces can include wind, propwash, vibrations, and other forces. Attitude provides **smoothness**. |
 | **Responsiveness** | Responsiveness is the ability of the craft to track setpoint (stick inputs) as close as possible. A responsive quad has very **low latency and feels connected**.                                                                                                                                                                      |
@@ -72,7 +72,7 @@ performing the PID tuning.
 
 #### Suggested setting: values for a 5"
 
-|                                           | **Value**       |
+| **Setting**                               | **Value**       |
 | ----------------------------------------- | --------------- |
 | **VBat Sag Period (vbat_sag_lpf_period)** | 200 (20 second) |
 | **VBat compensation**                     | 40-70           |
@@ -109,7 +109,7 @@ feels sloppy increasing the gain could improve the overall attitude.
 
 ### Suggested settings: values for a 5"
 
-|           | **P** | **I**  | **D** |
+| **Axis**  | **P** | **I**  | **D** |
 | --------- | ----- | ------ | ----- |
 | **Roll**  | 60-70 | 90-100 | 40-50 |
 | **Pitch** | 60-70 | 90-100 | 40-50 |

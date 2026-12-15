@@ -218,15 +218,15 @@ Failsafe delays are configured in 0.1 second steps.
 1 step = 0.1sec
 1 second = 10 steps
 
-#### `failsafe_delay`
+### `failsafe_delay`
 
 Guard time, or Failsafe Stage 1 period; the time before for failsafe Stage 2 activation after a lost signal. This is the amount of time the flight controller waits, after a signal loss, before activating Stage 2 Failsafe.
 
-#### `failsafe_off_delay`
+### `failsafe_off_delay`
 
 In Landing Mode, the time from Stage 2 initiation until the motors finally turn off. Throttle will be at 'failsafe_throttle' for this period of time. If you fly at higher altitudes you may need more time to descend safely.
 
-#### `failsafe_throttle`
+### `failsafe_throttle`
 
 Throttle level used wile in Stage 2 Landing Mode. Specify a value that causes the aircraft to descend at about 1M/sec (relatively slowly).
 
@@ -234,7 +234,7 @@ Throttle level used wile in Stage 2 Landing Mode. Specify a value that causes th
 Default is set to 1000 which means throttle off, and will cause the quad to descend very rapidly
 :::
 
-#### `failsafe_switch_mode`
+### `failsafe_switch_mode`
 
 Configure the RC switched failsafe action. It can be one of:
 
@@ -244,35 +244,35 @@ Configure the RC switched failsafe action. It can be one of:
   - setting `failsafe_switch_mode` to `STAGE2`, `failsafe_procedure` to `DROP`, and `failsafe delay` to 2. This gives a 200ms delay signal validation period, the shortest allowed, so that transient glitches on the failsafe channel will not falsely trigger a disarm. Drop recovery can be made faster than Kill by configuring a short `failsafe_recovery_delay` time (which can be as short as 200ms).
   - using the arm switch. This does not introduce re-arming locking.
 
-#### `failsafe_throttle_low_delay`
+### `failsafe_throttle_low_delay`
 
 Time throttle level must have been below `min_throttle` to prevent false failsafe initiation when the link is established after powering up the quad.
 
 See [Rx documentation](/docs/wiki/guides/current/Rx).
 
-#### `failsafe_procedure`
+### `failsafe_procedure`
 
 - `DROP`: Just kill the motors and disarm (crash the craft). Re-arming is locked until RC link is available for at least 3 seconds and the arm switch (if used) is in the OFF position.
 - `AUTO-LAND`: Enable an auto-level mode, center the flight sticks and set the throttle to a predefined value (`failsafe_throttle`) for a predefined time (`failsafe_off_delay`). This should allow the craft to come to a safer landing. Re-arming is locked until RC link is available for at least 30 seconds and the arm switch (if used) is in the OFF position.
   = `GPS_RESCUE` : Enable GPS Rescue.
 
-#### `failsafe_recovery_delay`
+### `failsafe_recovery_delay`
 
 Time for a recovered signal to be considered valid while in Stage 2 Failsafe. The signal must be 'good' for at least this time before control is returned to the pilot; the pilot cannot re-arm during this period. In GPS Return mode, this is the time required before the pilot's stick inputs will be assessed for the restoration of control. In Betaflight 4.5, this period is 0.5s by default, unless the `RACE_PRO` option was built into the firmware, when it is 0.1s by default. In Betaflight 4.4, this period is 1.0s. `RXLOSS` will still be shown in the OSD during the `failsafe_recovery_delay` period, since technically the signal is not yet considered OK.
 
 Note that during the `failsafe_recovery_delay` period, the quad cannot be re-armed. To be re-armed, the quad must first be disarmed. If the arm stick is in the armed position when the `failsafe_recovery_delay` expires, the warning `NOT_DISARMED` will be shown. It means that you need to toggle the arm switch back to the disarm position, and then you can re-arm.
 
-#### `failsafe_stick_threshold`
+### `failsafe_stick_threshold`
 
 For GPS Return, the angle in degrees that the sticks must be 'wiggled' away from center in order to return control to the pilot, assuming the signal has already recovered.
 
 The idea is that as the quad flies home, the pilot leaves the sticks centered. Once they get video back, and see that Rx signal has returned, moving the sticks allows the pilot to regain control at a time that suits them, rather than just immediately signal returns.
 
-#### `rx_min_usec`
+### `rx_min_usec`
 
 The lowest channel value considered valid. e.g. PWM/PPM pulse length
 
-#### `rx_max_usec`
+### `rx_max_usec`
 
 The highest channel value considered valid. e.g. PWM/PPM pulse length
 

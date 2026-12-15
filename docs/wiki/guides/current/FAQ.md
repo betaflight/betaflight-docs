@@ -627,7 +627,7 @@ The [Firmware Installation](/docs/wiki/getting-started/firmware-installation) ha
 
 Yes, it is the intention that this will happen gradually over time. Sometimes features from CleanFlight also get merged into BetaFlight too. This code merge (in both directions) has already started happening from BetaFlight V2.4.0 and CleanFlight V1.12 onwards.
 
-#### Question posted and Boris' answer after the 3.0.0 Released:
+### Question posted and Boris' answer after the 3.0.0 Released:
 
 Q by Ede2016- Does this mean from now on BetaFlight and CleanFlight are independent from each other?
 I thought the idea was that BetaFlight is for all the Beta testers (a lot by now) and CleanFlight should be for "normal" pilots who can wait a few months for updates - after they are beta tested and stable.
@@ -1044,7 +1044,7 @@ All these FC can run esc up to 32K esc update rate at no extra penalty. Always c
 
 ## Is PID tuning any different at different PIDC rates ?
 
-#### From Boris (31 July 2016)
+### From Boris (31 July 2016)
 
 But here is the thing. There was a discussion before about whether P needs to be readjusted on higher looptimes. Some claimed to feel the difference 1k vs 8k for example and claimed retuning was needed. Were those feeling a placebo?
 The answer is not conclusive yet, but from my tests there seems to be a difference what can be explained.
@@ -1097,7 +1097,7 @@ Rates = Far stick feel
 Rc expo / yaw expo is actually not necessary at all.
 Just adjust till it feels good.
 
-#### Boris:
+### Boris:
 
 Didn't I explain already 3 times that he just needs to enter one command to disable the feature and have old fashioned linear rate between 0 to 2000deg/sec
 The choice is there for everybody and different styles. There are no assumptions.
@@ -1106,11 +1106,11 @@ Note: Super Expo uses floating point math and when enabled uses much more CPU cy
 Boris states: There is more than just super expo.
 Just lower the looptime on F1 boards. 4k doesn't make it fly better.
 
-#### compudaze's method:
+### compudaze's method:
 
 what I did for 2.8 was adjust rates until my deg/sec at 2000us matched what it was for 2.7 with super expo. Then I adjusted rc rate until my deg/sec at 1750us matched what it was for 2.7 with super expo. It's not that simple though as you'll need to keep playing with the number to get it exact. just keep in mind rates more effects end stick while rc rare more effects center stick.
 
-#### More from Boris:
+### More from Boris:
 
 Those steps really depend on chosen rc rate. Smaller rc rate = smaller rate steps.
 
@@ -1132,7 +1132,7 @@ rc expo: add expo curve to existing rate
 Old rates:
 rc rate and rates = equal....bot liniear. How confusing was that?
 
-#### Another explanation from RC Slater:
+### Another explanation from RC Slater:
 
 Everyone should set everything that has the word Expo in it to 0. I know by default it is set to .10, but Boris himself has said it's unnecessary, and you should remove it.
 
@@ -1204,7 +1204,7 @@ You can achieve more or less the same curve with both expo and s.rates, it just 
 
 ## How do I solve Yaw twitches or mid throttle oscillations ?
 
-#### A Very Short Overview of the issue and cures:
+### A Very Short Overview of the issue and cures:
 
 - Gyro issues can happen on any of the Gyro chips used. If you see either Yaw Twitches or excessive noise on any axis (A BlackBox Log is a definitive method to see these) then first try proper Soft Mounting of the FC.
 - Soft mounting the FC must be done properly to ensure No vibrations get to the FC board (Gyro) through the mounting.
@@ -1215,7 +1215,7 @@ You can achieve more or less the same curve with both expo and s.rates, it just 
 
 The following are extracted from posts about this issues with Observations, Theories, Discussions and suggested solutions. Read through all the discussion and follow the links to learn almost all there is about the issue and solutions.
 
-##### First reports of issue:
+#### First reports of issue:
 
 Many people have yaw twitches or oscillations at mid-throttle and many do not. All that have this issue seem to be running FCs that use the MPU6500 gyro chip (Naze32 rev6, LUX, others) and newer motors. Boris B was one that did not have this issue with the 6500 gyro until he upgraded to newer, stronger motors. Many have cured this by soft mounting the FC board but this has not worked in all cases.
 
@@ -1224,7 +1224,7 @@ http://www.rcgroups.com/forums/showthread.php?t=2718308#post35460394
 
 Much discussion and experimenting is showing that this is an issue with both mechanical and electrical noise getting into the gyro and effecting the Yaw. Following is some of the discussion.
 
-#### Post from Boris
+### Post from Boris
 
 Anyway something I want to share with you. As you all know I have been flying MPU6500 on several quads without any significant issues for a while. I knew those were a bit more sensitive, but didnt really bother me. I never had any twitches and problems like some had....until this week!
 So what happened. I was flying with my trusty CM2204 2300kv cobras on pretty much all my setups till recently. Since I swapped to 5S I experienced that those motors were not ideal for that power so I went searching for new alternative motors. That's exactly where the issues started.
@@ -1233,29 +1233,29 @@ Than I swapped them by cyclone (mpu6000) board and boom.....double as high pids 
 
 No news. But really funny to experience these issues by myself for once the first time.
 
-#### Originally Posted by Cheredanine
+### Originally Posted by Cheredanine
 
 Interesting it happened on all three FC,
 Assume you didn't try soft mounting, what motors were you using?
 
-#### Originally Posted by Boris
+### Originally Posted by Boris
 
 2 of them were soft mounted my DOGE was not. The new cobra motors I was trying out were absolutely smooth on the bench. But somehow at certain RPM the gyro would go nuts. Would love to understand that better. Just random yaw twitches etc like we have seen many times reported on those gyros.
 After putting cyclone on the exact same quads above with everything else just same absolutely smooth like on the bench. O yeah and cyclone was hardmounted!
 I actually even tried 2 different motors. Cobra Champion serie 2205 2300kv and Brotherhobby 2205 2300 kv. There is certainly nothing wrong with the motors. There is just some kind of resonant frequency what upsets the MPU6500. And yes I switched back and fourth between my old CM2204's and CM2206 motors, which were smooth at all times.
 
-#### Originally Posted by prokreat
+### Originally Posted by prokreat
 
 My money is on the stronger magnets messing with the 6500.
 
-#### Originally Posted by Boris
+### Originally Posted by Boris
 
 It really seems like that! The better the motor quality it seems to affect it more. I really wonder if this is all related to electric noise rather than vibration noise.
 
 Perhaps due to smaller factor of mpu6500 it is missing some crucial power filtering circuit.
 I know invenesense was under pressure few years ago to produce gyros with smaller form factor due to the constant huge demand from mobile phone manufacturers
 
-#### Originally Posted by waltr
+### Originally Posted by waltr
 
 There was a very short discussion about this twitch issue and adding low ESR caps and while ago in this thread. Theory here is that it is the Noise Spikes from the motors/ESCs disturbing the Gyro readings.
 
@@ -1266,11 +1266,11 @@ Another may be adding good caps right on the MPU6500 power/ground pins. From wha
 They don't seem important but actually are very important for modern electronic devices to operate.
 It could be not a direct issue with the MPU6500 chip but with schematic and PCB layout design not done properly.
 
-#### Originally Posted by joshuabardwell
+### Originally Posted by joshuabardwell
 
 I hate to say this because I know vendors with good products who have a 6500 or a 9250, but I personally would not recommend that anyone buy an FC with a 6500 or 9250, because it is just a crap-shoot whether you are going to run into these problems. Many people fly with no problem at all. Many people who have problems are able to soft mount and fix them. But some people have problems and simply cannot fix them, and that just seems like a chance that nobody should have to take, in a world where there are very good FC's using the 6000 or 6050. If there is a "glitchy" FC that you absolutely love, such as the DTFc because of its built in PDB, or the SP3 Evo because of its transponder and built in SD card reader, then buy it with the knowledge that you might be unlucky and have glitching that you can't fix. But if you are just searching around for an FC, and you have no particular love for any board, then absolutely buy one with a 6000 or 6050 chip only.
 
-#### Post from QuadMcFly
+### Post from QuadMcFly
 
 To chime in on the 6500/9250 issue, there appears to be a couple things going on here. As Boris mentioned, there seems to be an electrical noise issue here that compounds things. The MPU 6500 is extremely sensitive to voltage fluctuations on the 3.3v supply line, which raises the noise floor of the IMU. Extra power filtering will definitely help with the problem.
 
