@@ -24,6 +24,8 @@ npm run pg-msp -- --firmware-path <path-to-betaflight-repo>   # Regenerate the P
 - `docs/static/` — images and downloads served from the site root, so `docs/static/img/x.png` is linked as `/img/x.png`
 - `tools/` — checks and generators for the docs
 
+`.github/workflows/preview.yml` requests a site preview for each pull request push by someone with write access, or when one of them adds the `Preview` label (removed again once used). It needs the `PREVIEW_APP_CLIENT_ID` and `PREVIEW_SITE_REPO` variables and the `PREVIEW_APP_KEY` secret.
+
 Sidebars are auto-generated from the folder structure (`_category_.json` sets category labels and order).
 
 ## Conventions

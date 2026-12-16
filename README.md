@@ -24,6 +24,10 @@ npm run check
 
 This checks file names, heading title case, internal links and the signal flow diagram. Pull requests run the same checks.
 
+## Previews
+
+Each pull request can get a link to a preview of the site with its changes. Pull requests from maintainers get one on every push. For other pull requests, a maintainer adds the `Preview` label after reviewing the changes, and adds it again for later pushes.
+
 ## Generated pages
 
 - `docs/development/Parameter-Group-Reference.md` and `docs/development/MSP-Protocol-Reference-Dev.md`: run `npm run pg-msp -- --firmware-path <path-to-betaflight-repo>`
