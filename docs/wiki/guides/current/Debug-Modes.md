@@ -254,40 +254,29 @@ FF_THUMB (Absolute Control Correction):
 
 ## SENSOR FUSION GYRO BOARDS:
 
-DUAL_GYRO_RAW:
+MULTI_GYRO_RAW:
 
 - [0] = roll: RAW gyro #1 data (NOT scaled to Deg/sec)
 - [1] = pitch: RAW gyro #1 data (NOT scaled to Deg/sec)
 - [2] = roll: RAW gyro #2 data (NOT scaled to Deg/sec)
 - [3] = pitch: RAW gyro #2 data (NOT scaled to Deg/sec)
+- (And so on for up to 4 IMUs)
 
-DUAL_GYRO_SCALED:
+MULTI_GYRO_SCALED:
 
 - [0] = roll: RAW SCALED gyro #1 data (scaled to Deg/sec)
 - [1] = pitch: RAW SCALED gyro #1 data (scaled to Deg/sec)
 - [2] = roll: RAW SCALED gyro #2 data (scaled to Deg/sec)
 - [3] = pitch: RAW SCALED gyro #2 data (scaled to Deg/sec)
+- (And so on for up to 4 IMUs)
 
-DUAL_GYRO_DIFF:
+MULTI_GYRO_DIFF:
 
-- [0] = roll: gyro #1 filter – gyro #2 filtered
-- [1] = pitch: gyro #1 filter – gyro #2 filtered
-- [2] = yaw: gyro #1 filter – gyro #2 filtered
-- [3] = [empty]
-
-DUAL_GYRO_COMBINED: (programmer useful only)
-
-- [0] = [empty]
-- [1] = roll: filtered gyro (same as “gyro” trace)
-- [2] = pitch: filtered gyro (same as “gyro” trace)
-- [3] = [empty]
-
-DUAL_GYRO_COMBINED: (programmer useful only)
-
-- [0] = [empty]
-- [1] = roll: filtered gyro (same as “gyro” trace)
-- [2] = pitch: filtered gyro (same as “gyro” trace)
-- [3] = [empty]
+- [0] = roll: RAW SCALED gyro #1 data – fused gyro output
+- [1] = pitch: RAW SCALED gyro #1 data – fused gyro output
+- [2] = roll: RAW SCALED gyro #2 data – fused gyro output
+- [3] = pitch: RAW SCALED gyro #2 data – fused gyro output
+- (And so on for up to 4 IMUs)
 
 ## VTX
 
