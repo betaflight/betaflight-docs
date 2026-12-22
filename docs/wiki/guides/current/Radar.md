@@ -10,10 +10,12 @@ Radar was added in Betaflight 2027.6. It uses the same modules and the same MSP 
 
 ## What You Need
 
+- Firmware 2027.6 or later, built with the radar build option (`RADAR`). Refer to [Build Options](/docs/wiki/guides/current/Build-Options).
 - A working GPS and an OSD.
 - A free UART.
 - A radar module on every aircraft. All modules must run the same firmware.
-- A flight controller with at least 1 MB of flash. Smaller targets, like STM32F411 and STM32F722, do not include radar.
+
+A local build includes radar by default on a flight controller with at least 1 MB of flash. On smaller ones, like STM32F411 and STM32F722, it does not.
 
 ## Supported Hardware
 
@@ -156,7 +158,7 @@ save
 
 ## Troubleshooting
 
-- **No radar elements in the OSD tab.** The firmware has no radar. This happens on targets with less than 1 MB of flash, and on builds without GPS or OSD.
+- **No radar elements in the OSD tab.** The firmware has no radar. Flash firmware that is built with the radar build option (`RADAR`), GPS and OSD.
 - **Radar Peer shows `-` and the HUD is empty.** There is no GPS fix, no peer, or no trusted heading yet. Without a magnetometer, fly forward for a few seconds.
 - **No peers appear.** Check that MSP is on for the right UART at 115200 baud. Check that RX and TX are crossed. Check that the module sees the other modules.
 - **A peer is in the wrong place on the HUD.** Set the camera field of view and uptilt to match your camera.
