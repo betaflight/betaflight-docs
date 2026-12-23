@@ -289,7 +289,7 @@ For an orientation the presets cannot express, give the rotation in decidegrees 
 
 The per-axis defines set the alignment to `ALIGN_CUSTOM` on their own, so `GYRO_1_ALIGN` can be left out. If it is given, it must be `ALIGN_CUSTOM` — combining a preset such as `CW180_DEG` with per-axis values fails the build. `GYRO_1_CUSTOM_ALIGN` is the alternative, pre-composed form of the same setting, and is mutually exclusive with the per-axis defines.
 
-The gyro alignment describes how the IMU chip is oriented relative to the board's own forward marking, normally the arrow silkscreened on the PCB. This includes boards whose arrow points at 45 degrees to the PCB edges: that offset belongs in the gyro alignment, so that a board installed with its arrow facing the front of the craft needs no further correction from the user.
+The gyro alignment describes how the IMU chip is oriented relative to the board's own forward marking, the arrow silkscreened on the PCB (see [Orientation Marking](manufacturer-design-guidelines#331-orientation-marking)). This includes boards whose arrow points at 45 degrees to the PCB edges: that offset belongs in the gyro alignment, so that a board installed with its arrow facing the front of the craft needs no further correction from the user.
 
 `DEFAULT_ALIGN_BOARD_YAW` is a different thing — it describes the board being mounted at an angle to the airframe, which is a user decision rather than a property of the hardware, so it does not normally belong in a board's config.
 
