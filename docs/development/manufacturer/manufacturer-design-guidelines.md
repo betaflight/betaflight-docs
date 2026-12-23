@@ -478,7 +478,7 @@ It is highly recommended that the flight controller Manufacturer Name, Board Nam
 
 A flight controller without a clear forward arrow is not accepted for new designs. Pilots mount the board by this arrow, and a board installed the wrong way round flips out of control as soon as it arms, so the arrow must leave no doubt about which way is forward.
 
-- Silkscreen the arrow on the PCB itself. A sticker, the packaging or the product page is not a substitute.
+- Mark the arrow on the PCB itself, for example in silkscreen, exposed copper or as a routed cutout. A sticker, the packaging or the product page is not a substitute.
 - Place it where it stays visible with the board installed, clear of connectors, plugs and components that would cover it, and make it large enough to read at a glance.
 - Use one arrow only. Do not add other arrows, triangles or chevrons that could be read as a direction marker.
 - The arrow defines the forward axis of the board. Set the gyro alignment in the config relative to the arrow, so that a board installed with its arrow facing the front of the craft needs no alignment change by the user, see [Gyro Alignment Settings](creating-configuration#gyro-alignment-settings). This includes boards whose arrow points at 45 degrees to the PCB edges.
