@@ -1,21 +1,24 @@
 # Requests a site preview of a pull request. MDX runs code when the site is
-# built, so a preview is requested only for commits pushed by someone with
-# write access, or when one of them adds the Preview label after reviewing.
-# Nothing from the pull request is checked out or run here.
+# built, so a preview is requested only when someone with write access pushes to
+# their own pull request, or adds the Preview label after reviewing one.
+# The Preview request run comes from the pull request and can be altered by it,
+# so nothing it produces is trusted: the decision uses only GitHub's record of
+# the run and the pull request's current state.
 name: "Preview"
 on:
-  pull_request_target:
-    types: [opened, reopened, synchronize, labeled]
+  workflow_run:
+    workflows: ["Preview request"]
+    types: [completed]
 
 permissions: {}
 
 concurrency:
-  group: preview-${{ github.event.pull_request.number }}
+  group: preview-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_branch }}
   cancel-in-progress: true
 
 jobs:
   request:
-    if: github.event.action != 'labeled' || github.event.label.name == 'Preview'
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -29,27 +32,42 @@ jobs:
           repositories: ${{ github.event.repository.name }}
           permission-pull-requests: write
 
-      - name: Check who triggered it
+      - name: Check the pull request and who triggered it
         id: check
         env:
           GH_TOKEN: ${{ steps.docs-token.outputs.token }}
-          SENDER: ${{ github.event.sender.login }}
+          ACTOR: ${{ github.event.workflow_run.triggering_actor.login }}
+          HEAD_OWNER: ${{ github.event.workflow_run.head_repository.owner.login }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
-          permission=$(gh api "repos/${GITHUB_REPOSITORY}/collaborators/${SENDER}/permission" --jq .permission)
-          case "$permission" in
-            admin|maintain|write) echo "allowed=true" >> "$GITHUB_OUTPUT" ;;
-            *) echo "::notice::${SENDER} does not have write access, so a maintainer needs to add the Preview label" ;;
-          esac
-
-      - name: Remove the Preview label
-        if: github.event.action == 'labeled'
-        env:
-          GH_TOKEN: ${{ steps.docs-token.outputs.token }}
-          PR: ${{ github.event.pull_request.number }}
-        run: gh api -X DELETE "repos/${GITHUB_REPOSITORY}/issues/${PR}/labels/Preview" > /dev/null
+          writer() {
+            case "$(gh api "repos/${GITHUB_REPOSITORY}/collaborators/$1/permission" --jq .permission 2>/dev/null)" in
+              admin|maintain|write) return 0 ;;
+              *) return 1 ;;
+            esac
+          }
+          match=$(gh api -X GET "repos/${GITHUB_REPOSITORY}/pulls" -f state=open -f head="${HEAD_OWNER}:${HEAD_BRANCH}" |
+            jq -r --arg sha "$HEAD_SHA" 'map(select(.head.sha == $sha)) |
+              if length == 1 then .[0] | "\(.number) \(.user.login) \(any(.labels[]; .name == "Preview"))" else empty end')
+          read -r pr author labelled <<< "$match"
+          if [ -z "$pr" ]; then
+            echo "::notice::No single open pull request has ${HEAD_OWNER}:${HEAD_BRANCH} at ${HEAD_SHA} as its head"
+            exit 0
+          fi
+          if [ "$labelled" = true ]; then
+            gh api -X DELETE "repos/${GITHUB_REPOSITORY}/issues/${pr}/labels/Preview" > /dev/null
+          fi
+          if ! writer "$ACTOR"; then
+            echo "::notice::${ACTOR} does not have write access, so a maintainer needs to add the Preview label"
+          elif [ "$labelled" != true ] && ! writer "$author"; then
+            echo "::notice::Pull requests from ${author} need the Preview label from a maintainer"
+          else
+            echo "pr=${pr}" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Get a token for the site repository
-        if: steps.check.outputs.allowed
+        if: steps.check.outputs.pr
         id: site-token
         uses: actions/create-github-app-token@v3
         with:
@@ -60,12 +78,12 @@ jobs:
           permission-contents: write
 
       - name: Request the preview
-        if: steps.check.outputs.allowed
+        if: steps.check.outputs.pr
         env:
           GH_TOKEN: ${{ steps.site-token.outputs.token }}
           SITE_REPO: ${{ github.repository_owner }}/${{ vars.PREVIEW_SITE_REPO }}
-          PR: ${{ github.event.pull_request.number }}
-          SHA: ${{ github.event.pull_request.head.sha }}
+          PR: ${{ steps.check.outputs.pr }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           gh api -X POST "repos/${SITE_REPO}/dispatches" \
             -f event_type=docs-preview -F "client_payload[pr]=${PR}" -f "client_payload[sha]=${SHA}" > /dev/null

@@ -1,0 +1,16 @@
+# Runs with no secrets or permissions. It only marks a pull request event for
+# the Preview workflow, which decides from master whether to request a preview.
+name: "Preview request"
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, labeled]
+
+permissions: {}
+
+jobs:
+  request:
+    if: github.event.action != 'labeled' || github.event.label.name == 'Preview'
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - run: "true"
