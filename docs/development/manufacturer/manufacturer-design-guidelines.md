@@ -482,7 +482,7 @@ A flight controller without a clear forward arrow is not accepted for new design
 - Place it where it stays visible with the board installed, clear of connectors, plugs and components that would cover it, and make it large enough to read at a glance.
 - Use one arrow only. Do not add other arrows, triangles or chevrons that could be read as a direction marker.
 - The arrow defines the forward axis of the board. Set the gyro alignment in the config relative to the arrow, so that a board installed with its arrow facing the front of the craft needs no alignment change by the user, see [Gyro Alignment Settings](creating-configuration#gyro-alignment-settings). This includes boards whose arrow points at 45 degrees to the PCB edges.
-- Keep the arrow in the same position and direction across revisions. If a revision moves or rotates the IMU, change the gyro alignment in the config to match, not the arrow.
+- Keep the arrow in the same position and direction across revisions. A revision that moves or rotates the IMU needs its own target with the new gyro alignment, and a marking change so users can tell the revisions apart, see [3.3.2](#332-creating-design-revisions-and-communicating-changes).
 
 ### 3.3.2 Creating Design Revisions and Communicating Changes
 
