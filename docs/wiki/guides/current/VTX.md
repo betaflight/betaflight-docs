@@ -392,6 +392,14 @@ If ON and the flight controller is disarmed, the video transmitter output power 
 Otherwise, the video transmitter output power will be set to the configured `vtx_power` value.
 Note: if a receiver failsafe has occurred, the output power will not be lowered.
 
+**`vtx_armed_updates = ON|OFF`**
+If OFF (default), the VTX band, channel and frequency are written to the transmitter only while the flight controller is disarmed.
+If ON, they are also written while armed, for example when the VTX is retuned from MSP or Spektrum VTX control during flight.
+Power changes are applied while armed regardless of this setting, except while pitmode with `vtx_pit_mode_freq` is active: the output power is then set to its lowest value and a requested power change is not applied.
+
+With `vtx_pit_mode_freq` set and the pitmode switch on, band, channel and frequency updates are not applied while armed, even when `vtx_armed_updates` is ON: the VTX is not switched to the pitmode frequency, and a frequency requested through MSP remains unapplied until the switch turns off.
+If the switch turns off while armed and `vtx_armed_updates` is ON, the configured frequency is applied.
+
 **`vtx_freq = ####`**
 Allowed range: 0 - 5999
 if `vtx_band!=0` and VTX connected, shows current frequency in MHz
