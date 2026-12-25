@@ -7,8 +7,8 @@ This document describes the current variables used to configure specific element
 | Unit     | Speed | Distance | Temperature |
 | -------- | ----- | -------- | ----------- |
 | Imperial | MPH   | Miles    | Fahrenheit  |
-| Metric   | KPH   | KM       | Celcius     |
-| British  | MPH   | KM       | Celcius     |
+| Metric   | KPH   | KM       | Celsius     |
+| British  | MPH   | KM       | Celsius     |
 
 ## Affected OSD Elements
 
@@ -27,7 +27,7 @@ Note: Configuration is done in cli with `set osd_units = <UNIT>` or in the OSD t
 
 | Element | Imperial   | Metric  | British |
 | ------- | ---------- | ------- | ------- |
-| HDOP    | Fahrenheit | Celcius | Celcius |
+| PDOP    | Fahrenheit | Celsius | Celsius |
 
 The FrSky hub telemetry setting can be changed in cli by `set frsky_unit = <UNIT>`.
 For example `set frsky_unit = METRIC`
