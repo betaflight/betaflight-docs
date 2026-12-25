@@ -42,6 +42,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl'
 | Draft 2.2   | 05 July 2026      | Sync sensor defines with firmware master; add LSM6DSK320X                                                                                                                          |
 | Draft 2.3   | 12 August 2026    | Add BMI270 shared-footprint alignment define; add supported MCU platform table                                                                                                     |
 | Version 3.0 | 28 September 2026 | Align with the Hardware Policy: guidance is Preferred, Not accepted for new designs, Not recommended or Warned against; manufacturers remain free to distribute their own firmware |
+| Version 3.1 | 24 December 2026  | Require a forward arrow on the board                                                                                                                                               |
 
 Thank you for considering or continuing your development of Betaflight capable flight control hardware.
 
@@ -473,9 +474,19 @@ The table covers the families where a UART can hijack the ROM bootloader. Check 
 
 It is highly recommended that the flight controller Manufacturer Name, Board Name, and Board Design Revision be marked clearly on the flight controller itself. Where possible, indicating the firmware target name, or selecting a firmware target name to minimize confusion reduces the likelihood of an end-user attempting to configure the flight controller with an incorrect target.
 
-### 3.3.1 Creating Design Revisions and Communicating Changes
+### 3.3.1 Orientation Marking
 
-Providing sufficient marking and documentation will be required for Betaflight Supported. Screen printing on the flight controller critical information - pin identifiers, board name, revision, and manufacturer will be necessary, with sufficient detail to enable end-users to properly connect devices to the flight controller.
+A flight controller without a clear forward arrow is not accepted for new designs. Pilots mount the board by this arrow, and a board installed the wrong way round flips out of control as soon as it arms, so the arrow must leave no doubt about which way is forward.
+
+- Mark the arrow on the PCB itself, for example in silkscreen, exposed copper or as a routed cutout. A sticker, the packaging or the product page is not a substitute.
+- Place it where it stays visible with the board installed, clear of connectors, plugs and components that would cover it, and make it large enough to read at a glance.
+- Use one arrow only. Do not add other arrows, triangles or chevrons that could be read as a direction marker.
+- The arrow defines the forward axis of the board. Set the gyro alignment in the config relative to the arrow, so that a board installed with its arrow facing the front of the craft needs no alignment change by the user, see [Gyro Alignment Settings](creating-configuration#gyro-alignment-settings). This includes boards whose arrow points at 45 degrees to the PCB edges.
+- Keep the arrow in the same position and direction across revisions. A revision that moves or rotates the IMU needs its own target with the new gyro alignment, and a marking change so users can tell the revisions apart, see [3.3.2](#332-creating-design-revisions-and-communicating-changes).
+
+### 3.3.2 Creating Design Revisions and Communicating Changes
+
+Providing sufficient marking and documentation will be required for Betaflight Supported. Screen printing on the flight controller critical information - forward arrow, pin identifiers, board name, revision, and manufacturer will be necessary, with sufficient detail to enable end-users to properly connect devices to the flight controller.
 
 When creating flight controller revisions and improvements, it is strongly recommended that indications and documentations are made available, particularly when pinout changes, output rating changes, or hardware bill of material changes. Any board configuration change requiring a user to change configuration behavior must have an accompanying change in marking to indicate (e.g. changing an IMU, or altering the pinout of solder pads).
 
@@ -483,13 +494,13 @@ Following standard marking practices (e.g. V, VCC, or VBAT for battery voltage, 
 
 Providing a CLI dump file that enables users to reset their flight controller to stock configuration is needed if a dedicated target is not provided. This is particularly relevant if multiple versions of a board which share targets but have significant hardware changes are present, a CLI dump file for each flight controller revision must be made available to users.
 
-### 3.3.2 Implementing Flight Controller Designs for Ready-To-Fly Craft
+### 3.3.3 Implementing Flight Controller Designs for Ready-To-Fly Craft
 
-#### 3.3.2.1 General Recommendations and Documentation
+#### 3.3.3.1 General Recommendations and Documentation
 
 A good example of properly documenting and supporting ready-to-fly craft would be the way EMAX makes entire CLI dumps of every craft which enables users to revert systems to the as-shipped software configuration.
 
-#### 3.3.2.2 Leveraging the Betaflight Preset System
+#### 3.3.3.2 Leveraging the Betaflight Preset System
 
 One of the most powerful tools for end-users that can save significant time and reduce the likelihood of misconfiguration is the Preset system. Developing an Official Betaflight preset and generating a pull request with the assistance of the Betaflight development team allows for end-users to quickly and easily configure their craft. The versatility of selectable options, RC Link presets, and even Tune & Filter presets allow for diverse configurations of RTF craft products to be supported.
 Applying and using presets not only saves users significant time, but reduces the likelihood of data entry errors or incorrect configurations to be applied, which can be of particular importance for products aimed at less experienced users.

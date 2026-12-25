@@ -97,6 +97,7 @@ New designs using any of these are not accepted into the cloud build.
 - MPU6500 gyro: end of life.
 - SPI receivers: serial receivers are more capable and are where receiver development is heading.
 - A gyro sharing its SPI bus with other devices: it costs gyro timing.
+- No clear forward arrow on the board: pilots mount the board by it, see [Orientation Marking](manufacturer-design-guidelines#331-orientation-marking).
 - Motors M1 to M4 spread over more than one GPIO port: bitbanged DShot needs them grouped. M5 to M8 may be split across ports, for example on wing flight controllers or boards also designed for ArduPilot or INAV.
 
 ### Not Recommended
