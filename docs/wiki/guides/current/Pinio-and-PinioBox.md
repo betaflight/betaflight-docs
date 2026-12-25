@@ -52,6 +52,10 @@ CLI variable `pinio_box`, comma separated list of permanent ID of boxes, associa
 
 Permanent IDs `40` through `43` are user defined boxes, which are activated and appear as USER1 through USER4 in the list of boxes at places such as Modes tab in configurator.
 
+A USER mode only appears in the [Modes tab](/docs/wiki/app/auxiliary-tab) when its permanent ID is mapped in `pinio_box`.
+
+From firmware 2027.6, the `osd_user_modes_pos` OSD element shows the names of the active USER modes. It uses the custom names from `box_user_1_name` to `box_user_4_name` when they are set, and shows nothing when no USER mode is active.
+
 Example of `pinio_box`
 
 ```
