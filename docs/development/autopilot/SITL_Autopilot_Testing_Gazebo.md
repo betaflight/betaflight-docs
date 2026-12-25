@@ -208,7 +208,7 @@ cd ~/aeroloop_gazebo
 ./start_gazebo.sh betaloop_iris_betaflight_demo_harmonic.sdf
 ```
 
-Gazebo does not send RC packets. Send them to UDP 9004 with your own script, or use the `RcFeed` class in the SITL harness.
+Gazebo does not send RC packets. Send them to UDP 9004 with your own script, or use the `RcFeed` class in the SITL harness. To fly from a ground station over MAVLink, you do not need RC packets. Refer to [Configure SITL for a Ground Station](#configure-sitl-for-a-ground-station).
 
 ### Physics Settings
 
@@ -251,6 +251,26 @@ save
 - The virtual magnetometer has no calibration. `mag_calibration = 1,1,1` marks it as calibrated, so that the autopilot trusts the heading.
 
 Then add a flight plan with the `waypoint` command, or with the Flight Plan tab. Refer to [The waypoint Command](/docs/wiki/guides/current/Flight-Plan-and-Autopilot#the-waypoint-command).
+
+### Configure SITL for a Ground Station
+
+To fly from a ground station over MAVLink, for example with the [MAVLink tab](/docs/wiki/app/mavlink-tab) or QGroundControl, use these settings. You do not need `aux` lines or RC packets.
+
+```
+feature -RX_UDP
+feature RX_SERIAL
+set rx_uart = UART2
+set serialrx_provider = MAVLINK
+set mag_calibration = 1,1,1
+save
+```
+
+- The receiver settings make UART2 (`tcp://127.0.0.1:5762`) the MAVLink receiver. The same port sends the MAVLink telemetry.
+- Without `mag_calibration`, SITL refuses the take-off, because the autopilot has no heading.
+
+SITL stops after `save`. Start it again from the same directory.
+
+Send the take-off command while the aircraft is disarmed. The take-off arms the aircraft. An arm command alone is refused in Acro, Angle and Horizon when there is no stick input. For the commands, refer to [Flying With QGroundControl](/docs/wiki/guides/current/Flying-With-QGroundControl#in-sitl).
 
 ## Fly a Mission
 
