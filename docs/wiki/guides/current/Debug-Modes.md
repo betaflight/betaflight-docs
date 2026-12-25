@@ -254,40 +254,29 @@ FF_THUMB (Absolute Control Correction):
 
 ## SENSOR FUSION GYRO BOARDS:
 
-DUAL_GYRO_RAW:
+MULTI_GYRO_RAW:
 
 - [0] = roll: RAW gyro #1 data (NOT scaled to Deg/sec)
 - [1] = pitch: RAW gyro #1 data (NOT scaled to Deg/sec)
 - [2] = roll: RAW gyro #2 data (NOT scaled to Deg/sec)
 - [3] = pitch: RAW gyro #2 data (NOT scaled to Deg/sec)
+- (And so on for up to 4 IMUs)
 
-DUAL_GYRO_SCALED:
+MULTI_GYRO_SCALED:
 
 - [0] = roll: RAW SCALED gyro #1 data (scaled to Deg/sec)
 - [1] = pitch: RAW SCALED gyro #1 data (scaled to Deg/sec)
 - [2] = roll: RAW SCALED gyro #2 data (scaled to Deg/sec)
 - [3] = pitch: RAW SCALED gyro #2 data (scaled to Deg/sec)
+- (And so on for up to 4 IMUs)
 
-DUAL_GYRO_DIFF:
+MULTI_GYRO_DIFF:
 
-- [0] = roll: gyro #1 filter – gyro #2 filtered
-- [1] = pitch: gyro #1 filter – gyro #2 filtered
-- [2] = yaw: gyro #1 filter – gyro #2 filtered
-- [3] = [empty]
-
-DUAL_GYRO_COMBINED: (programmer useful only)
-
-- [0] = [empty]
-- [1] = roll: filtered gyro (same as “gyro” trace)
-- [2] = pitch: filtered gyro (same as “gyro” trace)
-- [3] = [empty]
-
-DUAL_GYRO_COMBINED: (programmer useful only)
-
-- [0] = [empty]
-- [1] = roll: filtered gyro (same as “gyro” trace)
-- [2] = pitch: filtered gyro (same as “gyro” trace)
-- [3] = [empty]
+- [0] = roll: RAW SCALED gyro #1 data – fused gyro output
+- [1] = pitch: RAW SCALED gyro #1 data – fused gyro output
+- [2] = roll: RAW SCALED gyro #2 data – fused gyro output
+- [3] = pitch: RAW SCALED gyro #2 data – fused gyro output
+- (And so on for up to 4 IMUs)
 
 ## VTX
 
@@ -377,11 +366,9 @@ Not all debug options are available in some firmware builds.
 | :--- |
 | DEBUG_CYCLETIME |
 | DEBUG_BATTERY |
-| DEBUG_GYRO |
 | DEBUG_GYRO_FILTERED |
 | DEBUG_ACCELEROMETER |
 | DEBUG_PIDLOOP |
-| DEBUG_GYRO_SCALED |
 | DEBUG_RC_INTERPOLATION |
 | DEBUG_ANGLERATE |
 | DEBUG_ESC_SENSOR |
@@ -396,15 +383,15 @@ Not all debug options are available in some firmware builds.
 | DEBUG_RX_FRSKY_SPI |
 | DEBUG_RX_SFHSS_SPI |
 | DEBUG_GYRO_RAW |
-| DEBUG_DUAL_GYRO_RAW |
-| DEBUG_DUAL_GYRO_COMBINED |
-| DEBUG_DUAL_GYRO_DIFF |
+| DEBUG_MULTI_GYRO_RAW |
+| DEBUG_MULTI_GYRO_DIFF |
 | DEBUG_MAX7456_SIGNAL |
 | DEBUG_MAX7456_SPICLOCK |
 | DEBUG_SBUS |
 | DEBUG_FPORT |
 | DEBUG_RANGEFINDER |
 | DEBUG_RANGEFINDER_QUALITY |
+| DEBUG_OPTICALFLOW |
 | DEBUG_LIDAR_TF |
 | DEBUG_ADC_INTERNAL |
 | DEBUG_RUNAWAY_TAKEOFF |
@@ -426,23 +413,69 @@ Not all debug options are available in some firmware builds.
 | DEBUG_D_MAX |
 | DEBUG_AC_CORRECTION |
 | DEBUG_AC_ERROR |
-| DEBUG_DUAL_GYRO_SCALED |
+| DEBUG_MULTI_GYRO_SCALED |
 | DEBUG_DSHOT_RPM_ERRORS |
 | DEBUG_CRSF_LINK_STATISTICS_UPLINK |
 | DEBUG_CRSF_LINK_STATISTICS_PWR |
 | DEBUG_CRSF_LINK_STATISTICS_DOWN |
 | DEBUG_BARO |
-| DEBUG_GPS_RESCUE_THROTTLE_PID |
+| DEBUG_AUTOPILOT_ALTITUDE |
 | DEBUG_DYN_IDLE |
-| DEBUG_FF_LIMIT |
-| DEBUG_FF_INTERPOLATED |
+| DEBUG_FEEDFORWARD_LIMIT |
+| DEBUG_FEEDFORWARD |
 | DEBUG_BLACKBOX_OUTPUT |
 | DEBUG_GYRO_SAMPLE |
 | DEBUG_RX_TIMING |
 | DEBUG_D_LPF |
 | DEBUG_VTX_TRAMP |
 | DEBUG_GHST |
-| SCHEDULER_DETERMINISM |
-| TIMING_ACCURACY |
+| DEBUG_GHST_MSP |
+| DEBUG_SCHEDULER_DETERMINISM |
+| DEBUG_TIMING_ACCURACY |
 | DEBUG_RX_EXPRESSLRS_SPI |
 | DEBUG_RX_EXPRESSLRS_PHASELOCK |
+| DEBUG_RX_STATE_TIME |
+| DEBUG_GPS_RESCUE_VELOCITY |
+| DEBUG_GPS_RESCUE_HEADING |
+| DEBUG_GPS_RESCUE_TRACKING |
+| DEBUG_GPS_CONNECTION |
+| DEBUG_ATTITUDE |
+| DEBUG_VTX_MSP |
+| DEBUG_GPS_DOP |
+| DEBUG_FAILSAFE |
+| DEBUG_GYRO_CALIBRATION |
+| DEBUG_ANGLE_MODE |
+| DEBUG_ANGLE_TARGET |
+| DEBUG_CURRENT_ANGLE |
+| DEBUG_DSHOT_TELEMETRY_COUNTS |
+| DEBUG_RPM_LIMIT |
+| DEBUG_RC_STATS |
+| DEBUG_MAG_CALIB |
+| DEBUG_MAG_TASK_RATE |
+| DEBUG_EZLANDING |
+| DEBUG_TPA |
+| DEBUG_S_TERM |
+| DEBUG_SPA |
+| DEBUG_TASK |
+| DEBUG_GIMBAL |
+| DEBUG_WING_SETPOINT |
+| DEBUG_CHIRP |
+| DEBUG_FLASH_TEST_PRBS |
+| DEBUG_MAVLINK_TELEMETRY |
+| DEBUG_AUTOPILOT_PID |
+| DEBUG_POSITION_NAV |
+| DEBUG_AUTOPILOT_STOP |
+| DEBUG_PITOT |
+| DEBUG_POSITION_EST |
+| DEBUG_AUTOPILOT_HEADING |
+| DEBUG_RX_REDPINE_SPI |
+| DEBUG_LAUNCH |
+| DEBUG_VELOCITY_EST |
+| DEBUG_SAG_COMPENSATION |
+| DEBUG_UPT1 |
+| DEBUG_FLIGHT_PLAN |
+| DEBUG_AUTOPILOT_CLIMB |
+| DEBUG_AUTOPILOT_GUIDANCE |
+| DEBUG_AUTOPILOT_LANDING |
+| DEBUG_UART_BIDIR |
+| DEBUG_PB04 |
