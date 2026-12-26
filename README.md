@@ -8,7 +8,8 @@
 This repository holds the wiki and developer documentation published at [betaflight.com/docs](https://betaflight.com/docs).
 
 - `docs/wiki`: user guides, board pages, tuning and release notes
-- `docs/development`: developer and manufacturer documentation
+- `docs/development`: developer documentation
+- `docs/manufacturer`: hardware policy, design guidelines, connector standard and board config submission
 - `docs/static`: images and files that the docs link to, served from the site root (for example `/img/...`)
 
 Pages are Markdown or [MDX](https://docusaurus.io/docs/markdown-features/react). Some MDX pages use components from the website, such as `SpecGrid` on board pages. Copy an existing page as a starting point.

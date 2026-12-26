@@ -32,7 +32,7 @@ Some manufacturers distribute their own Betaflight firmware, for example for a b
 
 ## Choosing a Board
 
-If you are choosing a new flight controller and want the most thoroughly checked option, look for Betaflight Supported, and check that the manufacturer offers a support channel you can reach. Manufacturers can find what we recommend in the [Hardware Policy](/docs/development/manufacturer/hardware-policy).
+If you are choosing a new flight controller and want the most thoroughly checked option, look for Betaflight Supported, and check that the manufacturer offers a support channel you can reach. Manufacturers can find what we recommend in the [Hardware Policy](/docs/manufacturer/hardware-policy).
 
 ## Reporting a Betaflight Bug
 

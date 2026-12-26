@@ -1,3 +1,7 @@
+---
+sidebar_position: 2
+---
+
 import ThemedImage from '@theme/ThemedImage'
 import useBaseUrl from '@docusaurus/useBaseUrl'
 

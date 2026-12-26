@@ -4,11 +4,11 @@
 
 This page lists the sensors Betaflight has drivers for. It reflects firmware master; older releases may not include the most recently added parts.
 
-The authoritative source is always the firmware itself — see the driver directories `src/main/drivers/accgyro`, `barometer`, `compass`, `rangefinder`, `opticalflow` and `flash`. Board manufacturers should use the exact define names listed in the [Manufacturer Design Guidelines](/docs/development/manufacturer/manufacturer-design-guidelines#42-definitions-for-targets).
+The authoritative source is always the firmware itself — see the driver directories `src/main/drivers/accgyro`, `barometer`, `compass`, `rangefinder`, `opticalflow` and `flash`. Board manufacturers should use the exact define names listed in the [Manufacturer Design Guidelines](/docs/manufacturer/manufacturer-design-guidelines#42-definitions-for-targets).
 
 :::note
 
-Having a driver does not make a part a good choice. Recommendations for new hardware designs are in the [Manufacturer Design Guidelines](/docs/development/manufacturer/manufacturer-design-guidelines), and parts that are no longer accepted for new designs are called out there.
+Having a driver does not make a part a good choice. Recommendations for new hardware designs are in the [Manufacturer Design Guidelines](/docs/manufacturer/manufacturer-design-guidelines), and parts that are no longer accepted for new designs are called out there.
 
 :::
 

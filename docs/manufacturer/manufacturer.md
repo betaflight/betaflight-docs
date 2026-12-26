@@ -1,6 +1,6 @@
 ---
-sidebar_position: 1
-sidebar_label: Manufacturer
+sidebar_position: 0
+sidebar_label: Overview
 ---
 
 # Welcome to the Manufacturer Section
