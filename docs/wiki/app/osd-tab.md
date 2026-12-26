@@ -21,6 +21,48 @@ and can be swapped to provide different elements and layouts.
 
 Selects the OSD profile which will be overlaid on the camera data.
 
+## Text alignment
+
+Use the **…** menu next to a text element to select its **Text anchor**. For example, select **Keep the right edge fixed** for
+altitude and drag it to the right edge. When the altitude changes from 9.5 m to 123.5 m, the unit stays in
+the same column. The icon and digits move to the left.
+
+| Anchor | Value | What stays at the selected column |
+| ------ | ----- | --------------------------------- |
+| Left (default) | 0 | The first character |
+| Center | 1 | The middle character. For an even width, the right of the two middle characters |
+| Right | 2 | The last character |
+
+Betaflight counts the icon and unit as part of the text. It aligns each row separately and moves centered or
+right-aligned text back onto the screen if necessary. All OSD profiles share the position and alignment of an
+element. Each profile has its own visibility setting.
+
+Alignment does not apply to graphics such as the artificial horizon, stick overlays and camera frame. It also
+does not apply to `OSD_SYS_*` elements such as VTX temperature and bitrate. The goggles draw those elements.
+
+On a Pico framebuffer OSD, **Left** keeps the native altitude ladder and compass bar. **Center** and **Right**
+use the text versions of those instruments so that the preview and the display use the same anchor.
+
+### CLI and presets
+
+Enter `osd_align` to list the available names and their current alignment. Use the name of the element's
+position setting to change its alignment. For custom messages, use `osd_custom_msg1` to `osd_custom_msg4`.
+The command does not change the stored position.
+
+```text
+osd_align osd_altitude_pos RIGHT
+osd_align osd_home_dist_pos CENTER
+save
+```
+
+Use `LEFT` to restore the default. `diff` and `dump` use element names so you can copy commands between
+builds that include those elements.
+
+The app reads and writes `osd_alignments` as eight unsigned 32-bit words. Element `N` uses two bits in
+word `floor(N / 16)`, starting at bit `2 * (N % 16)`. Element, word and bit numbers start at zero.
+The values are in the table above. Value `3` is reserved. **Only copy the packed setting between builds
+with the same options.** Optional elements change the numbering. Use `osd_align` in presets instead.
+
 ## Video Format
 
 - **Auto** - attempts to guess the appropriate output type
