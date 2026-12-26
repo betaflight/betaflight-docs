@@ -15,7 +15,7 @@ Please refer to the source code to clarify anything this document leaves unclear
   [blackbox_io.c](https://github.com/betaflight/betaflight/blob/master/src/main/blackbox/blackbox_io.c),
   [blackbox_fielddefs.h](https://github.com/betaflight/betaflight/blob/master/src/main/blackbox/blackbox_fielddefs.h)
 - [C implementation of the Blackbox log decoder](https://github.com/betaflight/blackbox-tools/blob/master/src/parser.c)
-- [TypeScript implementation of the Blackbox log decoder](https://github.com/betaflight/betaflight-configurator/blob/master/src/blackbox-viewer/flightlog_parser.ts)
+- [TypeScript implementation of the Blackbox log decoder](https://github.com/betaflight/betaflight-app/blob/master/src/blackbox-viewer/flightlog_parser.ts)
 
 ## Logging cycle
 
