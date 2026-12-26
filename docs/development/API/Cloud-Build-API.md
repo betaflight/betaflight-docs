@@ -13,7 +13,7 @@ Firmware 4.4 uses unified targets to define which hardware drivers are included 
 
 ### Firmware 4.5
 
-Firmware 4.5 and later use the config repository for targets defined via preprocessor defines. For more information, see [How to Create a Flight Controller Configuration File for Betaflight](/docs/development/manufacturer/creating-configuration).
+Firmware 4.5 and later use the config repository for targets defined via preprocessor defines. For more information, see [How to Create a Flight Controller Configuration File for Betaflight](/docs/manufacturer/creating-configuration).
 
 ## Usage
 

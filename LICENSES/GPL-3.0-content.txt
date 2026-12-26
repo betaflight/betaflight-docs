@@ -76,7 +76,7 @@ docs/development/debugging/Hardware-Debugging-in-Eclipse.md
 docs/development/debugging/Hardware-Debugging.md
 docs/development/debugging/SWD-debug-port-connection-conflicts..md
 docs/development/development.md
-docs/development/manufacturer/manufacturer-design-guidelines.md
+docs/manufacturer/manufacturer-design-guidelines.md
 docs/development/osd_images/001.png
 docs/development/osd_images/002.png
 docs/development/osd_images/003.png

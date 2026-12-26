@@ -4,4 +4,4 @@ If you can't find your board here, please check the [Betaflight config repositor
 
 F1, F3 and other older boards are in the [board archive](/docs/category/archive-1)
 
-If a current board is not listed here, please ask the manufacturer to make a pull request as described in our [manufacturer design guidelines](/docs/development/manufacturer/manufacturer-design-guidelines)
+If a current board is not listed here, please ask the manufacturer to make a pull request as described in our [manufacturer design guidelines](/docs/manufacturer/manufacturer-design-guidelines)
