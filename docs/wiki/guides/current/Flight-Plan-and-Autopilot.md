@@ -46,7 +46,7 @@ The SITL target has the flight plan in its default build.
 
 You can make a flight plan in three ways:
 
-- **Betaflight App.** Use the [Flight Plan tab](/docs/wiki/app/flight-plan-tab). Click the map to add waypoints, then click **Save**.
+- **Betaflight App.** Use the [Flight Plan tab](/docs/wiki/app/flight-plan-tab). Click the map to add waypoints, then click **Save to FC (USB/MSP)**. With a MAVLink link, you can also upload the plan from this tab.
 - **CLI.** Use the `waypoint` command. Refer to [The waypoint Command](#the-waypoint-command).
 - **MAVLink.** Upload a mission from QGroundControl. Refer to [MAVLink Missions](#mavlink-missions).
 
@@ -116,7 +116,7 @@ On a wing, the CLI does not show `ap_landing_descent_rate`. To change the descen
 
 :::caution
 
-When you click **Save** in the Flight Plan tab, the Betaflight App sets the vertical rate of all waypoints to 0 and the yaw of all waypoints to `DEFAULT`. If you use these values, set them with the CLI after you save in the app.
+The Flight Plan tab of the Betaflight App cannot change the vertical rate and the yaw of a waypoint. Set them with the CLI. A plan that the app loads over USB/MSP keeps these values. A mission that the app reads over MAVLink does not have them, and they are lost if you then save that plan.
 
 :::
 

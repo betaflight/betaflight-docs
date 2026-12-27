@@ -227,7 +227,7 @@ python3 -m venv ~/.venv/websockify
 
 In the app options, turn on **Expert Mode** and **Enable manual connection mode**. Then select **Betaflight SITL** (`ws://127.0.0.1:6761`) and click **Connect**. The desktop app connects to `tcp://127.0.0.1:5761` directly.
 
-On SITL, `save` and `exit` stop the SITL program. Thus after you click **Save** in a tab (for example the Flight Plan tab), start SITL again from the same directory. SITL reads `eeprom.bin` from the current directory. If you start it from a different directory, it does not find your configuration and flight plan.
+On SITL, `save` and `exit` stop the SITL program. Thus after you click **Save** in a tab, start SITL again from the same directory. SITL reads `eeprom.bin` from the current directory. If you start it from a different directory, it does not find your configuration and flight plan.
 
 ## Configure SITL
 
@@ -254,7 +254,7 @@ Then add a flight plan with the `waypoint` command, or with the Flight Plan tab.
 
 ### Configure SITL for a Ground Station
 
-To fly from a ground station over MAVLink, for example with the [MAVLink tab](/docs/wiki/app/mavlink-tab) or QGroundControl, use these settings. You do not need `aux` lines or RC packets.
+To fly from a ground station over MAVLink, for example with the [Flight Plan tab](/docs/wiki/app/flight-plan-tab#fly-view) or QGroundControl, use these settings. You do not need `aux` lines or RC packets.
 
 ```
 feature -RX_UDP
