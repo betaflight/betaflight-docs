@@ -1026,6 +1026,7 @@ OSD position variables encode the x/y position and enabled state in a single 16-
 | `osd_stick_overlay_left_pos`      | Left stick overlay              |
 | `osd_stick_overlay_right_pos`     | Right stick overlay             |
 | `osd_aux_pos`                     | AUX channel value               |
+| `osd_user_modes_pos`              | Active USER modes (2027.6)      |
 | `osd_total_flights_pos`           | Total flight count              |
 | `osd_rtc_date_time_pos`           | RTC date/time                   |
 | `osd_warnings_pos`                | Warnings (default 14772)        |
