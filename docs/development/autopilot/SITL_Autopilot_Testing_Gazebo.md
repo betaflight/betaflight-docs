@@ -227,7 +227,7 @@ python3 -m venv ~/.venv/websockify
 
 In the app options, turn on **Expert Mode** and **Enable manual connection mode**. Then select **Betaflight SITL** (`ws://127.0.0.1:6761`) and click **Connect**. The desktop app connects to `tcp://127.0.0.1:5761` directly.
 
-On SITL, `save` and `exit` stop the SITL program. Thus after you click **Save** in a tab, start SITL again from the same directory. SITL reads `eeprom.bin` from the current directory. If you start it from a different directory, it does not find your configuration and flight plan.
+On SITL, `save` and `exit` stop the SITL program. Thus after you click **Save** in a tab that restarts the flight controller, start SITL again from the same directory. **Save to FC (USB/MSP)** in the Flight Plan tab does not restart it, unless the flight controller refuses the plan. SITL reads `eeprom.bin` from the current directory. If you start it from a different directory, it does not find your configuration and flight plan.
 
 ## Configure SITL
 

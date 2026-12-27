@@ -11,7 +11,7 @@ The tab has two views:
 - **Plan:** make the list of waypoints. Save it to the flight controller over USB/MSP, or upload it over MAVLink.
 - **Fly:** see the telemetry, change the flight mode, fly guided from a map and start the mission. This view needs a MAVLink link.
 
-The tab works fully over USB/MSP alone. The MAVLink link is optional. With MAVLink, the tab is a small ground station for Betaflight. It does not replace QGroundControl or Mission Planner.
+The Plan view works over USB/MSP alone. The MAVLink link is optional. It adds the transfer of the mission over MAVLink, and the Fly view. With MAVLink, the tab is a small ground station for Betaflight. It does not replace QGroundControl or Mission Planner.
 
 :::danger Simulation only
 
@@ -93,22 +93,22 @@ The list shows all waypoints in the order that the aircraft flies them.
 
 The editor shows only the fields for the selected type:
 
-| Field                       | Types                                          | Description                                                                                                                            |
-| --------------------------- | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| **Waypoint Type**           | All                                            | Refer to the table below.                                                                                                              |
-| **Latitude**, **Longitude** | Waypoints with a position                      | Decimal degrees.                                                                                                                       |
-| **Altitude**                | Waypoints with a position, **Change Altitude** | Altitude AMSL.                                                                                                                         |
-| **Speed**                   | Waypoints with a position                      | Speed on the leg to this waypoint. 0 uses the default speed, `ap_max_velocity`. A wing ignores it and flies at `ap_wing_cruise_speed`. |
-| **Hold Duration**           | **Hold**                                       | Minutes.                                                                                                                               |
-| **Time to Stay**            | **Land**, **Take Off**                         | Minutes.                                                                                                                               |
-| **Delay Duration**          | **Delay**                                      | Minutes.                                                                                                                               |
-| **Hold Pattern**            | **Hold**                                       | **None (hold position)**, **Figure-8** or **Orbit**. A wing ignores it and flies a loiter circle.                                      |
-| **Yaw Rate**                | **Yaw Rate Cap**                               | Maximum yaw rate, in degrees per second.                                                                                               |
+| Field                       | Types                                            | Description                                                                                                                            |
+| --------------------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| **Waypoint Type**           | All                                              | Refer to the table below.                                                                                                              |
+| **Latitude**, **Longitude** | Waypoints with a position                        | Decimal degrees.                                                                                                                       |
+| **Altitude**                | Waypoints with a position, **Change Altitude**   | Altitude AMSL.                                                                                                                         |
+| **Speed**                   | Waypoints with a position                        | Speed on the leg to this waypoint. 0 uses the default speed, `ap_max_velocity`. A wing ignores it and flies at `ap_wing_cruise_speed`. |
+| **Hold Duration**           | **Hold**                                         | Minutes.                                                                                                                               |
+| **Time to Stay**            | **Fly Over**, **Fly By**, **Land**, **Take Off** | Minutes. The aircraft waits at the point for this time. 0 gives no wait.                                                               |
+| **Delay Duration**          | **Delay**                                        | Minutes.                                                                                                                               |
+| **Hold Pattern**            | **Hold**                                         | **None (hold position)**, **Figure-8** or **Orbit**. A wing ignores it and flies a loiter circle.                                      |
+| **Yaw Rate**                | **Yaw Rate Cap**                                 | Maximum yaw rate, in degrees per second.                                                                                               |
 
 | Type                 | Description                                                                                                               |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| **Fly Over**         | Flies to the point.                                                                                                       |
-| **Fly By**           | Flies to the point, with a smoother corner.                                                                               |
+| **Fly Over**         | Flies to the point. With a **Time to Stay** above 0, it holds there for that time.                                        |
+| **Fly By**           | Flies to the point, with a smoother corner. With a **Time to Stay** above 0, it holds there for that time.                |
 | **Hold**             | Flies to the point and holds there for the duration. A wing flies a loiter circle.                                        |
 | **Land**             | Flies to the point, lands and disarms. A wing lands with a circuit. For a wing, set the altitude to the ground elevation. |
 | **Take Off**         | Climbs in place to the altitude. A wing climbs on a straight line.                                                        |
@@ -117,7 +117,7 @@ The editor shows only the fields for the selected type:
 | **Yaw Rate Cap**     | Modifier. Sets the maximum yaw rate. No effect on a wing.                                                                 |
 | **Return to Launch** | Flies home and lands.                                                                                                     |
 
-The flight controller holds a maximum of 30 waypoints.
+The flight controller holds a maximum of 30 waypoints. The app does not stop you when you add more. The flight controller then refuses the plan, and the save fails.
 
 The app cannot change the vertical rate and the yaw behaviour of a waypoint. To set them, use the `waypoint` CLI command. A plan that the app loads over USB/MSP keeps these values.
 
@@ -137,17 +137,17 @@ Make sure that all waypoints are well above the **Max Ground** line. Also look f
 
 ### Save, Load and Clear Over USB/MSP
 
-These buttons need a USB/MSP connection and the **FLIGHT PLAN** build option. Without a connection, the app keeps the plan.
+**Save to FC (USB/MSP)** and **Load from FC (USB/MSP)** need a USB/MSP connection and the **FLIGHT PLAN** build option. Without them, the app keeps the plan.
 
-- **Save to FC (USB/MSP)** writes the plan to the flight controller. The flight controller does not restart.
+- **Save to FC (USB/MSP)** writes the plan to the flight controller. The flight controller does not restart. The button is off when the plan has no waypoints. To delete the plan on the flight controller, use **Clear plan**.
 - **Load from FC (USB/MSP)** reads the plan from the flight controller. The app asks before it replaces waypoints.
-- **Clear plan** deletes all waypoints. If a flight controller is connected, it also deletes the plan on the flight controller.
+- **Clear plan** deletes all waypoints. If a flight controller with the **FLIGHT PLAN** build option is connected, it also deletes the plan on the flight controller.
 
 The flight controller must be disarmed. If it is armed, or does not report its state, the app changes nothing.
 
-If a save or a clear fails, the app writes nothing. The flight controller then restarts with its stored plan, and the plan in the app does not change.
+If the flight controller refuses a waypoint or the write, it restarts with its stored plan. The plan in the app does not change. If the connection closes during a save or a clear, load the plan again to see what the flight controller has.
 
-When you open the tab with a plan in the app and a flight controller is connected, the app asks which plan to use:
+When you open the tab with no waypoints in the app and a flight controller is connected, the app loads the plan from the flight controller. With a plan in the app, the app asks which plan to use:
 
 - **Load from FC (USB/MSP)** replaces the plan in the app with the plan on the flight controller.
 - **Keep current** keeps the plan in the app. Click **Save to FC (USB/MSP)** to write it to the flight controller.
@@ -157,7 +157,7 @@ When you open the tab with a plan in the app and a flight controller is connecte
 The flight controller keeps one mission. **Save to FC (USB/MSP)** and the MAVLink upload write the same mission. The **Mission** box shows the mission as the app last read it over MAVLink.
 
 - **Read mission (MAVLink)** reads the mission and loads it into the plan. The app asks before it replaces waypoints.
-- **Upload plan (MAVLink)** replaces the mission on the flight controller with the plan. The flight controller saves it.
+- **Upload plan (MAVLink, waypoints: N)** replaces the mission on the flight controller with the plan. The flight controller saves it.
 - **Clear mission (MAVLink)** deletes the mission on the flight controller.
 
 When a vehicle connects, the plan is empty and USB/MSP is not connected, the app loads the mission into the plan one time, with no question.
@@ -168,17 +168,18 @@ MAVLink cannot carry all parts of a plan. Before an upload, the app shows what M
 
 ![Upload confirmation with the parts of the plan that MAVLink cannot carry](/img/betaflight_app_flight_plan_upload.webp)
 
-| Part of the plan                              | Over MAVLink                                       |
-| --------------------------------------------- | -------------------------------------------------- |
-| **Figure-8** hold pattern                     | The aircraft holds in place.                       |
-| **Yaw Rate Cap** waypoint                     | Not sent.                                          |
-| **Time to Stay** of **Land** and **Take Off** | Not sent.                                          |
-| Vertical rate and yaw behaviour of a waypoint | Not sent. The flight controller uses its defaults. |
-| **Orbit** hold on a wing                      | Sent as a hold of that duration with no pattern.   |
+| Part of the plan                                                                   | Over MAVLink                                                                              |
+| ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| **Figure-8** hold pattern                                                          | The aircraft holds in place.                                                              |
+| **Yaw Rate Cap** waypoint                                                          | Not sent.                                                                                 |
+| **Time to Stay** of **Land** and **Take Off**                                      | Not sent.                                                                                 |
+| Vertical rate and yaw behaviour of a waypoint                                      | Not sent. The flight controller uses its defaults.                                        |
+| **Orbit** hold on a wing                                                           | Sent as a hold of that duration with no pattern.                                          |
+| **Orbit** hold, when the app did not read the hold radius and the maximum velocity | Sent with the turns calculated from the firmware defaults. The duration can be different. |
 
 After an upload, the app reads the mission back. It shows each waypoint that the flight controller did not keep as sent.
 
-A read has the same limits. If a mission has these parts and you read it over MAVLink, the plan does not have them. If you then save the plan over USB/MSP, the flight controller loses them. The app also lists each item that the editor cannot show, for example an item with an altitude that is not AMSL. It does not load these items.
+A read has the same limits. If a mission has these parts and you read it over MAVLink, the plan does not have them. If you then save the plan over USB/MSP, the flight controller loses them. The app also lists each item that the editor cannot show, for example an item with an altitude that is not AMSL, or an orbit when the app did not read the hold radius and the maximum velocity. It does not load these items.
 
 If the mission on the flight controller changes after the app read it, for example from the CLI, the box shows a notice. Read the mission again. After a save or a clear over USB/MSP, the box shows that the mission can be outdated.
 
