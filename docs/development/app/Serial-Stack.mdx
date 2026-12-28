@@ -25,7 +25,7 @@ export function SerialStackDiagram() {
 # App Serial Stack
 
 This page shows how the [Betaflight App](https://github.com/betaflight/betaflight-app) talks to a flight controller, from the Connect button down to the transport.
-It goes one level deeper than the [App Architecture](./App-Architecture.mdx) overview and is aimed at developers who change connection, MSP, CLI, flashing or transport code.
+It goes one level deeper than the [App Architecture](./Architecture.mdx) overview and is aimed at developers who change connection, MSP, CLI, flashing or transport code.
 
 The serial stack follows the OSI model: each layer has one owner.
 No upper layer names a transport class: it asks the serial facade for capabilities, or looks at the address type.

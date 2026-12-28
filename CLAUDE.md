@@ -20,7 +20,7 @@ npm run pg-msp -- --firmware-path <path-to-betaflight-repo>   # Regenerate the P
 ## Layout
 
 - `docs/wiki/` — end-user guides and wiki content
-- `docs/development/` — firmware contributor docs only; exempt from the file name checker
+- `docs/development/` — contributor docs for the firmware and, in `app/`, for the Betaflight App; exempt from the file name checker
 - `docs/static/` — images and downloads served from the site root, so `docs/static/img/x.png` is linked as `/img/x.png`
 - `tools/` — checks and generators for the docs
 
