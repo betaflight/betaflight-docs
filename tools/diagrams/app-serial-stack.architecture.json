@@ -1,0 +1,721 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Betaflight App serial stack",
+    "output": "docs/static/diagrams/app-serial-stack/index.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/betaflight/betaflight-app.git",
+      "revision": "7fd0578f1c3d6d37e0b866db8249729664662a64",
+      "provider": "github",
+      "link_mode": "web"
+    }
+  },
+  "components": [
+    {
+      "id": "ui",
+      "type": "frontend",
+      "label": "ConnectButton.vue",
+      "sublabel": "picks a typed address",
+      "sources": [
+        {
+          "path": "src/components/device-picker/ConnectButton.vue",
+          "line": 88,
+          "end_line": 91,
+          "label": "select + connectDisconnect"
+        }
+      ],
+      "pos": [
+        240,
+        40
+      ],
+      "size": [
+        170,
+        64
+      ]
+    },
+    {
+      "id": "jobs",
+      "type": "frontend",
+      "label": "Auto jobs",
+      "sublabel": "AutoDetect \u00b7 AutoRestore",
+      "sources": [
+        {
+          "path": "src/js/utils/AutoDetect.ts",
+          "line": 135,
+          "end_line": 159,
+          "label": "operation lease"
+        },
+        {
+          "path": "src/js/utils/AutoRestore.ts",
+          "line": 318,
+          "label": "lease.connect"
+        }
+      ],
+      "pos": [
+        540,
+        40
+      ],
+      "size": [
+        150,
+        64
+      ]
+    },
+    {
+      "id": "osd",
+      "type": "frontend",
+      "label": "OSD font upload",
+      "sublabel": "useOsdFontUpload",
+      "sources": [
+        {
+          "path": "src/composables/osd/useOsdFontUpload.ts",
+          "line": 53,
+          "label": "withLease"
+        }
+      ],
+      "pos": [
+        720,
+        40
+      ],
+      "size": [
+        150,
+        64
+      ]
+    },
+    {
+      "id": "flasher",
+      "type": "frontend",
+      "label": "Firmware flasher",
+      "sublabel": "webstm32 \u00b7 esp32 \u00b7 AutoBackup",
+      "sources": [
+        {
+          "path": "src/components/tabs/FirmwareFlasherTab.vue",
+          "line": 233,
+          "end_line": 247,
+          "label": "flash lease"
+        },
+        {
+          "path": "src/js/protocols/esp32.ts",
+          "line": 71,
+          "end_line": 93,
+          "label": "native port through the lease"
+        },
+        {
+          "path": "src/js/utils/AutoBackup.ts",
+          "line": 395,
+          "end_line": 417,
+          "label": "runs under the flash lease"
+        }
+      ],
+      "pos": [
+        900,
+        40
+      ],
+      "size": [
+        170,
+        64
+      ],
+      "tag": "flash lease"
+    },
+    {
+      "id": "session",
+      "type": "backend",
+      "label": "connection_session.ts",
+      "sublabel": "connect \u00b7 reconnect \u00b7 reboot",
+      "explanation": "Holds the session lease and runs connect, disconnect, the reboot window and the reconnect after a reboot.",
+      "sources": [
+        {
+          "path": "src/js/connection_session.ts",
+          "line": 92,
+          "end_line": 101,
+          "label": "session lease"
+        },
+        {
+          "path": "src/js/connection_session.ts",
+          "line": 503,
+          "end_line": 512,
+          "label": "connectDisconnect"
+        },
+        {
+          "path": "src/js/connection_session.ts",
+          "line": 767,
+          "end_line": 770,
+          "label": "reboot reconnect"
+        }
+      ],
+      "pos": [
+        240,
+        200
+      ],
+      "size": [
+        170,
+        64
+      ]
+    },
+    {
+      "id": "handshake",
+      "type": "backend",
+      "label": "FC handshake",
+      "sublabel": "serial_backend.ts \u00b7 asks before disarm",
+      "sources": [
+        {
+          "path": "src/js/serial_backend.ts",
+          "line": 299,
+          "end_line": 374,
+          "label": "onOpen / onOpenVirtual"
+        },
+        {
+          "path": "src/js/serial_backend.ts",
+          "line": 624,
+          "end_line": 653,
+          "label": "disableArmingUnlessArmed"
+        }
+      ],
+      "pos": [
+        240,
+        340
+      ],
+      "size": [
+        170,
+        64
+      ],
+      "detail": "onOpen runs the MSP handshake. Before it disables arming it reads the armed state: when the craft is armed, or the state cannot be read, the user decides first."
+    },
+    {
+      "id": "conn",
+      "type": "security",
+      "label": "Connection manager",
+      "sublabel": "only link owner \u00b7 session + operation leases \u00b7 no takeover",
+      "sources": [
+        {
+          "path": "src/js/connection_manager.ts",
+          "line": 223,
+          "end_line": 240,
+          "label": "acquireSession / acquireOperation"
+        },
+        {
+          "path": "src/js/connection_manager.ts",
+          "line": 266,
+          "end_line": 271,
+          "label": "withLease"
+        }
+      ],
+      "pos": [
+        540,
+        200
+      ],
+      "size": [
+        530,
+        64
+      ]
+    },
+    {
+      "id": "connstore",
+      "type": "database",
+      "label": "Connection store",
+      "sublabel": "Pinia \u00b7 connectLock",
+      "sources": [
+        {
+          "path": "src/stores/connection.ts",
+          "line": 40,
+          "end_line": 50
+        }
+      ],
+      "pos": [
+        950,
+        340
+      ],
+      "size": [
+        120,
+        72
+      ]
+    },
+    {
+      "id": "store",
+      "type": "database",
+      "label": "Device store",
+      "sublabel": "Pinia \u00b7 keyed by type",
+      "sources": [
+        {
+          "path": "src/stores/devices.ts",
+          "line": 54,
+          "end_line": 59
+        }
+      ],
+      "pos": [
+        40,
+        200
+      ],
+      "size": [
+        150,
+        72
+      ]
+    },
+    {
+      "id": "discovery",
+      "type": "backend",
+      "label": "Discovery",
+      "sublabel": "lists \u00b7 selection \u00b7 permission",
+      "sources": [
+        {
+          "path": "src/js/discovery.ts",
+          "line": 110,
+          "end_line": 116,
+          "label": "one device event stream"
+        },
+        {
+          "path": "src/js/discovery.ts",
+          "line": 147,
+          "label": "requestDevicePermission"
+        }
+      ],
+      "pos": [
+        40,
+        500
+      ],
+      "size": [
+        150,
+        80
+      ]
+    },
+    {
+      "id": "cli",
+      "type": "backend",
+      "label": "CLI clients",
+      "sublabel": "useCli \u00b7 AutoBackup",
+      "sources": [
+        {
+          "path": "src/composables/useCli.ts",
+          "line": 339,
+          "label": "useCli sends text"
+        },
+        {
+          "path": "src/js/utils/AutoBackup.ts",
+          "line": 370,
+          "end_line": 388,
+          "label": "AutoBackup sends text"
+        }
+      ],
+      "pos": [
+        790,
+        340
+      ],
+      "size": [
+        130,
+        64
+      ]
+    },
+    {
+      "id": "msp",
+      "type": "backend",
+      "label": "msp.ts",
+      "sublabel": "framing + CRC",
+      "sources": [
+        {
+          "path": "src/js/msp.ts",
+          "line": 229,
+          "label": "shouldBypassCrc"
+        },
+        {
+          "path": "src/js/msp.ts",
+          "line": 87,
+          "end_line": 89,
+          "label": "virtual link"
+        }
+      ],
+      "pos": [
+        540,
+        340
+      ],
+      "size": [
+        140,
+        64
+      ]
+    },
+    {
+      "id": "facade",
+      "type": "messagebus",
+      "label": "serial (facade)",
+      "sublabel": "routes by address.type \u00b7 capabilitiesOf \u00b7 one device event stream",
+      "sources": [
+        {
+          "path": "src/js/serial.ts",
+          "line": 120,
+          "end_line": 137,
+          "label": "event forwarding (serial + DFU)"
+        },
+        {
+          "path": "src/js/serial.ts",
+          "line": 209,
+          "end_line": 231,
+          "label": "routing + capabilities"
+        }
+      ],
+      "pos": [
+        360,
+        500
+      ],
+      "size": [
+        580,
+        80
+      ]
+    },
+    {
+      "id": "registry",
+      "type": "backend",
+      "label": "Platform registry",
+      "sublabel": "slots + DFU transport",
+      "sources": [
+        {
+          "path": "src/js/platform.ts",
+          "line": 82,
+          "end_line": 118,
+          "label": "transport slots"
+        },
+        {
+          "path": "src/js/platform.ts",
+          "line": 125,
+          "end_line": 143,
+          "label": "DFU transport"
+        }
+      ],
+      "pos": [
+        40,
+        680
+      ],
+      "size": [
+        170,
+        64
+      ]
+    },
+    {
+      "id": "dfu",
+      "type": "backend",
+      "label": "UsbDfuProtocol",
+      "sublabel": "WebUSB \u00b7 Tauri \u00b7 Android",
+      "sources": [
+        {
+          "path": "src/js/protocols/usbdfu.ts",
+          "line": 231
+        },
+        {
+          "path": "src/js/platform.ts",
+          "line": 125,
+          "end_line": 143,
+          "label": "DFU transport per platform"
+        }
+      ],
+      "pos": [
+        1090,
+        500
+      ],
+      "size": [
+        140,
+        80
+      ]
+    },
+    {
+      "id": "t-virtual",
+      "type": "cloud",
+      "label": "Virtual",
+      "sublabel": "VirtualSerial \u00b7 LoopbackFc",
+      "sources": [
+        {
+          "path": "src/js/protocols/VirtualSerial.ts",
+          "line": 26
+        },
+        {
+          "path": "test/js/loopbackFc.ts",
+          "line": 154,
+          "label": "loopback mock FC"
+        }
+      ],
+      "pos": [
+        420,
+        680
+      ],
+      "size": [
+        150,
+        64
+      ]
+    },
+    {
+      "id": "t-web",
+      "type": "cloud",
+      "label": "Browser",
+      "sublabel": "WebSerial \u00b7 BLE \u00b7 WS",
+      "sources": [
+        {
+          "path": "src/js/platform.ts",
+          "line": 97,
+          "end_line": 103
+        }
+      ],
+      "pos": [
+        590,
+        680
+      ],
+      "size": [
+        150,
+        64
+      ]
+    },
+    {
+      "id": "t-tauri",
+      "type": "cloud",
+      "label": "Tauri",
+      "sublabel": "TauriSerial \u00b7 Ble \u00b7 Tcp",
+      "sources": [
+        {
+          "path": "src/js/platform.ts",
+          "line": 88,
+          "end_line": 95
+        }
+      ],
+      "pos": [
+        760,
+        680
+      ],
+      "size": [
+        150,
+        64
+      ]
+    },
+    {
+      "id": "t-android",
+      "type": "cloud",
+      "label": "Android",
+      "sublabel": "Serial \u00b7 Ble \u00b7 Tcp",
+      "sources": [
+        {
+          "path": "src/js/platform.ts",
+          "line": 82,
+          "end_line": 87
+        }
+      ],
+      "pos": [
+        930,
+        680
+      ],
+      "size": [
+        150,
+        64
+      ]
+    },
+    {
+      "id": "fc",
+      "type": "external",
+      "label": "Flight controller",
+      "sublabel": "MSP \u00b7 CLI \u00b7 bootloader \u00b7 DFU",
+      "pos": [
+        40,
+        840
+      ],
+      "size": [
+        1190,
+        56
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Transports on SerialTransport: capabilities \u00b7 native handles only",
+      "wraps": [
+        "t-virtual",
+        "t-web",
+        "t-tauri",
+        "t-android"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "ui-store",
+      "from": "ui",
+      "to": "store",
+      "label": "select(address)",
+      "fromSide": "left",
+      "toSide": "top"
+    },
+    {
+      "id": "ui-session",
+      "from": "ui",
+      "to": "session",
+      "label": "connectDisconnect",
+      "variant": "emphasis"
+    },
+    {
+      "id": "session-conn",
+      "from": "session",
+      "to": "conn",
+      "label": "session lease",
+      "variant": "emphasis"
+    },
+    {
+      "id": "jobs-conn",
+      "from": "jobs",
+      "to": "conn",
+      "label": "operation lease"
+    },
+    {
+      "id": "osd-conn",
+      "from": "osd",
+      "to": "conn",
+      "label": "withLease"
+    },
+    {
+      "id": "flasher-conn",
+      "from": "flasher",
+      "to": "conn",
+      "label": "flash lease"
+    },
+    {
+      "id": "flasher-dfu",
+      "from": "flasher",
+      "to": "dfu",
+      "label": "DFU flash",
+      "fromSide": "right",
+      "toSide": "top"
+    },
+    {
+      "id": "session-handshake",
+      "from": "session",
+      "to": "handshake",
+      "label": "onOpen"
+    },
+    {
+      "id": "conn-connstore",
+      "from": "conn",
+      "to": "connstore",
+      "label": "busy"
+    },
+    {
+      "id": "conn-facade",
+      "from": "conn",
+      "to": "facade",
+      "label": "open/close",
+      "variant": "emphasis"
+    },
+    {
+      "id": "handshake-msp",
+      "from": "handshake",
+      "to": "msp",
+      "label": "MSP"
+    },
+    {
+      "id": "cli-facade",
+      "from": "cli",
+      "to": "facade",
+      "label": "text"
+    },
+    {
+      "id": "msp-facade",
+      "from": "msp",
+      "to": "facade",
+      "label": "frames"
+    },
+    {
+      "id": "facade-discovery",
+      "from": "facade",
+      "to": "discovery",
+      "label": "typed device events"
+    },
+    {
+      "id": "discovery-store",
+      "from": "discovery",
+      "to": "store",
+      "label": "fills lists"
+    },
+    {
+      "id": "dfu-facade",
+      "from": "dfu",
+      "to": "facade",
+      "label": "device events"
+    },
+    {
+      "id": "registry-facade",
+      "from": "registry",
+      "to": "facade",
+      "label": "slots",
+      "fromSide": "right",
+      "toSide": "bottom"
+    },
+    {
+      "id": "facade-virtual",
+      "from": "facade",
+      "to": "t-virtual"
+    },
+    {
+      "id": "facade-web",
+      "from": "facade",
+      "to": "t-web"
+    },
+    {
+      "id": "facade-tauri",
+      "from": "facade",
+      "to": "t-tauri"
+    },
+    {
+      "id": "facade-android",
+      "from": "facade",
+      "to": "t-android"
+    },
+    {
+      "id": "web-fc",
+      "from": "t-web",
+      "to": "fc"
+    },
+    {
+      "id": "tauri-fc",
+      "from": "t-tauri",
+      "to": "fc"
+    },
+    {
+      "id": "android-fc",
+      "from": "t-android",
+      "to": "fc"
+    },
+    {
+      "id": "dfu-fc",
+      "from": "dfu",
+      "to": "fc",
+      "label": "USB DFU"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "One owner per layer",
+      "items": [
+        "Application: tabs, stores and the FC handshake in serial_backend.ts",
+        "Presentation: msp.ts frames MSP and checks the CRC",
+        "Session: connection_session.ts with the connection manager and its leases",
+        "Transport: the serial facade, the platform registry and the transports",
+        "Discovery and DFU sit beside the stack; DFU keeps its own protocol"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Rules",
+      "items": [
+        "Each layer calls only the layer below it; no upper layer checks which transport it runs on",
+        "Every open and close of the link goes through a lease; ESLint blocks serial.connect and serial.disconnect elsewhere",
+        "There is no takeover: a lease is refused while a lease that blocks it is held",
+        "Devices are typed addresses {type, id}; nothing parses a device path"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Worth knowing",
+      "items": [
+        "An MSP connect asks before it disarms an armed craft",
+        "AutoBackup runs under the flash lease, not its own",
+        "LoopbackFc is a mock FC for tests only; the app ships VirtualSerial",
+        "useCli and AutoBackup still send CLI text separately (#5932)"
+      ]
+    }
+  ]
+}
