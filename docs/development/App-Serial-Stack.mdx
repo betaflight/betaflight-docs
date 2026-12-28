@@ -27,8 +27,12 @@ export function SerialStackDiagram() {
 This page shows how the [Betaflight App](https://github.com/betaflight/betaflight-app) talks to a flight controller, from the Connect button down to the transport.
 It goes one level deeper than the [App Architecture](./App-Architecture.mdx) overview and is aimed at developers who change connection, MSP, CLI, flashing or transport code.
 
-The serial stack follows the OSI model: each layer has one owner and calls only the layer below it.
-No upper layer checks which transport it runs on.
+The serial stack follows the OSI model: each layer has one owner.
+No upper layer names a transport class: it asks the serial facade for capabilities, or looks at the address type.
+
+The layers are responsibility boundaries, not a strict call chain.
+The interactive CLI (`useCli`) and `AutoBackup` send raw CLI text straight to the serial facade.
+`msp.ts` also sends single CLI commands with its own framing (`send_cli_command`).
 
 <SerialStackDiagram />
 
@@ -51,14 +55,17 @@ The connection manager is the only owner of the link to the flight controller.
 Every open and close of the link goes through a lease, and an ESLint rule blocks direct calls to `serial.connect` and `serial.disconnect`.
 
 - **Session lease** - held by `connection_session.ts` from a connect, through reboots, until the session ends.
-- **Operation lease** - held by one exclusive operation at a time: a firmware flash, a board probe (`AutoDetect`) or an OSD font upload. The automatic backup before a flash runs under the flash lease and does not take its own.
+- **Operation lease** - held by one exclusive operation at a time, such as a firmware flash, a board probe (`AutoDetect`), a backup restore, the exit from DFU or an OSD font upload. The automatic backup before a flash runs under the flash lease and does not take its own.
 
 There is no takeover: a lease is refused while a lease that blocks it is held.
 
 ## Devices and Transports
 
-Devices are typed addresses (`{ type, id }`), and the serial facade routes each connect by the address type.
-Nothing parses a device path to guess the transport.
+Devices are typed addresses.
+A listed device is `{ type, id }`, where the type is `serial`, `usb`, `bluetooth` or `tcp`.
+A manual target and the virtual flight controller have a type and no id.
+The serial facade routes each connect by the address type.
+Only `resolveManual()` in `src/js/device_address.ts` picks a transport from a path or URL: for a manual target or a listed network bridge, it reads the scheme.
 
 The platform registry picks the transports for the shell the App runs in:
 

@@ -248,7 +248,7 @@
       "items": [
         "Only stores, composables and src/js may touch the MSP client",
         "The connection manager owns the link; every open and close goes through a lease",
-        "Transports are pluggable and picked per platform; no upper layer checks which one it runs on"
+        "Transports are pluggable and picked per platform; no upper layer names a transport class"
       ]
     },
     {

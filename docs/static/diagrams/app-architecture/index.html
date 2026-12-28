@@ -8139,7 +8139,7 @@ transports · Serial facade + transports — serial.ts routes each connect to th
         <ul>
           <li>Only stores, composables and src/js may touch the MSP client</li>
           <li>The connection manager owns the link; every open and close goes through a lease</li>
-          <li>Transports are pluggable and picked per platform; no upper layer checks which one it runs on</li>
+          <li>Transports are pluggable and picked per platform; no upper layer names a transport class</li>
         </ul>
       </div>
 
