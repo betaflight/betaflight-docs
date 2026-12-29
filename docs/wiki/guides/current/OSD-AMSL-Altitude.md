@@ -1,4 +1,4 @@
-# AMSL altitude display at the OSD
+# AMSL Altitude Display at the OSD
 
 Betaflight can show altitude above mean sea level (AMSL) in the OSD as option. 
 
