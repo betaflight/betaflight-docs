@@ -65,7 +65,7 @@ Only ports the target actually has are accepted — `get <setting>` lists the va
 
 | Setting                                  | Assigns                                                     | Baud rate setting                                     |
 | ---------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------- |
-| `msp_1_uart` … `msp_4_uart`              | MSP / CLI ports                                             | `msp_1_baud` … `msp_4_baud` (default `115200`)        |
+| `msp_1_uart`, `msp_2_uart`, `msp_3_uart` | MSP / CLI ports                                             | `msp_1_baud` … `msp_3_baud` (default `115200`)        |
 | `rx_uart`                                | Serial RX                                                   | fixed by `serialrx_provider`                          |
 | `gps_uart`                               | GPS                                                         | `gps_baud` (default `57600`), or `gps_auto_baud = ON` |
 | `blackbox_uart`                          | Blackbox serial logging                                     | `blackbox_baud` (default `115200`)                    |
@@ -102,9 +102,9 @@ set telemetry_1_uart = UART6
 
 #### MSP Slots
 
-MSP works the same way, with `msp_1_uart` … `msp_4_uart` and matching `msp_<n>_baud`. On a freshly flashed board the first available port — VCP where the board has one — always claims slot 1, so the flight controller stays reachable.
+MSP works the same way, with `msp_1_uart` … `msp_3_uart` and matching `msp_<n>_baud`. On a freshly flashed board the first available port — VCP where the board has one — always claims slot 1, so the flight controller stays reachable.
 
-There are **four** slots from firmware 2027.6, and three in 2026.12. The CLI has settings for those slots only, so a build that sets the `MAX_MSP_PORT_COUNT` custom define to a higher number fails.
+There are **three** slots by default. From firmware 2027.6 a build can have a fourth, `msp_4_uart` with `msp_4_baud`: set `MAX_MSP_PORT_COUNT` to 4, either in the board's `config.h` or as a custom define. A higher number fails to build, and so does any number above 3 in 2026.12. Changing between three and four slots resets the whole configuration on the first boot, so save it first.
 
 `AUTO` is not a valid MSP baud rate; a slot left at `AUTO` opens at `115200`.
 
@@ -160,9 +160,8 @@ save
 If the configuration is invalid the serial port configuration will reset to its defaults and features may be disabled. From firmware 2026.12 only the conflicting ports are cleared first — see [Validation and Recovery](#validation-and-recovery) above.
 
 - There must always be a port available to use for MSP/CLI.
-- The default number of MSP ports is 4 from firmware 2027.6, and 3 before that.
-- In firmware 2025.12 and 2026.6 only, you can use a custom define to add additional MSP ports.
-  e.g. When flashing, in the Build Configuration section, add a custom define of "MAX_MSP_PORT_COUNT=n" where n equals the number of ports, not to exceed 6.
+- The default number of MSP ports is 3. From firmware 2025.12 you can use a custom define to add more, except in firmware 2026.12.
+  e.g. When flashing, in the Build Configuration section, add a custom define of "MAX_MSP_PORT_COUNT=n" where n equals the number of ports, not to exceed 6 in firmware 2025.12 and 2026.6, or 4 from firmware 2027.6.
 - To use a port for a function, the function's corresponding feature must be also be enabled.
   e.g. after configuring a port for GPS enable the GPS feature.
 - If SoftSerial is used, then all SoftSerial ports must use the same baudrate.
