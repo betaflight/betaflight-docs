@@ -4,11 +4,65 @@ sidebar_position: 11
 
 # Servos Tab
 
-![Servos Tab](/img/betaflight_configurator_servos_tab.png)
+Use the **Servos** tab to set servo travel, forward receiver channels and see which inputs drive each output.
 
-Configure a servo to move when in response to one of your receiver's channels. Set the servo endpoints with MIN, MID
-and MAX. Check the box for the channel you want to control the servo.
+## Output Numbers
 
-Direction and Rate control is a weighting which controls the direction and range of the servo movement
+**Servo 1** is the first physical servo output. The settings, mixer rules, live bars and
+[Failsafe](/docs/wiki/app/failsafe-tab) channel badges use the same numbering.
+The flight controller assigns the mixer's fixed outputs first, then the gimbal pair if enabled,
+then any additional servos that forward a receiver channel.
 
-Enable live mode to move your servos when configurator is running
+The CLI commands `servo` and `smix` use firmware indices. Check the mapping below the settings
+before entering a CLI command. For example, the first two outputs have different indices on these mixers.
+
+| Mixer | Servo 1 | Servo 2 |
+| --- | --- | --- |
+| Flying Wing | 3 | 4 |
+| Custom Airplane | 2 | 3 |
+
+**Unused (CLI servo 5)** means that no output currently carries firmware index 5.
+You can still select a receiver channel on that row to forward it to an output.
+Check the output numbers again after changing the mixer, servo tilt or channel forwarding.
+
+## Servo Settings
+
+![Servo endpoints, channel forwarding and live output bars](/img/betaflight_configurator_servos_tab.png)
+
+Set **MIN** and **MAX** to the servo's endpoints and **MID** to its centre in microseconds.
+Select one channel in a row to forward that receiver channel to the servo.
+Clear the checkbox to stop forwarding. **Rate and direction** scales the combined mixer
+contribution for that servo. A negative rate reverses it.
+
+**Enable Live mode** sends changes to these settings to the flight controller as you edit them.
+Servos can move immediately. Select **Save** to keep the changes after a restart.
+Mixer rule edits take effect when you save them.
+
+## Servo Mixer
+
+Preset mixers such as **Flying Wing** and **Airplane** show their built-in rules for reference.
+The built-in throttle servo rule is omitted. Mixers without servo rules have no rule editor.
+
+To edit rules, select **Custom Airplane** or **Custom Tricopter** on the [Motors tab](/docs/wiki/app/motors-tab).
+Both require a custom motor mix. Configure it with `mmix` in the CLI. With no motor entries,
+these mixers have zero motor outputs.
+
+Select **Add rule** to connect an input to an output. You can have up to 16 rules.
+Rules for the same output add together. For example, an elevon can use one rule for
+`STABILIZED_ROLL` and another for `STABILIZED_PITCH`.
+
+| Field | What it controls |
+| --- | --- |
+| Output | The physical servo output. Unused targets are disabled. |
+| Input | The signal to mix, such as a stabilized axis or a receiver channel. |
+| Rate (%) | The strength and direction of this input. Use −100 to 100, excluding 0. A negative rate reverses just this input. |
+| Speed | How quickly the input can change. Use 0 for no limit. Smaller positive values are slower. |
+| Min (%) and Max (%) | The limits for this rule as percentages of servo travel. Use 0 and 100 for full travel. Min must be below Max. |
+| Box | **Always** keeps the rule active. **SERVO1**, **SERVO2** and **SERVO3** enable it only while the selected mode is active. |
+
+Set up **SERVO1** to **SERVO3** on the **Modes** tab for **Custom Airplane**. These are mode names.
+Any of them can control a rule on any available servo output. Modes the flight controller does not report are disabled.
+
+To remove a rule, select the **×** in its row. Setting the rate to zero would make the firmware stop
+at that rule and ignore all later rules. Select **Save** to write your changes.
+If the app cannot read the custom rules, it disables saving. Reconnect and try again.
