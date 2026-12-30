@@ -47,6 +47,43 @@ To edit rules, select **Custom Airplane** or **Custom Tricopter** on the [Motors
 Both require a custom motor mix. Configure it with `mmix` in the CLI. With no motor entries,
 these mixers have zero motor outputs.
 
+### Copy a Preset
+
+When the rule list is empty, select **Same as Airplane** or **Same as Tricopter** to start
+with the matching preset. The copy keeps the preset's output numbers and omits the throttle
+servo rule. You can edit the copied rules before you save. The motor mix stays unchanged.
+
+### Add a Template
+
+On **Custom Airplane**, select a template to add rules for one or two outputs.
+Templates use the first free outputs from Servo 1 through Servo 6, skipping any output
+that already has a rule. You can combine templates, then edit the rules before saving.
+
+For example, if you start with an empty list, **Ailerons** uses Servo 1 and Servo 2.
+If you start with **Same as Airplane** instead, the ailerons use Servo 2 and Servo 3.
+
+| Template | Outputs needed | Rules added | Stabilized inputs per output |
+| --- | --- | --- | --- |
+| Ailerons | 2 | 2 | Roll |
+| Elevator | 1 | 1 | Pitch |
+| Rudder | 1 | 1 | Yaw |
+| Elevons | 2 | 4 | Roll and pitch |
+| V-tail | 2 | 4 | Pitch and yaw |
+
+If there are too few free outputs or the template would exceed 16 rules, the editor
+explains why and leaves the list unchanged. To free an output, remove all its rules
+or move them to another output.
+
+Select **Elevons** on an empty list to add these four rules.
+
+![Elevons template with separate roll and pitch rules for Servo 1 and Servo 2](/img/servo-mixer-elevons.png)
+
+The **Role** column shows the likely function of each output on both preset and custom
+mixers. It updates as you edit. Removing the roll rule from Servo 1 in this example
+changes its role to **Elevator**. Servo 2 remains an **Elevon**.
+
+### Edit Individual Rules
+
 Select **Add rule** to connect an input to an output. You can have up to 16 rules.
 Rules for the same output add together. For example, an elevon can use one rule for
 `STABILIZED_ROLL` and another for `STABILIZED_PITCH`.
@@ -54,6 +91,7 @@ Rules for the same output add together. For example, an elevon can use one rule 
 | Field | What it controls |
 | --- | --- |
 | Output | The physical servo output. Unused targets are disabled. |
+| Role | The app infers the role from all nonzero rules on this output. You cannot edit it directly. |
 | Input | The signal to mix, such as a stabilized axis or a receiver channel. |
 | Rate (%) | The strength and direction of this input. Use −100 to 100, excluding 0. A negative rate reverses just this input. |
 | Speed | How quickly the input can change. Use 0 for no limit. Smaller positive values are slower. |
