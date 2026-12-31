@@ -50,16 +50,20 @@ these mixers have zero motor outputs.
 ### Copy a Preset
 
 When the rule list is empty, select **Same as Airplane** or **Same as Tricopter** to start
-with the matching preset. The copy keeps the preset's output numbers and omits the throttle
-servo rule. You can edit the copied rules before you save. The motor mix stays unchanged.
+with the matching preset. The copy button stays disabled while the list contains rules.
+The copy keeps the preset's output numbers. **Same as Airplane** omits the throttle servo
+rule for Servo 6. If you use a throttle servo, add a `STABILIZED_THROTTLE` rule for it.
+You can edit the copied rules before you save. The motor mix stays unchanged.
 
 ### Add a Template
 
 On **Custom Airplane**, select a template to add rules for one or two outputs.
 Templates use the first free outputs from Servo 1 through Servo 6, skipping any output
-that already has a rule. You can combine templates, then edit the rules before saving.
+that already has a rule or forwards a receiver channel. This includes unsaved forwarding
+changes. You can still add a rule manually to an output that forwards a channel.
 
-For example, if you start with an empty list, **Ailerons** uses Servo 1 and Servo 2.
+With no rules or forwarding, **Ailerons** uses Servo 1 and Servo 2.
+If Servo 1 forwards AUX1 for flaps, **Ailerons** uses Servo 2 and Servo 3.
 If you start with **Same as Airplane** instead, the ailerons use Servo 2 and Servo 3.
 
 | Template | Outputs needed | Rules added | Stabilized inputs per output |
@@ -71,10 +75,10 @@ If you start with **Same as Airplane** instead, the ailerons use Servo 2 and Ser
 | V-tail | 2 | 4 | Pitch and yaw |
 
 If there are too few free outputs or the template would exceed 16 rules, the editor
-explains why and leaves the list unchanged. To free an output, remove all its rules
-or move them to another output.
+explains why and leaves the list unchanged. An output is free when it has no rules
+and no channel forwarding.
 
-Select **Elevons** on an empty list to add these four rules.
+With no rules or forwarding, select **Elevons** to add these four rules.
 
 ![Elevons template with separate roll and pitch rules for Servo 1 and Servo 2](/img/servo-mixer-elevons.png)
 
