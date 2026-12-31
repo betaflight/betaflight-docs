@@ -156,6 +156,7 @@ To get full control, set the AUTOPILOT switch to off. If you set the switch to o
 ### End of a Multirotor Mission
 
 - If the last waypoint is `LAND`, the aircraft lands and disarms.
+- If the last waypoint is `RTL`, the aircraft flies home, lands and disarms.
 - If not, the aircraft holds position at the last waypoint. The OSD shows `WP COMPLETE`.
 
 ## Fly a Mission on a Wing
@@ -194,6 +195,7 @@ To get full control, set the AUTOPILOT switch to off. If you set the switch to o
 ### End of a Wing Mission
 
 - If the last waypoint is `LAND`, the wing lands and disarms.
+- If the last waypoint is `RTL`, the wing flies home, lands and disarms.
 - If not, the wing loiters around the last waypoint. The OSD shows `WP COMPLETE`.
 
 ## Wing Landing
