@@ -157,7 +157,7 @@ When you open the tab with no waypoints in the app and a flight controller is co
 The flight controller keeps one mission. **Save to FC (USB/MSP)** and the MAVLink upload write the same mission. The **Mission** box shows the mission as the app last read it over MAVLink.
 
 - **Read mission (MAVLink)** reads the mission and loads it into the plan. The app asks before it replaces waypoints.
-- **Upload plan (MAVLink, waypoints: N)** replaces the mission on the flight controller with the plan. The flight controller saves it.
+- **Upload plan (MAVLink, waypoints: N)** replaces the mission on the flight controller with the plan. The flight controller saves it. If it is armed, it saves the mission after you disarm.
 - **Clear mission (MAVLink)** deletes the mission on the flight controller.
 
 When a vehicle connects, the plan is empty and USB/MSP is not connected, the app loads the mission into the plan one time, with no question.

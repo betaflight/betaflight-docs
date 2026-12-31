@@ -559,7 +559,7 @@ The Blackbox Viewer in the Betaflight App shows these names. Other debug modes f
 
 If the build has MAVLink telemetry, QGroundControl can upload and download the flight plan. The flight controller saves an uploaded plan.
 
-The table and the upload rule below are for firmware 2027.6 or later. You cannot upload a plan while the aircraft flies the mission. Pause the mission first.
+The table and the upload rules below are for firmware 2027.6 or later. You cannot upload a plan while the aircraft flies the mission. Pause the mission first. If the aircraft is armed, the flight controller saves the plan after you disarm. If the power stops before that, the new plan is lost.
 
 | MAVLink command                                  | Waypoint type                                                        |
 | ------------------------------------------------ | -------------------------------------------------------------------- |
