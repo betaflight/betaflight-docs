@@ -260,7 +260,7 @@ The airspace lookup is off until you select a provider and enter your own API ke
 
 - **2027.6 and later:** the app sends your coordinates to the preflight service. If you are signed in, the requests also identify your Betaflight account. The service keeps a log for 90 days, with your IP address and your location rounded to about 2 km. OpenAIP receives only country codes.
 - **2026.12 and earlier:** the app sends your coordinates directly to Open-Meteo, and to the airspace provider if you select one.
-- **All versions:** the app asks you before it uses your IP address to find your location.
+- **All versions:** this tab asks you before it uses your IP address to find your location. For the map on the Flight Plan tab, refer to [Flight Plan Tab](/docs/wiki/app/flight-plan-tab#privacy).
 
 For more information, refer to the [Privacy Policy](https://betaflight.com/privacy).
 
