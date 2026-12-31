@@ -115,7 +115,7 @@ The editor shows only the fields for the selected type:
 | **Change Altitude**  | Modifier. The next waypoint uses this altitude.                                                                           |
 | **Delay**            | Modifier. The next leg takes approximately this duration. A wing loiters at the next waypoint until the duration ends.    |
 | **Yaw Rate Cap**     | Modifier. Sets the maximum yaw rate. No effect on a wing.                                                                 |
-| **Return to Launch** | Flies home and lands.                                                                                                     |
+| **Return to Launch** | Flies home and lands. Needs firmware 2027.6 or later. Do not use it with older firmware.                                  |
 
 The flight controller holds a maximum of 30 waypoints. The app does not stop you when you add more. The flight controller then refuses the plan, and the save fails.
 

@@ -75,7 +75,7 @@ On a wing, the altitude of a `LAND` waypoint is the ground elevation at the touc
 | `ALT_CHANGE` | Change Altitude  | Modifier. The next waypoint with a position uses this altitude, not its own altitude.                                                                                                                        | Same as multirotor.                                                                                                                                                                                              |
 | `DELAY`      | Delay            | Modifier. The aircraft flies the next leg more slowly, so that the leg takes approximately the duration. It does not stop and wait.                                                                          | Modifier. If the wing gets to the next waypoint before the duration ends, it loiters there until the duration ends.                                                                                              |
 | `YAW_RATE`   | Yaw Rate Cap     | Modifier. Sets the maximum yaw rate. The speed field holds the rate in degrees per second.                                                                                                                   | No effect.                                                                                                                                                                                                       |
-| `RTL`        | Return to Launch | Flies home and lands, the same as the RTL mode. Then the mission is complete. It has no position.                                                                                                            | Flies home and lands with a circuit. Then the mission is complete. It has no position.                                                                                                                           |
+| `RTL`        | Return to Launch | Firmware 2027.6 or later. Flies home and lands, the same as the RTL mode. Then the mission is complete. It has no position.                                                                                  | Firmware 2027.6 or later. Flies home and lands with a circuit. Then the mission is complete. It has no position.                                                                                                 |
 
 A modifier has no position. The aircraft does not fly to it. The map in the Betaflight App does not show modifiers.
 
@@ -156,7 +156,7 @@ To get full control, set the AUTOPILOT switch to off. If you set the switch to o
 ### End of a Multirotor Mission
 
 - If the last waypoint is `LAND`, the aircraft lands and disarms.
-- If the last waypoint is `RTL`, the aircraft flies home, lands and disarms.
+- If the last waypoint is `RTL` (firmware 2027.6 or later), the aircraft flies home, lands and disarms.
 - If not, the aircraft holds position at the last waypoint. The OSD shows `WP COMPLETE`.
 
 ## Fly a Mission on a Wing
@@ -195,7 +195,7 @@ To get full control, set the AUTOPILOT switch to off. If you set the switch to o
 ### End of a Wing Mission
 
 - If the last waypoint is `LAND`, the wing lands and disarms.
-- If the last waypoint is `RTL`, the wing flies home, lands and disarms.
+- If the last waypoint is `RTL` (firmware 2027.6 or later), the wing flies home, lands and disarms.
 - If not, the wing loiters around the last waypoint. The OSD shows `WP COMPLETE`.
 
 ## Wing Landing
@@ -313,17 +313,17 @@ waypoint remove <idx>
 waypoint clear
 ```
 
-| Argument     | Unit and values                                                                          |
-| ------------ | ---------------------------------------------------------------------------------------- |
-| `idx`        | Index, starting at 0. `insert` moves the next waypoints up. `remove` moves them down.    |
-| `lat`, `lon` | Decimal degrees, up to 7 decimal places.                                                 |
-| `alt`        | Centimetres AMSL. For example, `39800` is 398 m AMSL.                                    |
-| `spd`        | cm/s. 0 uses `ap_max_velocity`. For `YAW_RATE`, degrees per second. A wing ignores it.   |
-| `type`       | `FLYOVER`, `FLYBY`, `HOLD`, `LAND`, `TAKEOFF`, `ALT_CHANGE`, `DELAY`, `YAW_RATE`, `RTL`. |
-| `dur`        | Deciseconds. For example, `200` is 20 seconds.                                           |
-| `pat`        | `NONE`, `ORBIT`, `FIGURE8`. A wing ignores it.                                           |
-| `vrate`      | Optional. cm/s. 0 uses the default.                                                      |
-| `yaw`        | Optional. `DEFAULT`, `FACE_TARGET`, `FACE_NEXT`, `HOLD`. A wing ignores it.              |
+| Argument     | Unit and values                                                                                                     |
+| ------------ | ------------------------------------------------------------------------------------------------------------------- |
+| `idx`        | Index, starting at 0. `insert` moves the next waypoints up. `remove` moves them down.                               |
+| `lat`, `lon` | Decimal degrees, up to 7 decimal places.                                                                            |
+| `alt`        | Centimetres AMSL. For example, `39800` is 398 m AMSL.                                                               |
+| `spd`        | cm/s. 0 uses `ap_max_velocity`. For `YAW_RATE`, degrees per second. A wing ignores it.                              |
+| `type`       | `FLYOVER`, `FLYBY`, `HOLD`, `LAND`, `TAKEOFF`, `ALT_CHANGE`, `DELAY`, `YAW_RATE`, `RTL` (firmware 2027.6 or later). |
+| `dur`        | Deciseconds. For example, `200` is 20 seconds.                                                                      |
+| `pat`        | `NONE`, `ORBIT`, `FIGURE8`. A wing ignores it.                                                                      |
+| `vrate`      | Optional. cm/s. 0 uses the default.                                                                                 |
+| `yaw`        | Optional. `DEFAULT`, `FACE_TARGET`, `FACE_NEXT`, `HOLD`. A wing ignores it.                                         |
 
 The changes stay in memory until you type `save`. `diff` and `dump` show the flight plan under `# waypoint`. They start with `waypoint clear`, so when you paste a diff, it replaces the flight plan.
 
@@ -559,6 +559,8 @@ The Blackbox Viewer in the Betaflight App shows these names. Other debug modes f
 
 If the build has MAVLink telemetry, QGroundControl can upload and download the flight plan. The flight controller saves an uploaded plan. You cannot upload a plan while the aircraft flies the mission. Pause the mission first.
 
+This table is for firmware 2027.6 or later:
+
 | MAVLink command                                  | Waypoint type                                                        |
 | ------------------------------------------------ | -------------------------------------------------------------------- |
 | `NAV_WAYPOINT`                                   | `FLYOVER`, or `FLYBY` if param 3 is not 0. Param 1 is the hold time. |
@@ -573,6 +575,14 @@ If the build has MAVLink telemetry, QGroundControl can upload and download the f
 | `NAV_SET_YAW_SPEED`                              | `YAW_RATE`                                                           |
 | `NAV_RETURN_TO_LAUNCH`                           | `RTL`                                                                |
 | `DO_CHANGE_SPEED`                                | No waypoint. Sets the speed of the waypoints after it.               |
+
+Firmware 2026.6 and 2026.12 are different:
+
+- They do not have the `RTL` waypoint type. Firmware 2026.12 refuses a mission that contains `NAV_RETURN_TO_LAUNCH`. Firmware 2026.6 accepts this command only as the last item, and then ignores it: the aircraft does not fly home.
+- `NAV_WAYPOINT` is always `FLYBY`.
+- They refuse a mission that contains `DO_CHANGE_SPEED`.
+- You cannot upload a plan while the AUTOPILOT mode is on.
+- Firmware 2026.6 refuses a geofence upload.
 
 The flight controller accepts a geofence upload, but does not save it and does not use it. Use `ap_max_distance_from_home` instead. Refer to [Geofence](#geofence). Refer to [MAVLink and ELRS](/docs/wiki/guides/current/MAVLinkELRS).
 
