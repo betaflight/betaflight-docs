@@ -100,7 +100,7 @@ The editor shows only the fields for the selected type:
 | **Altitude**                | Waypoints with a position, **Change Altitude**   | Altitude AMSL.                                                                                                                         |
 | **Speed**                   | Waypoints with a position                        | Speed on the leg to this waypoint. 0 uses the default speed, `ap_max_velocity`. A wing ignores it and flies at `ap_wing_cruise_speed`. |
 | **Hold Duration**           | **Hold**                                         | Minutes.                                                                                                                               |
-| **Time to Stay**            | **Fly Over**, **Fly By**, **Land**, **Take Off** | Minutes. The aircraft waits at the point for this time. 0 gives no wait.                                                               |
+| **Time to Stay**            | **Fly Over**, **Fly By**, **Land**, **Take Off** | Minutes. The aircraft waits at the point for this time. After **Take Off**, it waits where the climb ends. 0 gives no wait.            |
 | **Delay Duration**          | **Delay**                                        | Minutes.                                                                                                                               |
 | **Hold Pattern**            | **Hold**                                         | **None (hold position)**, **Figure-8** or **Orbit**. A wing ignores it and flies a loiter circle.                                      |
 | **Yaw Rate**                | **Yaw Rate Cap**                                 | Maximum yaw rate, in degrees per second.                                                                                               |
@@ -111,7 +111,7 @@ The editor shows only the fields for the selected type:
 | **Fly By**           | Flies to the point, with a smoother corner. With a **Time to Stay** above 0, it holds there for that time.                |
 | **Hold**             | Flies to the point and holds there for the duration. A wing flies a loiter circle.                                        |
 | **Land**             | Flies to the point, lands and disarms. A wing lands with a circuit. For a wing, set the altitude to the ground elevation. |
-| **Take Off**         | Climbs in place to the altitude. A wing climbs on a straight line.                                                        |
+| **Take Off**         | Climbs in place to the altitude. A wing climbs on a straight line. The latitude and longitude are not used.               |
 | **Change Altitude**  | Modifier. The next waypoint uses this altitude.                                                                           |
 | **Delay**            | Modifier. The next leg takes approximately this duration. A wing loiters at the next waypoint until the duration ends.    |
 | **Yaw Rate Cap**     | Modifier. Sets the maximum yaw rate. No effect on a wing.                                                                 |
