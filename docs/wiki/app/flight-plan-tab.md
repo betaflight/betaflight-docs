@@ -216,6 +216,8 @@ The map shows the mission on the flight controller. It does not show the plan fr
 - **Altitude** is above the home point, so the flight controller needs a home fix. For **Go to target** and **Orbit target**, leave it empty to keep the current altitude.
 - Leave **Speed** or **Orbit Radius** empty to use the default of the flight controller.
 - The app asks before each command. The question shows the coordinates, the distance from the aircraft, the altitude and the speed. For **Start mission**, it shows the distance to the first waypoint.
+- To start a mission on the ground, the mission must start with a **Take Off** waypoint. **Start mission** then arms the multirotor and starts the climb when the position is ready. A wing cannot start a mission from the ground with this command.
+- Guided flight ignores the maximum distance from home. The geofence operates only while a mission flies.
 - **Go to target** and **Orbit target** are off while the aircraft reports that it is on the ground. **Take off** is off while it reports that it is in the air. **Pause** and **Land** are always available while the vehicle answers.
 
 The view shows if the position of the aircraft is current:
@@ -228,7 +230,7 @@ The view shows if the position of the aircraft is current:
 The flight controller decides if it does a command. It refuses what its arming and safety checks do not allow. The tab shows the answer.
 
 - **Flight Mode:** the list of modes comes from the flight controller. Select a mode to change to it.
-- **Arm** and **Disarm:** the arming checks always apply. Remove the propellers on the bench. If you disarm in the air, the aircraft falls.
+- **Arm** and **Disarm:** the arming checks always apply. In Acro, Angle and Horizon, the flight controller also needs stick input from a transmitter. Without it, use **Take off** or **Start mission**, which arm the multirotor. Remove the propellers on the bench. If you disarm in the air, the aircraft falls.
 - **Return to launch:** starts GPS Rescue. It is available while the aircraft is armed.
 
 The app asks before each command.
@@ -243,7 +245,7 @@ The list shows the mission on the flight controller, as the app last read it ove
 
 - **Roll / Pitch / Yaw**, **Battery**, **GPS** (fix and satellites) and **Altitude / Speed / Heading / Throttle**. A value that the flight controller does not have shows as **—**.
 - **Message Rates:** how often each message arrives, measured over the last second. To change the rates, use the stream rate settings.
-- **Messages From the Vehicle:** the status texts that the flight controller sends.
+- **Messages From the Vehicle:** the status texts that the flight controller sends, for example why it refused to arm or to take off. When a mission stops with an error, the reason is not sent. Look at the OSD or use the CLI.
 
 ### Vehicle
 
