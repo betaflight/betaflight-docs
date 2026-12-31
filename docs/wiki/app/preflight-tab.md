@@ -1,8 +1,8 @@
 # Pre-Flight Environment Tab
 
-The Pre-Flight Environment tab provides real-time environmental data to help you make informed go/no-go decisions before flying your drone. It is available **without connecting a flight controller** — just open the Betaflight Configurator and click "Pre-Flight" in the sidebar.
+The Pre-Flight Environment tab provides real-time environmental data to help you make informed go/no-go decisions before flying your drone. It is available **without connecting a flight controller** — just open the Betaflight App and click "Pre-Flight" in the sidebar.
 
-All data is sourced from free, open-source APIs. No API keys or accounts are required.
+No account is required. Only the optional airspace lookup needs an API key. Where the data comes from depends on the app version, refer to [Data Sources](#data-sources).
 
 ---
 
@@ -47,12 +47,15 @@ The status is computed from wind speed, visibility, precipitation, and solar act
 
 Below the banner, a breakdown shows each check with its own status icon:
 
-| Check             | Source     | What It Evaluates                    |
-| ----------------- | ---------- | ------------------------------------ |
-| **Wind**          | Open-Meteo | Wind speed and gusts at ground level |
-| **Visibility**    | Open-Meteo | Horizontal visibility distance       |
-| **Precipitation** | Open-Meteo | Current rain, snow, or drizzle       |
-| **Solar**         | NOAA SWPC  | Kp index / geomagnetic disturbance   |
+| Check             | App version     | What It Evaluates                                      |
+| ----------------- | --------------- | ------------------------------------------------------ |
+| **Wind**          | All             | Wind speed and gusts at ground level                   |
+| **Visibility**    | All             | Horizontal visibility distance                         |
+| **Precipitation** | All             | Current rain, snow, or drizzle                         |
+| **Solar**         | All             | Kp index / geomagnetic disturbance                     |
+| **Airspace**      | 2027.6 or later | Listed airspace that your planned flight height enters |
+| **Obstacles**     | 2027.6 or later | Mapped obstacles within 500 m                          |
+| **Terrain**       | 2027.6 or later | Terrain height and line of sight within 2 km           |
 
 Each check displays a colored icon — green check (good), yellow/orange exclamation (caution/warning), or red cross (danger) — so you can quickly see which specific condition is driving the overall status.
 
@@ -78,8 +81,6 @@ Displays real-time weather conditions at your location:
 
 Color-coded values: **green** = good, **yellow** = moderate, **orange** = warning, **red** = dangerous.
 
-Data source: [Open-Meteo](https://open-meteo.com/) (free, open-source, no API key required).
-
 ---
 
 ## Flight Window
@@ -94,8 +95,6 @@ Shows time-based conditions for planning your session:
 | **UV Index**            | Solar UV intensity. High UV (6+) can make screens hard to read outdoors                                                                                                           |
 | **Temperature Range**   | Daily minimum and maximum temperature — extreme cold affects LiPo battery performance                                                                                             |
 | **Currently**           | Whether it is currently daytime or nighttime at the location                                                                                                                      |
-
-Data source: [Open-Meteo](https://open-meteo.com/) daily forecast parameters.
 
 ---
 
@@ -121,8 +120,6 @@ Wind speeds are in **meters per second (m/s)**. As a rule of thumb:
 
 A 2-day forecast window is fetched to guarantee at least 12 hours of future data regardless of the time of day.
 
-Data source: [Open-Meteo](https://open-meteo.com/) hourly forecast at multiple pressure levels.
-
 ---
 
 ## 5-Day Forecast
@@ -144,8 +141,6 @@ Rows are color-coded by overall flyability:
 - **Light yellow**: Moderate — wind 8-11 m/s or rain chance above 30%
 - **Light orange**: Warning — wind 11-14 m/s or rain chance above 50%
 - **Light red**: Dangerous — wind above 14 m/s or rain chance above 80%
-
-Data source: [Open-Meteo](https://open-meteo.com/) daily forecast parameters.
 
 ---
 
@@ -172,15 +167,13 @@ Three scales from 0 (none) to 5 (extreme):
 - **S (Solar Radiation)** — affects satellite electronics
 - **R (Radio Blackout)** — affects HF radio propagation
 
-Data source: [NOAA Space Weather Prediction Center](https://www.swpc.noaa.gov/) (free, public JSON feeds).
-
 ---
 
 ## GNSS / GPS Status
 
 ### Elevation
 
-Ground elevation at your location in meters above mean sea level (AMSL), fetched from the Open-Meteo Elevation API. Useful for calculating your absolute altitude ceiling (e.g., 120m AGL from 450m AMSL = 570m AMSL).
+Ground elevation at your location in meters above mean sea level (AMSL). Useful for calculating your absolute altitude ceiling (e.g., 120m AGL from 450m AMSL = 570m AMSL).
 
 ### Density Altitude
 
@@ -246,9 +239,36 @@ An interactive map showing your selected flight location with a position marker.
 
 ---
 
+## Data Sources
+
+From version 2027.6, the app gets most of its data from the Betaflight preflight service at `preflight.betaflight.com`. Version 2026.12 and earlier contact each provider directly.
+
+| Data                              | 2026.12 and earlier                                          | 2027.6 and later                                                                 |
+| --------------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------- |
+| **Weather and forecasts**         | [Open-Meteo](https://open-meteo.com/)                        | Preflight service, from Open-Meteo                                               |
+| **Kp index and storm scales**     | [NOAA SWPC](https://www.swpc.noaa.gov/)                      | Preflight service, from NOAA SWPC                                                |
+| **Elevation**                     | [Open-Meteo](https://open-meteo.com/en/docs/elevation-api)   | Preflight service, from the Copernicus GLO-90 elevation model                    |
+| **Terrain and line of sight**     | Not available                                                | Preflight service, from the Copernicus GLO-90 elevation model                    |
+| **Obstacles**                     | Not available                                                | Preflight service, from [OpenStreetMap](https://www.openstreetmap.org/copyright) |
+| **Location from your IP address** | [ipapi.co](https://ipapi.co/)                                | Preflight service, from DB-IP                                                    |
+| **Airspace (optional)**           | FAA NOTAM API or [OpenAIP](https://www.openaip.net/), direct | FAA NOTAM API or OpenAIP, direct                                                 |
+| **Magnetic model**                | Calculated in the app (WMM)                                  | Calculated in the app (WMM)                                                      |
+
+The airspace lookup is off until you select a provider and enter your own API key.
+
+### Privacy
+
+- **2027.6 and later:** the app sends your coordinates to the preflight service. If you are signed in, the requests also identify your Betaflight account. The service keeps a log for 90 days, with your IP address and your location rounded to about 2 km. OpenAIP receives only country codes.
+- **2026.12 and earlier:** the app sends your coordinates directly to Open-Meteo, and to the airspace provider if you select one.
+- **All versions:** the app asks you before it uses your IP address to find your location.
+
+For more information, refer to the [Privacy Policy](https://betaflight.com/privacy).
+
 ## Data Attribution
 
 - Weather data: [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0)
-- Elevation data: [Open-Meteo Elevation API](https://open-meteo.com/en/docs/elevation-api)
+- Elevation and terrain data: Copernicus DEM GLO-90, © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved
+- Obstacle data: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL)
+- IP location data: [DB-IP](https://db-ip.com/) (CC BY 4.0)
 - Solar data: [NOAA Space Weather Prediction Center](https://www.swpc.noaa.gov/)
 - Magnetic model: World Magnetic Model (WMM) via [geomagnetism](https://github.com/naturalatlas/geomagnetism)
