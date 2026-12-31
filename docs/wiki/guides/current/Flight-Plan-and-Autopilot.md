@@ -557,9 +557,9 @@ The Blackbox Viewer in the Betaflight App shows these names. Other debug modes f
 
 ## MAVLink Missions
 
-If the build has MAVLink telemetry, QGroundControl can upload and download the flight plan. The flight controller saves an uploaded plan. You cannot upload a plan while the aircraft flies the mission. Pause the mission first.
+If the build has MAVLink telemetry, QGroundControl can upload and download the flight plan. The flight controller saves an uploaded plan.
 
-This table is for firmware 2027.6 or later:
+The table and the upload rule below are for firmware 2027.6 or later. You cannot upload a plan while the aircraft flies the mission. Pause the mission first.
 
 | MAVLink command                                  | Waypoint type                                                        |
 | ------------------------------------------------ | -------------------------------------------------------------------- |
@@ -572,14 +572,14 @@ This table is for firmware 2027.6 or later:
 | `NAV_TAKEOFF`, `NAV_VTOL_TAKEOFF`                | `TAKEOFF`                                                            |
 | `NAV_CONTINUE_AND_CHANGE_ALT`                    | `ALT_CHANGE`                                                         |
 | `NAV_DELAY`                                      | `DELAY`                                                              |
-| `NAV_SET_YAW_SPEED`                              | `YAW_RATE`                                                           |
 | `NAV_RETURN_TO_LAUNCH`                           | `RTL`                                                                |
 | `DO_CHANGE_SPEED`                                | No waypoint. Sets the speed of the waypoints after it.               |
 
 Firmware 2026.6 and 2026.12 are different:
 
 - They do not have the `RTL` waypoint type. Firmware 2026.12 refuses a mission that contains `NAV_RETURN_TO_LAUNCH`. Firmware 2026.6 accepts this command only as the last item, and then ignores it: the aircraft does not fly home.
-- `NAV_WAYPOINT` is always `FLYBY`.
+- `NAV_WAYPOINT` is always `FLYBY`. Firmware 2026.6 does not hold at a `FLYBY` waypoint, and ignores the hold time.
+- They accept `NAV_SET_YAW_SPEED` as `YAW_RATE`. Firmware 2027.6 refuses a mission that contains it.
 - They refuse a mission that contains `DO_CHANGE_SPEED`.
 - You cannot upload a plan while the AUTOPILOT mode is on.
 - Firmware 2026.6 refuses a geofence upload.

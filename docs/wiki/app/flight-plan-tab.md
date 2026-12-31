@@ -28,7 +28,7 @@ The tab is the same for a multirotor and a wing. A wing flies some waypoint type
 - **Connected:** the tab shows when the firmware has the **FLIGHT PLAN** build option or MAVLink telemetry (**TELEMETRY_MAVLINK**). To load and save the plan over USB/MSP, the firmware needs **FLIGHT PLAN**.
 - **Not connected:** the tab shows when **Expert Mode** is on. You can make a plan, and you can open a MAVLink link. The MAVLink link does not need a USB/MSP connection.
 
-The mission functions over MAVLink need firmware with the mission round trip changes ([betaflight/betaflight#16142](https://github.com/betaflight/betaflight/pull/16142)).
+The mission transfer, guided flight and the settings over MAVLink need firmware 2027.6 or later ([betaflight/betaflight#16142](https://github.com/betaflight/betaflight/pull/16142)).
 
 ## Units
 
@@ -93,17 +93,17 @@ The list shows all waypoints in the order that the aircraft flies them.
 
 The editor shows only the fields for the selected type:
 
-| Field                       | Types                                            | Description                                                                                                                            |
-| --------------------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
-| **Waypoint Type**           | All                                              | Refer to the table below.                                                                                                              |
-| **Latitude**, **Longitude** | Waypoints with a position                        | Decimal degrees.                                                                                                                       |
-| **Altitude**                | Waypoints with a position, **Change Altitude**   | Altitude AMSL.                                                                                                                         |
-| **Speed**                   | Waypoints with a position                        | Speed on the leg to this waypoint. 0 uses the default speed, `ap_max_velocity`. A wing ignores it and flies at `ap_wing_cruise_speed`. |
-| **Hold Duration**           | **Hold**                                         | Minutes.                                                                                                                               |
-| **Time to Stay**            | **Fly Over**, **Fly By**, **Land**, **Take Off** | Minutes. The aircraft waits at the point for this time. After **Take Off**, it waits where the climb ends. 0 gives no wait.            |
-| **Delay Duration**          | **Delay**                                        | Minutes.                                                                                                                               |
-| **Hold Pattern**            | **Hold**                                         | **None (hold position)**, **Figure-8** or **Orbit**. A wing ignores it and flies a loiter circle.                                      |
-| **Yaw Rate**                | **Yaw Rate Cap**                                 | Maximum yaw rate, in degrees per second.                                                                                               |
+| Field                       | Types                                            | Description                                                                                                                                                                               |
+| --------------------------- | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Waypoint Type**           | All                                              | Refer to the table below.                                                                                                                                                                 |
+| **Latitude**, **Longitude** | Waypoints with a position                        | Decimal degrees.                                                                                                                                                                          |
+| **Altitude**                | Waypoints with a position, **Change Altitude**   | Altitude AMSL.                                                                                                                                                                            |
+| **Speed**                   | Waypoints with a position                        | Speed on the leg to this waypoint. 0 uses the default speed, `ap_max_velocity`. A wing ignores it and flies at `ap_wing_cruise_speed`.                                                    |
+| **Hold Duration**           | **Hold**                                         | Minutes.                                                                                                                                                                                  |
+| **Time to Stay**            | **Fly Over**, **Fly By**, **Land**, **Take Off** | Minutes. The aircraft waits at the point for this time. After **Take Off**, it waits where the climb ends. 0 gives no wait. Firmware 2026.6 does not wait at **Fly Over** and **Fly By**. |
+| **Delay Duration**          | **Delay**                                        | Minutes.                                                                                                                                                                                  |
+| **Hold Pattern**            | **Hold**                                         | **None (hold position)**, **Figure-8** or **Orbit**. A wing ignores it and flies a loiter circle.                                                                                         |
+| **Yaw Rate**                | **Yaw Rate Cap**                                 | Maximum yaw rate, in degrees per second.                                                                                                                                                  |
 
 | Type                 | Description                                                                                                               |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------- |
