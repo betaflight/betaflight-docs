@@ -2,7 +2,14 @@
 
 You can fly a multirotor from a MAVLink ground station over one MAVLink radio link. You do not need an RC transmitter. The ground station arms the quad, sends the take-off, go-to, mission and land commands, and can send sticks from a virtual or USB joystick. The flight controller sends telemetry back on the same link.
 
-This guide uses [QGroundControl](https://qgroundcontrol.com) for the telemetry, the parameters, arming and the joystick. QGroundControl does not show the take-off, go-to, orbit, pause and land buttons for Betaflight yet, so this guide uses [MAVProxy](https://ardupilot.org/mavproxy/) to send those commands.
+This guide uses [QGroundControl](https://qgroundcontrol.com). The version of QGroundControl sets what you can do from its own buttons:
+
+| QGroundControl version   | Betaflight support                                                                                                                                               |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Daily build              | Shows the Betaflight flight modes and the take-off, go-to, orbit, pause, land, RTL and start mission actions. It also has a **Safety** page for Betaflight.      |
+| Stable, 5.1.5 or earlier | Shows Betaflight as a generic vehicle, with no flight mode menu and none of these actions. Use [MAVProxy](https://ardupilot.org/mavproxy/) to send the commands. |
+
+For the daily build, refer to [Daily Builds](https://docs.qgroundcontrol.com/master/en/qgc-user-guide/releases/daily_builds.html) in the QGroundControl documentation. A daily build is a development version.
 
 :::danger Simulation only
 
@@ -122,15 +129,17 @@ When no source sends sticks, the flight controller makes neutral sticks with low
 
 If QGroundControl stops while the quad flies on these neutral sticks, the neutral sticks continue until the GCS failsafe starts. This does not apply when `mavlink_gcs_fs_action` is `OFF`. Refer to [GCS Failsafe](#gcs-failsafe).
 
-In ANGLE, HORIZON and ACRO the quad needs a stick source. Without one, the ground station cannot arm the quad in these modes, and the flight controller sends "Arming denied: no stick input". To take off on QGroundControl alone, send the take-off command, which arms the quad. Refer to [Fly](#fly). If the sticks stop in these modes in flight, the receiver failsafe starts.
+In ANGLE, HORIZON and ACRO the quad needs a stick source. Without one, the ground station cannot arm the quad in these modes, and the flight controller sends "Arming denied: no stick input". To take off with no stick source, send the take-off command, which arms the quad. Refer to [Fly](#fly). If the sticks stop in these modes in flight, the receiver failsafe starts.
 
 :::note
 
-The QGroundControl virtual joystick centres the throttle by default. A centred throttle prevents arming. In QGroundControl, turn off the auto-centre of the virtual joystick throttle.
+A centred throttle prevents arming. The QGroundControl daily build does not centre the throttle of the virtual joystick for Betaflight. The stable version centres it by default. In the stable version, turn off the auto-centre of the virtual joystick throttle.
 
 :::
 
 ## Send Commands With MAVProxy
+
+You do not need MAVProxy with the QGroundControl daily build. Use it with the stable version, or to send a command that QGroundControl does not have.
 
 MAVProxy connects to the radio and forwards the link to QGroundControl, so you can use the two together.
 
@@ -192,8 +201,8 @@ Do not use the MAVProxy `takeoff` command. The flight controller reads its altit
 
 ## Fly
 
-1. Send a take-off command with a target altitude. The flight controller arms the quad, if all arming checks pass, the same as with a transmitter. When the position is ready, the quad climbs in place and then holds its position.
-2. Fly with the commands in the table below.
+1. Send a take-off command with a target altitude: use **Takeoff** in the QGroundControl daily build, or MAVProxy. The flight controller arms the quad, if all arming checks pass, the same as with a transmitter. When the position is ready, the quad climbs in place and then holds its position.
+2. Fly with the actions in QGroundControl, or with the commands in the table below.
 3. Send a land command or RTL. When the quad lands, it disarms.
 
 With a stick source, you can also arm first from QGroundControl or MAVProxy, then take off. You cannot select ALT HOLD, POS HOLD or AUTOPILOT while the quad is disarmed. If you select ALT HOLD or POS HOLD on the ground, the quad self-levels until you raise the throttle.
@@ -217,19 +226,20 @@ A mission that you upload from QGroundControl becomes the flight plan. Refer to 
 
 ### Flight Modes
 
-| Mode      | Number | Selectable | Notes                                                       |
-| --------- | ------ | ---------- | ----------------------------------------------------------- |
-| Acro      | 0      | Yes        | Needs a stick source.                                       |
-| Angle     | 1      | Yes        | Needs a stick source.                                       |
-| Horizon   | 2      | Yes        | Needs a stick source.                                       |
-| Alt Hold  | 3      | Yes        | On the ground, self-levels until the throttle is raised.    |
-| Pos Hold  | 4      | Yes        | On the ground, self-levels until the throttle is raised.    |
-| Autopilot | 5      | Yes        | Flies the mission.                                          |
-| RTL       | 6      | Yes        | GPS rescue.                                                 |
-| Failsafe  | 7      | No         | Shows that a failsafe is active.                            |
-| Guided    | 8      | Yes        | Holds at the current position until the next go-to command. |
-| Takeoff   | 9      | No         | Only the take-off command starts it.                        |
-| Land      | 10     | Yes        | Lands at the current position.                              |
+| Mode      | Number | Selectable | Notes                                                        |
+| --------- | ------ | ---------- | ------------------------------------------------------------ |
+| Acro      | 0      | Yes        | Needs a stick source.                                        |
+| Angle     | 1      | Yes        | Needs a stick source.                                        |
+| Horizon   | 2      | Yes        | Needs a stick source.                                        |
+| Alt Hold  | 3      | Yes        | On the ground, self-levels until the throttle is raised.     |
+| Pos Hold  | 4      | Yes        | On the ground, self-levels until the throttle is raised.     |
+| Autopilot | 5      | Yes        | Flies the mission.                                           |
+| RTL       | 6      | Yes        | GPS rescue.                                                  |
+| Failsafe  | 7      | No         | Shows that a failsafe is active.                             |
+| Guided    | 8      | Yes        | Holds at the current position until the next go-to command.  |
+| Takeoff   | 9      | No         | Only the take-off command starts it.                         |
+| Land      | 10     | Yes        | Lands at the current position.                               |
+| Hold      | 11     | Yes        | Holds at the current position. A pause also shows this mode. |
 
 ## GCS Failsafe
 
@@ -248,7 +258,7 @@ The default action is `OFF`. Set an action before you fly.
 
 With `AUTO-LAND` in altitude hold, the quad slows to `ap_landing_descent_rate` below 10 m.
 
-To stop the failsafe, connect the ground station again and change the flight mode, or send a go-to, pause, land, RTL or mission start command. QGroundControl cannot send these commands yet, so send them from MAVProxy. Refer to [Limits](#limits). If a transmitter sends sticks on the same link, for example ExpressLRS in MAVLink mode, you can also move the sticks, the same as for a receiver failsafe.
+To stop the failsafe, connect the ground station again and change the flight mode, or send a go-to, pause, land, RTL or mission start command. The QGroundControl daily build can send these. With the stable version, send them from MAVProxy. If a transmitter sends sticks on the same link, for example ExpressLRS in MAVLink mode, you can also move the sticks, the same as for a receiver failsafe.
 
 When the radio link fails, the result depends on the stick source:
 
@@ -275,11 +285,11 @@ QGroundControl shows a short list of parameters. Each one is a CLI setting.
 | `WP_RADIUS`, `WP_HOLD_RADIUS`, `WP_ORBIT_RADIUS`                                                             | `ap_waypoint_arrival_radius`, `ap_waypoint_hold_radius`, `ap_hold_orbit_radius`                                                                    |
 | `SR_EXT_STAT`, `SR_RC_CHAN`, `SR_POS`, `SR_EXTRA1`, `SR_EXTRA2`, `SR_EXTRA3`                                 | `mavlink_ext_status_rate`, `mavlink_rc_chan_rate`, `mavlink_pos_rate`, `mavlink_extra1_rate`, `mavlink_extra2_rate`, `mavlink_extra3_rate`         |
 
-A change from QGroundControl goes into RAM only. To keep it after a power cycle, save the configuration while disarmed: send `PREFLIGHT_STORAGE` with parameter 1 = 1, or type `save` in the CLI. A reboot without a save loses the change.
+A change from QGroundControl goes into RAM first. The QGroundControl daily build then saves it. If the quad is armed, it saves the change after the quad disarms. The stable version does not save it. To keep the change after a power cycle, save the configuration while disarmed: send `PREFLIGHT_STORAGE` with parameter 1 = 1, or type `save` in the CLI. A reboot without a save loses the change.
 
 ## Limits
 
-- QGroundControl does not have a Betaflight vehicle type yet. It shows Betaflight as a generic vehicle. It does not show the flight mode menu or the take-off, go-to, orbit, pause and land buttons. Use MAVProxy for these commands. Refer to [Send Commands With MAVProxy](#send-commands-with-mavproxy).
+- The stable version of QGroundControl, 5.1.5 or earlier, has no Betaflight support. Use the daily build, or refer to [Send Commands With MAVProxy](#send-commands-with-mavproxy).
 - Take-off, go-to, orbit, pause and land are for multirotors only.
-- The flight controller does not use geofence items from a mission.
+- The flight controller does not use a geofence that you upload. The maximum distance from home (`AP_MAX_DIST`) applies only while a mission flies, not in guided flight.
 - The RSSI from `RADIO_STATUS` is correct for ExpressLRS. Other radios can show an incorrect RSSI.
