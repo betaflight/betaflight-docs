@@ -205,6 +205,10 @@ Do not use the MAVProxy `takeoff` command. The flight controller reads its altit
 2. Fly with the actions in QGroundControl, or with the commands in the table below.
 3. Send a land command or RTL. When the quad lands, it disarms.
 
+In the QGroundControl daily build, click **Takeoff**, set the altitude with the scale on the right, then press and hold the **Takeoff** button at the top to confirm:
+
+![Take-off confirmation in the QGroundControl daily build](/img/qgroundcontrol_betaflight_takeoff.webp)
+
 With a stick source, you can also arm first from QGroundControl or MAVProxy, then take off. You cannot select ALT HOLD, POS HOLD or AUTOPILOT while the quad is disarmed. If you select ALT HOLD or POS HOLD on the ground, the quad self-levels until you raise the throttle.
 
 | Command                               | What the quad does                                                                                                                                                                                                                                                                                                                                                                                                                                            |
@@ -224,22 +228,30 @@ All altitudes are above mean sea level (AMSL) inside the flight controller. A co
 
 A mission that you upload from QGroundControl becomes the flight plan. Refer to [MAVLink Missions](/docs/wiki/guides/current/Flight-Plan-and-Autopilot#mavlink-missions). If you pause a mission, or change mode during a mission, the mission continues from the same waypoint when you resume it.
 
+![A multirotor on its mission in QGroundControl, in the Autopilot flight mode](/img/qgroundcontrol_betaflight_mission.webp)
+
 ### Flight Modes
 
-| Mode      | Number | Selectable | Notes                                                        |
-| --------- | ------ | ---------- | ------------------------------------------------------------ |
-| Acro      | 0      | Yes        | Needs a stick source.                                        |
-| Angle     | 1      | Yes        | Needs a stick source.                                        |
-| Horizon   | 2      | Yes        | Needs a stick source.                                        |
-| Alt Hold  | 3      | Yes        | On the ground, self-levels until the throttle is raised.     |
-| Pos Hold  | 4      | Yes        | On the ground, self-levels until the throttle is raised.     |
-| Autopilot | 5      | Yes        | Flies the mission.                                           |
-| RTL       | 6      | Yes        | GPS rescue.                                                  |
-| Failsafe  | 7      | No         | Shows that a failsafe is active.                             |
-| Guided    | 8      | Yes        | Holds at the current position until the next go-to command.  |
-| Takeoff   | 9      | No         | Only the take-off command starts it.                         |
-| Land      | 10     | Yes        | Lands at the current position.                               |
-| Hold      | 11     | Yes        | Holds at the current position. A pause also shows this mode. |
+In the QGroundControl daily build, click the name of the flight mode at the top to open the list of the modes that you can select:
+
+![Betaflight flight modes in the QGroundControl daily build](/img/qgroundcontrol_betaflight_flight_modes.webp)
+
+| Mode      | Number | Selectable | Notes                                                                           |
+| --------- | ------ | ---------- | ------------------------------------------------------------------------------- |
+| Acro      | 0      | Yes        | Needs a stick source.                                                           |
+| Angle     | 1      | Yes        | Needs a stick source.                                                           |
+| Horizon   | 2      | Yes        | Needs a stick source.                                                           |
+| Alt Hold  | 3      | Yes        | On the ground, self-levels until the throttle is raised.                        |
+| Pos Hold  | 4      | Yes        | On the ground, self-levels until the throttle is raised.                        |
+| Autopilot | 5      | Yes        | Flies the mission.                                                              |
+| RTL       | 6      | Yes        | GPS rescue.                                                                     |
+| Failsafe  | 7      | No         | Shows that a failsafe is active.                                                |
+| Guided    | 8      | Yes        | Holds at the current position until the next go-to command.                     |
+| Takeoff   | 9      | No         | Only the take-off command starts it.                                            |
+| Land      | 10     | Yes        | Lands at the current position.                                                  |
+| Hold      | 11     | Yes        | Holds at the current position. `DO_PAUSE_CONTINUE` with 0 also shows this mode. |
+
+The **Pause** button of the QGroundControl daily build does not send `DO_PAUSE_CONTINUE`. It sends a go-to command to the current position, with the altitude that you set on the scale. Thus the flight mode changes to `Guided`, not to `Hold`.
 
 ## GCS Failsafe
 
@@ -255,6 +267,10 @@ The GCS failsafe starts when the quad is armed and QGroundControl stops sending 
 The default action is `OFF`. Set an action before you fly.
 
 :::
+
+In the QGroundControl daily build, you can set the action and the timeout in **Configure** > **Safety**, at **Ground Station Loss**. **RC Receiver Loss** on the same page is `ap_rx_loss_policy`.
+
+![Safety page for Betaflight in the QGroundControl daily build](/img/qgroundcontrol_betaflight_safety.webp)
 
 With `AUTO-LAND` in altitude hold, the quad slows to `ap_landing_descent_rate` below 10 m.
 

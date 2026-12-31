@@ -313,17 +313,17 @@ waypoint remove <idx>
 waypoint clear
 ```
 
-| Argument     | Unit and values                                                                        |
-| ------------ | -------------------------------------------------------------------------------------- |
-| `idx`        | Index, starting at 0. `insert` moves the next waypoints up. `remove` moves them down.  |
-| `lat`, `lon` | Decimal degrees, up to 7 decimal places.                                               |
-| `alt`        | Centimetres AMSL. For example, `39800` is 398 m AMSL.                                  |
-| `spd`        | cm/s. 0 uses `ap_max_velocity`. For `YAW_RATE`, degrees per second. A wing ignores it. |
-| `type`       | `FLYOVER`, `FLYBY`, `HOLD`, `LAND`, `TAKEOFF`, `ALT_CHANGE`, `DELAY`, `YAW_RATE`.      |
-| `dur`        | Deciseconds. For example, `200` is 20 seconds.                                         |
-| `pat`        | `NONE`, `ORBIT`, `FIGURE8`. A wing ignores it.                                         |
-| `vrate`      | Optional. cm/s. 0 uses the default.                                                    |
-| `yaw`        | Optional. `DEFAULT`, `FACE_TARGET`, `FACE_NEXT`, `HOLD`. A wing ignores it.            |
+| Argument     | Unit and values                                                                          |
+| ------------ | ---------------------------------------------------------------------------------------- |
+| `idx`        | Index, starting at 0. `insert` moves the next waypoints up. `remove` moves them down.    |
+| `lat`, `lon` | Decimal degrees, up to 7 decimal places.                                                 |
+| `alt`        | Centimetres AMSL. For example, `39800` is 398 m AMSL.                                    |
+| `spd`        | cm/s. 0 uses `ap_max_velocity`. For `YAW_RATE`, degrees per second. A wing ignores it.   |
+| `type`       | `FLYOVER`, `FLYBY`, `HOLD`, `LAND`, `TAKEOFF`, `ALT_CHANGE`, `DELAY`, `YAW_RATE`, `RTL`. |
+| `dur`        | Deciseconds. For example, `200` is 20 seconds.                                           |
+| `pat`        | `NONE`, `ORBIT`, `FIGURE8`. A wing ignores it.                                           |
+| `vrate`      | Optional. cm/s. 0 uses the default.                                                      |
+| `yaw`        | Optional. `DEFAULT`, `FACE_TARGET`, `FACE_NEXT`, `HOLD`. A wing ignores it.              |
 
 The changes stay in memory until you type `save`. `diff` and `dump` show the flight plan under `# waypoint`. They start with `waypoint clear`, so when you paste a diff, it replaces the flight plan.
 
