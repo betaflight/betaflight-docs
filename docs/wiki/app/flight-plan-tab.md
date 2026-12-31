@@ -108,8 +108,8 @@ The app does not set the vertical rate and yaw values for each waypoint. When yo
 ## Privacy
 
 - To find the start location of the map, the app uses the location from your browser. If that is not available, the app can use your IP address:
-  - **2027.6 and later:** the app asks you first, then uses the Betaflight preflight service (`preflight.betaflight.com`).
-  - **2026.12:** the app asks you first, then uses ipapi.co.
+  - **2026.12.3 and later:** the app asks you first, then uses the Betaflight preflight service (`preflight.betaflight.com`).
+  - **2026.12.1 and 2026.12.2:** the app asks you first, then uses ipapi.co.
   - **2026.6:** the app uses get.geojs.io and does not ask you.
 - If the app cannot find your location, or if internet access is off, the map starts at Sydney.
 - The map uses satellite images from Google.

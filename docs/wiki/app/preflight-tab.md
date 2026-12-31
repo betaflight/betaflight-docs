@@ -47,15 +47,15 @@ The status is computed from wind speed, visibility, precipitation, and solar act
 
 Below the banner, a breakdown shows each check with its own status icon:
 
-| Check             | App version     | What It Evaluates                                      |
-| ----------------- | --------------- | ------------------------------------------------------ |
-| **Wind**          | All             | Wind speed and gusts at ground level                   |
-| **Visibility**    | All             | Horizontal visibility distance                         |
-| **Precipitation** | All             | Current rain, snow, or drizzle                         |
-| **Solar**         | All             | Kp index / geomagnetic disturbance                     |
-| **Airspace**      | 2027.6 or later | Listed airspace that your planned flight height enters |
-| **Obstacles**     | 2027.6 or later | Mapped obstacles within 500 m                          |
-| **Terrain**       | 2027.6 or later | Terrain height and line of sight within 2 km           |
+| Check             | App version        | What It Evaluates                                      |
+| ----------------- | ------------------ | ------------------------------------------------------ |
+| **Wind**          | All                | Wind speed and gusts at ground level                   |
+| **Visibility**    | All                | Horizontal visibility distance                         |
+| **Precipitation** | All                | Current rain, snow, or drizzle                         |
+| **Solar**         | All                | Kp index / geomagnetic disturbance                     |
+| **Airspace**      | 2026.12.3 or later | Listed airspace that your planned flight height enters |
+| **Obstacles**     | 2026.12.3 or later | Mapped obstacles within 500 m                          |
+| **Terrain**       | 2026.12.3 or later | Terrain height and line of sight within 2 km           |
 
 Each check displays a colored icon — green check (good), yellow/orange exclamation (caution/warning), or red cross (danger) — so you can quickly see which specific condition is driving the overall status.
 
@@ -241,9 +241,9 @@ An interactive map showing your selected flight location with a position marker.
 
 ## Data Sources
 
-From version 2027.6, the app gets most of its data from the Betaflight preflight service at `preflight.betaflight.com`. Version 2026.12 and earlier contact each provider directly.
+From version 2026.12.3, the app gets most of its data from the Betaflight preflight service at `preflight.betaflight.com`. Version 2026.12.2 and earlier contact each provider directly.
 
-| Data                              | 2026.12 and earlier                                          | 2027.6 and later                                                                 |
+| Data                              | 2026.12.2 and earlier                                        | 2026.12.3 and later                                                              |
 | --------------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------- |
 | **Weather and forecasts**         | [Open-Meteo](https://open-meteo.com/)                        | Preflight service, from Open-Meteo                                               |
 | **Kp index and storm scales**     | [NOAA SWPC](https://www.swpc.noaa.gov/)                      | Preflight service, from NOAA SWPC                                                |
@@ -258,8 +258,8 @@ The airspace lookup is off until you select a provider and enter your own API ke
 
 ### Privacy
 
-- **2027.6 and later:** the app sends your coordinates to the preflight service. If you are signed in, the requests also identify your Betaflight account. The service keeps a log for 90 days, with your IP address and your location rounded to about 2 km. OpenAIP receives only country codes.
-- **2026.12 and earlier:** the app sends your coordinates directly to Open-Meteo, and to the airspace provider if you select one.
+- **2026.12.3 and later:** the app sends your coordinates to the preflight service. If you are signed in, the requests also identify your Betaflight account. The service keeps a log for 90 days, with your IP address and your location rounded to about 2 km. OpenAIP receives only country codes.
+- **2026.12.2 and earlier:** the app sends your coordinates directly to Open-Meteo, and to the airspace provider if you select one.
 - **All versions:** this tab asks you before it uses your IP address to find your location. For the map on the Flight Plan tab, refer to [Flight Plan Tab](/docs/wiki/app/flight-plan-tab#privacy).
 
 For more information, refer to the [Privacy Policy](https://betaflight.com/privacy).
