@@ -392,6 +392,29 @@ If ON and the flight controller is disarmed, the video transmitter output power 
 Otherwise, the video transmitter output power will be set to the configured `vtx_power` value.
 Note: if a receiver failsafe has occurred, the output power will not be lowered.
 
+**`vtx_msp_disarm_delay`**
+
+Set the delay from 0 to 60 seconds in the CLI. The default is `0` (disabled).
+Use this setting if your digital VTX stops recording as soon as you disarm.
+
+Include **VTX** in your firmware build and set `vtx_type = MSP`.
+Set `vtx_uart` to the UART connected to the VTX.
+If the VTX shares the MSP DisplayPort UART, you can leave `vtx_uart` unassigned.
+Betaflight then uses `osd_uart`.
+
+For example, to keep recording for 10 seconds after disarm, enter these commands in the CLI.
+
+```text
+set vtx_msp_disarm_delay = 10
+save
+```
+
+The flight controller disarms immediately.
+For the next 10 seconds, only the VTX UART reports the armed state in `MSP_STATUS` and `MSP_STATUS_EX`.
+Other ports and MSP over CRSF report the actual armed state.
+If `vtx_low_power_disarm` would reduce the VTX power, Betaflight waits until the delay expires.
+If you arm again during the delay, the VTX can continue recording in the same file.
+
 **`vtx_freq = ####`**
 Allowed range: 0 - 5999
 if `vtx_band!=0` and VTX connected, shows current frequency in MHz
