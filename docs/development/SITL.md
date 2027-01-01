@@ -84,7 +84,8 @@ Gazebo -> Betaflight `udp://127.0.0.1:9003`
 ### Local Connections
 
 By default, SITL listens on all network interfaces for TCP serial connections (including MSP) and UDP input from the simulator and receiver.
-If everything runs on the same computer, start SITL with `--localhost-only` to restrict those connections to `127.0.0.1`.
+In Betaflight 2027.6 or later, use `--localhost-only` to restrict those connections to `127.0.0.1`.
+Leave it off if clients connect to the WSL2 IP address from Windows, as in the RealFlight setup below.
 
 ```shell
 ./obj/main/betaflight_SITL.elf --localhost-only
@@ -98,7 +99,7 @@ The `--ip` option sets where SITL sends its output. It does not restrict incomin
 SITL stores settings in a 32 KiB file named `eeprom.bin` in the directory where you start it.
 Use a separate directory for each instance and back up the file before changing builds.
 
-After an update, SITL keeps compatible settings and resets only missing or incompatible groups to their defaults.
+Starting with Betaflight 2027.6, SITL keeps compatible settings after an update and resets only missing or incompatible groups to their defaults.
 The console lists the groups that were reset. SITL writes the repaired settings back to the file.
 When SITL rewrites the file, it silently removes groups that the current build does not include. For example, saving changes in a build without OSD removes your saved OSD settings.
 
