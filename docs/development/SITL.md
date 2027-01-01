@@ -79,12 +79,30 @@ In `configuration` page:
 Betaflight -> Gazebo `udp://127.0.0.1:9002`
 Gazebo -> Betaflight `udp://127.0.0.1:9003`
 
-UARTx will bind on `tcp://127.0.0.1:576x` when the port has been opened.
-
-`eeprom.bin`, size 8192 Byte, is for config saving.
-Size can be changed in `src/main/target/SITL/pg.ld` >> `__FLASH_CONFIG_Size`
-
 :::
+
+### Local Connections
+
+By default, SITL listens on all network interfaces for TCP serial connections (including MSP) and UDP input from the simulator and receiver.
+If everything runs on the same computer, start SITL with `--localhost-only` to restrict those connections to `127.0.0.1`.
+
+```shell
+./obj/main/betaflight_SITL.elf --localhost-only
+```
+
+UART1 uses TCP port `5761`. Simulator state and RC input use UDP ports `9003` and `9004`.
+The `--ip` option sets where SITL sends its output. It does not restrict incoming connections.
+
+### Saved Settings
+
+SITL stores settings in a 32 KiB file named `eeprom.bin` in the directory where you start it.
+Use a separate directory for each instance and back up the file before changing builds.
+
+After an update, SITL keeps compatible settings and resets only missing or incompatible groups to their defaults.
+The console lists the affected groups. SITL writes the repaired settings back to the file.
+
+A corrupt file, a different EEPROM format version or a different board identifier causes a full reset.
+If the system group is missing or incompatible, SITL cannot check the board identifier and keeps the other compatible groups.
 
 ## SITL in RealFlight 9
 
