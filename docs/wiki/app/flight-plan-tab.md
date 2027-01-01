@@ -162,7 +162,7 @@ The flight controller keeps one mission. **Save to FC (USB/MSP)** and the MAVLin
 
 When a vehicle connects, the plan is empty and USB/MSP is not connected, the app loads the mission into the plan one time, with no question.
 
-The flight controller does not change the mission while it flies it. Pause the mission first. After an upload to a paused mission, the new mission starts at its first item, and **Continue mission** does not work.
+The flight controller does not change the mission while it flies it. Pause the mission first. After an upload to a paused mission, **Continue mission** does not work. Use **Start mission** to start the new mission from its first item.
 
 MAVLink cannot carry all parts of a plan. Before an upload, the app shows what MAVLink cannot carry, for each waypoint. **Save to FC (USB/MSP)** keeps these parts.
 

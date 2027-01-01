@@ -83,7 +83,7 @@ For all types, a duration of 0 on a `HOLD` gives no hold. The aircraft continues
 
 A `LAND` waypoint always ends the mission.
 
-On a multirotor, if the last waypoint with a position is `FLYOVER` or `FLYBY`, the aircraft stops on that point. On a multirotor or a wing, if a `FLYOVER` or `FLYBY` waypoint has a duration more than 0, the aircraft holds on that point for the duration.
+On a multirotor, if the last waypoint with a position is `FLYOVER` or `FLYBY`, the aircraft stops on that point. On a multirotor or a wing, if a `FLYOVER` or `FLYBY` waypoint has a duration more than 0, the aircraft holds on that point for the duration. Firmware 2026.6 does not hold on these points.
 
 ### Hold Patterns
 
@@ -151,7 +151,7 @@ If one of these conditions becomes false, the autopilot disengages. The AUTOPILO
 - If you move the yaw stick more than `ap_stick_deadband`, you control the yaw.
 - When the mission is complete or stopped, the sticks operate as in position hold.
 
-To get full control, set the AUTOPILOT switch to off. If you set the switch to on again, the mission starts again at waypoint 1.
+To get full control, set the AUTOPILOT switch to off. If you set the switch to on again, the mission continues from the waypoint where it stopped. In firmware 2026.6 and 2026.12, it starts again at waypoint 1.
 
 ### End of a Multirotor Mission
 
@@ -190,7 +190,7 @@ You can also fly the wing manually and then set the AUTOPILOT switch to on. The 
 - The autopilot ignores the pitch and throttle sticks while it flies a leg.
 - On the final approach of a landing, move the roll or pitch stick more than 30% to go around.
 
-To get full control, set the AUTOPILOT switch to off. If you set the switch to on again, the mission starts again at waypoint 1.
+To get full control, set the AUTOPILOT switch to off. If you set the switch to on again, the mission continues from the waypoint where it stopped. In firmware 2026.6 and 2026.12, it starts again at waypoint 1.
 
 ### End of a Wing Mission
 
@@ -560,6 +560,8 @@ The Blackbox Viewer in the Betaflight App shows these names. Other debug modes f
 If the build has MAVLink telemetry, QGroundControl can upload and download the flight plan. The flight controller saves an uploaded plan.
 
 The table and the upload rules below are for firmware 2027.6 or later. You cannot upload a plan while the aircraft flies the mission. Pause the mission first. If the aircraft is armed, the flight controller saves the plan after you disarm. If the power stops before that, the new plan is lost.
+
+After an upload to a paused mission, the new plan does not start by itself, and a continue command does not work. To start the new plan from its first item, send the mission start command or select the Autopilot mode from the ground station. If you paused the mission with the AUTOPILOT switch, you can also set the switch to on.
 
 | MAVLink command                                  | Waypoint type                                                        |
 | ------------------------------------------------ | -------------------------------------------------------------------- |
