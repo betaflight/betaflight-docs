@@ -93,7 +93,7 @@ Anything not listed on this page is fine for the cloud build.
 New designs using any of these are not accepted into the cloud build.
 
 - STM32F4 or F7 with more than four motor outputs: not enough timers and DMA to go round.
-- STM32C5 with more than four motor outputs: this MCU for cost-sensitive devices does not have the processing power for more than four motor outputs.
+- STM32C5 with more than four motor outputs: not enough processing power.
 - STM32F411: limited IO and flash.
 - MPU6500 gyro: end of life.
 - SPI receivers: serial receivers are more capable and are where receiver development is heading.
