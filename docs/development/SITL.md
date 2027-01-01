@@ -99,7 +99,8 @@ SITL stores settings in a 32 KiB file named `eeprom.bin` in the directory where 
 Use a separate directory for each instance and back up the file before changing builds.
 
 After an update, SITL keeps compatible settings and resets only missing or incompatible groups to their defaults.
-The console lists the affected groups. SITL writes the repaired settings back to the file.
+The console lists the groups that were reset. SITL writes the repaired settings back to the file.
+When SITL rewrites the file, it silently removes groups that the current build does not include. For example, saving changes in a build without OSD removes your saved OSD settings.
 
 A corrupt file, a different EEPROM format version or a different board identifier causes a full reset.
 If the system group is missing or incompatible, SITL cannot check the board identifier and keeps the other compatible groups.
