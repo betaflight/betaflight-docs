@@ -400,7 +400,7 @@ Some ESCs will not calibrate at 2kHz and faster Loop Rates, KISS ESCs have been 
 
 ## What Flight Controllers are recommended to get the best out of BetaFlight ?
 
-Look for boards marked Betaflight Supported in the [firmware flasher](/docs/wiki/app/firmware-flasher-tab#board-status). The Betaflight team has reviewed their design, and their manufacturer has committed to support them. The hardware we prefer for new designs is listed under Preferred in the [Hardware Policy](/docs/development/manufacturer/hardware-policy#preferred).
+Look for boards marked Betaflight Supported in the [firmware flasher](/docs/wiki/app/firmware-flasher-tab#board-status). The Betaflight team has reviewed their design, and their manufacturer has committed to support them. The hardware we prefer for new designs is listed under Preferred in the [Hardware Policy](/docs/manufacturer/hardware-policy#preferred).
 
 Whichever board you choose, support for the board itself comes from its manufacturer, see [Hardware Support and Getting Help](/docs/wiki/getting-started/hardware-support).
 

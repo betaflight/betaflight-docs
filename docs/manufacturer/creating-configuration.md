@@ -1,3 +1,7 @@
+---
+sidebar_position: 5
+---
+
 # How to Create a Flight Controller Configuration File for Betaflight
 
 This document describes how to create a flight controller configuration file (`config.h`) for Betaflight 4.5 and later.
