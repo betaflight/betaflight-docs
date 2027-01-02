@@ -11,7 +11,7 @@ export function ArchitectureDiagram() {
   const src = useBaseUrl('/diagrams/app-architecture');
   return (
     <>
-      <iframe key={colorMode} src={`${src}?embed=1&theme=${colorMode}`} title="Betaflight App architecture diagram" loading="lazy" style={{ width: '100%', aspectRatio: '1160 / 700', border: 0 }} />
+      <iframe key={colorMode} src={`${src}?embed=1&theme=${colorMode}`} title="Betaflight App architecture diagram" loading="lazy" style={{ width: '100%', aspectRatio: '1242 / 620', border: 0 }} />
       <p>
         <a href={src} target="_blank" rel="noopener noreferrer">
           Open the diagram full screen
@@ -33,8 +33,9 @@ It is aimed at developers who want to find their way around the codebase before 
 
 - **Vue 3 UI** - the tabs in `src/components/tabs/`, registered in `src/js/vue_tab_registry.ts`. Built with the Composition API, Nuxt UI 4 and Tailwind CSS 4.
 - **Pinia stores** - application state in `src/stores/`, such as `fc`, `connection`, `dialog` and `osd`. Components read and write state here rather than talking to the flight controller directly.
-- **MSP protocol layer** - `src/js/msp/` encodes and decodes [MSP](./MSP-Protocol-Reference-Dev.md) messages (`MSPCodes`, `MSPHelper`, `MSPConnector`). Only stores, composables and code under `src/js` should call the MSP client.
-- **Transport backends** - `src/js/protocols/` holds pluggable transports: WebSerial, WebBluetooth, USB DFU (firmware flashing), Tauri (desktop) and Capacitor (Android).
+- **MSP protocol layer** - `src/js/msp.ts` frames and checks [MSP](../MSP-Protocol-Reference-Dev.md) messages, and `src/js/msp/` encodes and decodes them (`MSPCodes`, `MSPHelper`, `MSPConnector`). Only stores, composables and code under `src/js` should call the MSP client.
+- **Connection session** - `src/js/connection_session.ts` runs connect, reconnect and reboot, and `src/js/connection_manager.ts` owns the link through leases.
+- **Transport backends** - the serial facade in `src/js/serial.ts` routes to the pluggable transports in `src/js/protocols/`, which `src/js/platform.ts` picks for the browser, Tauri (desktop) and Capacitor (Android). USB DFU (firmware flashing) sits beside them. See the [App Serial Stack](./Serial-Stack.mdx) page for the detail.
 - **Flight controller** - the Betaflight firmware acts as the MSP server.
 - **Blackbox** - flight logs are pulled from the flight controller's dataflash and opened in the Blackbox log viewer, which ships as a tab inside the App. The graphs, spectrum, sticks and 2D craft draw on Canvas, the 3D craft uses three.js and the map uses Leaflet. All of them read state from Pinia stores: the graph renderer uses the graph and workspace stores, and the others use the settings store.
 

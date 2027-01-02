@@ -1,0 +1,85 @@
+---
+title: App Serial Stack
+sidebar_label: App Serial Stack
+---
+
+import { useColorMode } from '@docusaurus/theme-common';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+export function SerialStackDiagram() {
+  const { colorMode } = useColorMode();
+  const src = useBaseUrl('/diagrams/app-serial-stack');
+  return (
+    <>
+      <iframe key={colorMode} src={`${src}?embed=1&theme=${colorMode}`} title="Betaflight App serial stack diagram" loading="lazy" style={{ width: '100%', aspectRatio: '1270 / 1000', border: 0 }} />
+      <p>
+        <a href={src} target="_blank" rel="noopener noreferrer">
+          Open the diagram full screen
+        </a>{' '}
+        to inspect components and their source references, and to use the theme switch, presentation mode and export options.
+      </p>
+    </>
+  );
+}
+
+# App Serial Stack
+
+This page shows how the [Betaflight App](https://github.com/betaflight/betaflight-app) talks to a flight controller, from the Connect button down to the transport.
+It goes one level deeper than the [App Architecture](./Architecture.mdx) overview and is aimed at developers who change connection, MSP, CLI, flashing or transport code.
+
+The serial stack follows the OSI model: each layer has one owner.
+No upper layer names a transport class: it asks the serial facade for capabilities, or looks at the address type.
+
+The layers are responsibility boundaries, not a strict call chain.
+The interactive CLI (`useCli`) and `AutoBackup` send raw CLI text straight to the serial facade.
+`msp.ts` also sends single CLI commands with its own framing (`send_cli_command`).
+
+<SerialStackDiagram />
+
+## Layers
+
+| Layer          | Owner                                                                                                                                                 |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 7 Application  | `MSPHelper`, the stores, the tabs and the flight controller handshake in `src/js/serial_backend.ts`                                                    |
+| 6 Presentation | `src/js/msp.ts`: MSP framing, checksum, encode and decode                                                                                              |
+| 5 Session      | `src/js/connection_manager.ts` (leases) and `src/js/connection_session.ts` (connect, reconnect, reboot), with the connection state in a Pinia store    |
+| 4 Transport    | The serial facade in `src/js/serial.ts` and the platform registry in `src/js/platform.ts`, with the transports in `src/js/protocols/`                  |
+
+Discovery (`src/js/discovery.ts`) and USB DFU (`src/js/protocols/usbdfu.ts`) sit beside the stack.
+Discovery fills the device store, sets the selection and asks for device permissions.
+DFU keeps its own protocol, and its device events reach Discovery through the serial facade.
+
+## Leases
+
+The connection manager is the only owner of the link to the flight controller.
+Every open and close of the link goes through a lease, and an ESLint rule blocks direct calls to `serial.connect` and `serial.disconnect`.
+
+- **Session lease** - held by `connection_session.ts` from a connect, through reboots, until the session ends.
+- **Operation lease** - held by one exclusive operation at a time, such as a firmware flash, a board probe (`AutoDetect`), a backup restore, the exit from DFU or an OSD font upload. The automatic backup before a flash runs under the flash lease and does not take its own.
+
+There is no takeover: a lease is refused while a lease that blocks it is held.
+
+## Devices and Transports
+
+Devices are typed addresses.
+A listed device is `{ type, id }`, where the type is `serial`, `usb`, `bluetooth` or `tcp`.
+A manual target and the virtual flight controller have a type and no id.
+The serial facade routes each connect by the address type.
+Only `resolveManual()` in `src/js/device_address.ts` picks a transport from a path or URL: for a manual target or a listed network bridge, it reads the scheme.
+
+The platform registry picks the transports for the shell the App runs in:
+
+| Shell   | Serial            | Bluetooth                                                    | Network                                              | DFU                                        |
+| ------- | ----------------- | ------------------------------------------------------------ | ---------------------------------------------------- | ------------------------------------------ |
+| Browser | `WebSerial`       | `WebBluetooth`                                               | `Websocket`                                          | WebUSB                                     |
+| Tauri   | `TauriSerial`     | `WebBluetooth` (Windows), `TauriBle` (macOS), none on Linux  | `TauriTcp`, and `Websocket` for `ws://` and `wss://` | WebUSB (Windows), native (Linux and macOS) |
+| Android | `CapacitorSerial` | `CapacitorBle`                                               | `CapacitorTcp`                                       | Native                                     |
+
+`VirtualSerial` is available on every platform for the virtual flight controller.
+All transports extend `SerialTransport`, declare their capabilities and keep only their native handles.
+
+## Connecting to an Armed Craft
+
+An MSP connect disables arming, which makes the firmware disarm an armed craft.
+The handshake reads the armed state first.
+When the craft is armed, or the state cannot be read, the App asks before it continues.

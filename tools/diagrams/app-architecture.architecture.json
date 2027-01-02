@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Betaflight App architecture",
+    "locale": "en",
+    "output": "docs/static/diagrams/app-architecture/index.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/betaflight/betaflight-app.git",
+      "revision": "7fd0578f1c3d6d37e0b866db8249729664662a64",
+      "provider": "github",
+      "link_mode": "web"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "user",
+      "type": "external",
+      "label": "Pilot",
+      "sublabel": "browser · desktop · Android",
+      "icon": "person"
+    },
+    {
+      "id": "ui",
+      "type": "frontend",
+      "label": "Vue 3 UI",
+      "sublabel": "30+ tabs · Nuxt UI 4 · Tailwind 4",
+      "tag": "script setup, TS",
+      "sources": [
+        {
+          "path": "src/components/tabs/SetupTab.vue",
+          "line": 301,
+          "label": "example tab"
+        },
+        {
+          "path": "src/js/vue_tab_registry.ts",
+          "line": 54,
+          "label": "tab registry"
+        }
+      ]
+    },
+    {
+      "id": "stores",
+      "type": "database",
+      "label": "Pinia stores",
+      "sublabel": "fc · connection · devices · dialog · osd",
+      "sources": [
+        {
+          "path": "src/stores/fc.ts",
+          "label": "FC state"
+        },
+        {
+          "path": "src/stores/connection.ts",
+          "line": 40,
+          "label": "connection"
+        }
+      ]
+    },
+    {
+      "id": "msp",
+      "type": "backend",
+      "label": "MSP protocol layer",
+      "sublabel": "msp.ts framing · MSPHelper · MSPCodes",
+      "sources": [
+        {
+          "path": "src/js/msp.ts",
+          "line": 97,
+          "label": "framing and request queue"
+        },
+        {
+          "path": "src/js/msp/MSPHelper.ts",
+          "line": 224,
+          "label": "encode/decode"
+        },
+        {
+          "path": "src/js/msp/MSPConnector.ts",
+          "line": 49,
+          "label": "MSP client"
+        }
+      ]
+    },
+    {
+      "id": "session",
+      "type": "security",
+      "label": "Connection session",
+      "sublabel": "connect · reconnect · reboot · leases",
+      "detail": "connection_session.ts runs connect, reconnect and reboot. connection_manager.ts owns the link: every open and close goes through a lease.",
+      "sources": [
+        {
+          "path": "src/js/connection_session.ts",
+          "line": 503,
+          "label": "connectDisconnect"
+        },
+        {
+          "path": "src/js/connection_manager.ts",
+          "line": 223,
+          "label": "leases"
+        }
+      ]
+    },
+    {
+      "id": "transports",
+      "type": "messagebus",
+      "label": "Serial facade + transports",
+      "sublabel": "Web · Tauri · Capacitor · USB DFU",
+      "detail": "serial.ts routes each connect to the transport of the address type. platform.ts picks the transports for the browser, Tauri and Android. USB DFU sits beside them for firmware flashing.",
+      "sources": [
+        {
+          "path": "src/js/serial.ts",
+          "line": 209,
+          "label": "routing"
+        },
+        {
+          "path": "src/js/platform.ts",
+          "line": 82,
+          "label": "transports per platform"
+        },
+        {
+          "path": "src/js/protocols/usbdfu.ts",
+          "line": 231,
+          "label": "DFU flashing"
+        }
+      ]
+    },
+    {
+      "id": "fc",
+      "type": "external",
+      "label": "Flight controller",
+      "sublabel": "Betaflight firmware",
+      "tag": "MSP server"
+    },
+    {
+      "id": "blackbox",
+      "type": "database",
+      "label": "Blackbox flight log",
+      "sublabel": "dataflash pull · .bbl parsing",
+      "sources": [
+        {
+          "path": "src/js/msp/MSPHelper.ts",
+          "line": 503,
+          "label": "dataflash read"
+        },
+        {
+          "path": "src/blackbox-viewer/flightlog_parser.ts",
+          "label": "log parser"
+        }
+      ]
+    },
+    {
+      "id": "viewer",
+      "type": "frontend",
+      "label": "Blackbox log viewer",
+      "sublabel": "graphs · FFT · GPS · 3D",
+      "sources": [
+        {
+          "path": "src/blackbox-viewer/grapher.ts",
+          "label": "Canvas renderers"
+        },
+        {
+          "path": "src/components/tabs/BlackboxViewerTab.vue",
+          "label": "tab"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "user-ui",
+      "from": "user",
+      "to": "ui",
+      "label": "interacts"
+    },
+    {
+      "id": "ui-stores",
+      "from": "ui",
+      "to": "stores",
+      "label": "reads / writes state",
+      "variant": "emphasis"
+    },
+    {
+      "id": "stores-msp",
+      "from": "stores",
+      "to": "msp",
+      "label": "actions call MSP",
+      "variant": "emphasis"
+    },
+    {
+      "id": "ui-session",
+      "from": "ui",
+      "to": "session",
+      "label": "connect / disconnect"
+    },
+    {
+      "id": "session-transports",
+      "from": "session",
+      "to": "transports",
+      "label": "open / close under a lease"
+    },
+    {
+      "id": "msp-transports",
+      "from": "msp",
+      "to": "transports",
+      "label": "MSP frames",
+      "variant": "emphasis"
+    },
+    {
+      "id": "transports-fc",
+      "from": "transports",
+      "to": "fc",
+      "label": "MSP · CLI · DFU flashing",
+      "variant": "emphasis"
+    },
+    {
+      "id": "fc-blackbox",
+      "from": "fc",
+      "to": "blackbox",
+      "label": "records flight data"
+    },
+    {
+      "id": "blackbox-viewer",
+      "from": "blackbox",
+      "to": "viewer",
+      "label": "parses log"
+    },
+    {
+      "id": "ui-viewer",
+      "from": "ui",
+      "to": "viewer",
+      "label": "embeds as tab"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "App shell",
+      "items": [
+        "Vue 3 Composition API, TypeScript strict, Pinia 4",
+        "Tauri 2 desktop build, Capacitor 8 Android build, PWA in the browser"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "MSP and the link",
+      "items": [
+        "Only stores, composables and src/js may touch the MSP client",
+        "The connection manager owns the link; every open and close goes through a lease",
+        "Transports are pluggable and picked per platform; no upper layer names a transport class"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Blackbox",
+      "items": [
+        "Log viewer ships as a first-class tab",
+        "Graph, spectrum, map, sticks and craft renderers read state from Pinia stores"
+      ]
+    }
+  ]
+}
