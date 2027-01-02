@@ -51,6 +51,8 @@ Set the system of Units to use when rendering OSD data.
 | Imperial | Miles per hour      | Miles      | Fahrenheit  |
 | British  | Miles per hour      | Kilometers | Celsius     |
 
+The OSD Altitude element can show optional the [AMSL altitude](/docs/wiki/guides/current/OSD-AMSL-Altitude).
+
 ## Timers
 
 Three timer alarms are available to show and OSD alarm when one of the selected timer Sources reaches the Alarm value.
