@@ -43,7 +43,7 @@ following principles in mind:
 With the above principles in mind we can distill three attributes we
 should optimize for:
 
-|                    |                                                                                                                                                                                                                                                                                                                                        |
+| Goal               | Meaning                                                                                                                                                                                                                                                                                                                                |
 | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Consistency**    | Consistency is the ability of the craft to behave based in a consistent and predictable manner given the provided stick inputs. The more predictable is the quad behaving the more **precision and confidence the pilot will gain**.                                                                                                   |
 | **Attitude Hold**  | Attitude hold is the ability of the craft to keep it’s trajectory and behave as expected. A quadcopter with good attitude resists changes in orientation from outside forces, and responds only to user stick inputs. These outside forces can include wind, propwash, vibrations, and other forces. Attitude provides **smoothness**. |
@@ -72,7 +72,7 @@ performing the PID tuning.
 
 #### Suggested setting: values for a 5"
 
-|                                           | **Value**       |
+| **Setting**                               | **Value**       |
 | ----------------------------------------- | --------------- |
 | **VBat Sag Period (vbat_sag_lpf_period)** | 200 (20 second) |
 | **VBat compensation**                     | 40-70           |
@@ -109,7 +109,7 @@ feels sloppy increasing the gain could improve the overall attitude.
 
 ### Suggested settings: values for a 5"
 
-|           | **P** | **I**  | **D** |
+| **Axis**  | **P** | **I**  | **D** |
 | --------- | ----- | ------ | ----- |
 | **Roll**  | 60-70 | 90-100 | 40-50 |
 | **Pitch** | 60-70 | 90-100 | 40-50 |
@@ -148,11 +148,11 @@ Feed Forward is great to increase responsiveness by anticipating a soon expected
 
 ### Suggested setting: values for a 5"
 
-|                             |       |
-| --------------------------- | ----- |
-| **Feed Forward Transition** | 0.9-1 |
+| **Setting**                 | **Value** |
+| --------------------------- | --------- |
+| **Feed Forward Transition** | 0.9-1     |
 
-|           | **Feed Forward** |
+| **Axis**  | **Feed Forward** |
 | --------- | ---------------- |
 | **Roll**  | 90-100           |
 | **Pitch** | 90-100           |
@@ -183,9 +183,9 @@ around mid throttle .**
 
 ### Suggested setting: values for a 5"
 
-|         | **Rate**  | **Breakpoint** |
-| ------- | --------- | -------------- |
-| **TPA** | 0.40-0.50 | 1600- 1750     |
+| **Setting** | **Rate**  | **Breakpoint** |
+| ----------- | --------- | -------------- |
+| **TPA**     | 0.40-0.50 | 1600- 1750     |
 
 Lower rate and higher breakpoint will increase consistency but
 eventually introduce oscillations, carefully tune the settings to
@@ -208,7 +208,7 @@ and rolls ([BF doc ref](I-Term-Relax-Explained)).
 
 ### Suggested setting: values for a 5"
 
-|                 | **Axes**            | **Type** | **Cutoff** |
+| **Setting**     | **Axes**            | **Type** | **Cutoff** |
 | --------------- | ------------------- | -------- | ---------- |
 | **Iterm Relax** | RP (Increment only) | Setpoint | 7-12       |
 
@@ -223,7 +223,7 @@ maneuvers with fast throttle changes like boosts, powerloops, etc.
 
 ### Suggested setting: values for a 5"
 
-|                  | **Gain** |
+| **Setting**      | **Gain** |
 | ---------------- | -------- |
 | **Anti gravity** | 3.5 - 5  |
 
@@ -243,7 +243,7 @@ Thrust Linear helps to boost the PID gains low throttle helping to offset reduce
 
 ### Suggested setting: values for a 5"
 
-|                               | **Value**                                                                                                      |
+| **Setting**                   | **Value**                                                                                                      |
 | ----------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | **Motor Idle Throttle Value** | 3% - 4%                                                                                                        |
 | **Dynamic Idle**              | Needs to be computed according to [doc](/docs/wiki/guides/current/Dynamic-Idle#setup---enabling-dynamic-idle). |
@@ -255,7 +255,7 @@ Higher than default RC smoothing helps reducing stick input glitches caused by n
 
 ### Suggested setting:
 
-|                  | **Value** |
+| **Setting**      | **Value** |
 | ---------------- | --------- |
 | **RC smoothing** | 20        |
 
@@ -278,7 +278,7 @@ Increasing PWM frequency helps to run smoother motors, and provide greater contr
 
 ### Suggested setting: values for a 5"
 
-|                   | **Value**                                   |
+| **Setting**       | **Value**                                   |
 | ----------------- | ------------------------------------------- |
 | **PWM Frequency** | 48kHz - 96kHz or use Variable PWM Frequency |
 
@@ -286,6 +286,6 @@ Increasing PWM frequency helps to run smoother motors, and provide greater contr
 
 <details>
   <summary>Click to expand!</summary>
-  
- Increasing PWM frequency tends to result in smoother running motors and may mitigate issues with aliasing that results in some mid-throttle oscillations, however higher PWM frequencies have downside. As the PWM frequency increases, the PWM resolution is bound to decrease, and depending on ESC deadtime required in switching, lower throttle responsiveness may also be reduced.
+
+Increasing PWM frequency tends to result in smoother running motors and may mitigate issues with aliasing that results in some mid-throttle oscillations, however higher PWM frequencies have downside. As the PWM frequency increases, the PWM resolution is bound to decrease, and depending on ESC deadtime required in switching, lower throttle responsiveness may also be reduced.
 </details>

@@ -1,5 +1,5 @@
 ---
-sidebar_position: 0
+sidebar_position: 1
 sidebar_label: Hardware Policy
 title: Hardware Policy
 ---
@@ -36,11 +36,11 @@ There are two separate ways Betaflight firmware reaches a pilot, and they are no
 
 **The Betaflight cloud build.** The config repository and the cloud build carry designs that the Betaflight team has reviewed and accepted. Pilots find these boards in the firmware flasher of the Betaflight App, which builds firmware for them on demand. Getting a board in is covered by [Cloud Build Acceptance](#cloud-build-acceptance) below.
 
-**The manufacturer's own distribution.** Betaflight is free software under the GPLv3, and any manufacturer is free to build firmware themselves and distribute it on their own terms, for example from their website, for pilots to flash with "Load Firmware [Local]" in the Betaflight App. This is how a design that is not in the cloud build, including one we do not accept, reaches pilots. We cannot stop it and do not try to. The GPL does ask something in return: distributing firmware means making its corresponding source, including the board config, available to those who receive it. The Betaflight name and logo still need written permission from Betaflight, see section 5 of the [Manufacturer Design Guidelines](manufacturer-design-guidelines).
+**The manufacturer's own distribution.** Betaflight is free software under the GPLv3, and any manufacturer is free to build firmware themselves and distribute it on their own terms, for example from their website, for pilots to flash with "Load Firmware [Local]" in the Betaflight App. This is how a design that is not in the cloud build, including one we do not accept, reaches pilots. We cannot stop it and do not try to. The GPL does ask something in return: distributing firmware means making its corresponding source, including the board config, available to those who receive it. The Betaflight name and logo still follow the [brand policy](https://betaflight.com/brand).
 
 A board accepted into the cloud build can also be distributed by its manufacturer, for example with their own defaults. Acceptance into the cloud build is about what Betaflight hosts and vouches for. It does not limit what a manufacturer may ship themselves.
 
-|                             | Betaflight Supported                          | Manufacturer supported                                             | Legacy                             | Manufacturer's own distribution                  |
+| Aspect                      | Betaflight Supported                          | Manufacturer supported                                             | Legacy                             | Manufacturer's own distribution                  |
 | :-------------------------- | :-------------------------------------------- | :----------------------------------------------------------------- | :--------------------------------- | :----------------------------------------------- |
 | Route                       | Cloud build                                   | Cloud build                                                        | Cloud build                        | The manufacturer's website or other channel      |
 | Betaflight review           | Design review with schematics, and the config | The config, against the guidance and acceptance criteria           | Accepted in the past               | None                                             |
@@ -97,6 +97,7 @@ New designs using any of these are not accepted into the cloud build.
 - MPU6500 gyro: end of life.
 - SPI receivers: serial receivers are more capable and are where receiver development is heading.
 - A gyro sharing its SPI bus with other devices: it costs gyro timing.
+- No clear forward arrow on the board: pilots mount the board by it, see [Orientation Marking](manufacturer-design-guidelines#331-orientation-marking).
 - Motors M1 to M4 spread over more than one GPIO port: bitbanged DShot needs them grouped. M5 to M8 may be split across ports, for example on wing flight controllers or boards also designed for ArduPilot or INAV.
 
 ### Not Recommended
@@ -116,7 +117,7 @@ We advise against these, but a review of the board's config cannot tell whether 
 
 ### The Betaflight Name and Logo
 
-Using the Betaflight name or logo on a product needs written permission from Betaflight, and using a Betaflight logo also requires adherence to Betaflight standards, such as the [Connector Standard](connector-standard). The [connector logo](connector-standard#logo) is the exception: it indicates adherence to the Connector Standard, and may be used once the Betaflight team has verified that the product meets it. The Connector Standard is what keeps a pilot from plugging a harness into the wrong socket, which is why it retired the 6-pin GPS connector and moved 2-pin power off JST SH.
+The [brand policy](https://betaflight.com/brand) states how the Betaflight name and logos, including the connector logo, may be used on products.
 
 ### Cloud Build Acceptance
 

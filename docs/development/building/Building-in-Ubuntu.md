@@ -9,7 +9,7 @@ title: Building in Ubuntu
 Building for Ubuntu platform is remarkably easy.
 This document is tested and based on Ubuntu 26.04 LTS release and can also be used for WSL.
 
-### Clone Betaflight Repository and Install Toolchain
+## Clone Betaflight Repository and Install Toolchain
 
 Cloning the Betaflight repository will create a folder named `betaflight` in your current folder and download a copy for local use. You may wish to begin in a project folder such as `~/Git/`, `~/Github/`, or `~/My-Projects/`. Your local clone will not be automatically synced when Betaflight's github repository is updated; Syncing must be done manually. If development and pull-requests is intended, then please see the "[Git and Github](../Git)" section. The following command-lines will install necessary prerequisites, clone and setup Betaflight.
 
@@ -22,7 +22,7 @@ make arm_sdk_install
 make configs
 ```
 
-### Updating and Rebuilding Firmware
+## Updating and Rebuilding Firmware
 
 Navigate to your local betaflight repository and use the following steps to pull the latest changes and rebuild your version of betaflight:
 
@@ -38,7 +38,7 @@ You'll see a set of files being compiled, and finally linked, yielding both an E
 You can use the Betaflight App to flash the `obj/betaflight_MATEKF405.hex` file.
 Make sure to remove `obj/` and `make clean`, before building again.
 
-### Building the Betaflight App
+## Building the Betaflight App
 
 Change to your project-folder if desired. (e.g. `cd ~/Git`)
 
@@ -63,7 +63,7 @@ This will start a local server for the Betaflight App.
 
 See [Betaflight App Development](https://github.com/betaflight/betaflight-app#build-and-development) for how to build the Betaflight App.
 
-### Building the Betaflight App for Android
+## Building the Betaflight App for Android
 
 The Betaflight App can also be built for Android using [Capacitor](https://capacitorjs.com/) and the Android SDK. First, install [Android Studio](https://developer.android.com/studio) and then set up the environment variables:
 
@@ -91,7 +91,7 @@ To open the project in Android Studio for debugging:
 npm run android:open
 ```
 
-### Installing GitHub CLI
+## Installing GitHub CLI
 
 The [GitHub CLI](https://cli.github.com/) (`gh`) is the official command-line tool from GitHub. While `git` handles version control, `gh` handles everything on the GitHub side — creating PRs, reviewing diffs, checking CI status, managing issues, and triggering workflows — all without leaving the terminal. It authenticates via OAuth so you don't need to manage personal access tokens manually.
 
@@ -112,7 +112,7 @@ gh issue list --repo betaflight/betaflight
 gh run list
 ```
 
-### Flashing a Target with the Betaflight App
+## Flashing a Target with the Betaflight App
 
 In most Linux distributions the user won't have access to serial interfaces by default. Flashing a target requires configuration of usb for dfu mode. To add this access right type the following command in a terminal:
 

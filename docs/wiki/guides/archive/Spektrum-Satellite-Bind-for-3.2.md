@@ -1,6 +1,6 @@
 # Spektrum Satellite Bind 3.2
 
-### General Description
+## General Description
 
 Prior to 3.2, Spektrum satellite bind pin was fixed to a pre-defined pin, usually a RX pin of fixed UART port.
 
@@ -18,7 +18,7 @@ With 3.2 and later, you have a freedom of moving the Spektrum satellite receiver
 
 - F4 boards with TX pin of an UART exposed directly to pads/THs can use the TX pin and CLI `serialrx_halfduplex` set to `ON`.
 
-### Overriding Bind Pin Default
+## Overriding Bind Pin Default
 
 The automatic bind pin selection can be overridden by specifying a pin to use by `RX_BIND` resource and `resource` cli command.
 
@@ -32,7 +32,7 @@ There are targets with `RX_BIND` by default, which disables the automatic port s
 resource RX_BIND NONE
 ```
 
-### Bind Plug
+## Bind Plug
 
 The bind plug facility is also reconfigurable with 3.2.
 
@@ -44,7 +44,7 @@ resource RX_BIND_PLUG pin-id
 
 Note that only the `Negative logic` plug (short to ground to make it work) type is supported (for now).
 
-### Binding Sequence once all is setup. This is the Same as has been.
+## Binding Sequence once all is setup. This is the Same as has been.
 
 In the CLI:
 `set spektrum_sat_bind = 9  `
@@ -71,7 +71,7 @@ Other bind options values:
 7 for dsmx 2048/22ms
 9 for dsmx 2048/11ms
 
-### Reverse range
+## Reverse range
 
 It is usually necessary to reverse the ROLL and the YAW.
 

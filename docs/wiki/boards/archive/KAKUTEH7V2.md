@@ -17,10 +17,10 @@ The integrated BetaFlight OSD makes it easy to display important information on 
 ## Image
 
 Top View
-![](/img/boards/kakuteh7v2/kakuteh7v2_top.jpg?raw=true)
+![Kakute H7 V2 top](/img/boards/kakuteh7v2/kakuteh7v2_top.jpg?raw=true)
 
 Bottom View
-![](/img/boards/kakuteh7v2/kakuteh7v2_bottom.jpg?raw=true)
+![Kakute H7 V2 bottom](/img/boards/kakuteh7v2/kakuteh7v2_bottom.jpg?raw=true)
 
 ## Specifications
 
@@ -45,10 +45,10 @@ Bottom View
 ## Pinout Diagram
 
 Top View
-![](/img/boards/kakuteh7v2/kakuteh7v2_pinout.jpg?raw=true)
+![Kakute H7 V2 pinout](/img/boards/kakuteh7v2/kakuteh7v2_pinout.jpg?raw=true)
 
 Pin
-![](https://docs.holybro.com/fpv-flight-controller/kakute-h7-v2/pinout?raw=true)
+![Kakute H7 V2 pinout from Holybro](https://docs.holybro.com/fpv-flight-controller/kakute-h7-v2/pinout?raw=true)
 
 ## Target Code
 

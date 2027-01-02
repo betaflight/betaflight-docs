@@ -4,7 +4,7 @@ sidebar_position: 10
 
 # Betaflight 4.3 Tuning Notes
 
-### Introduction
+## Introduction
 
 Welcome to a comprehensive guide to the Betaflight 4.3 update.
 

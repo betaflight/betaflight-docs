@@ -44,7 +44,7 @@ mavlink_extra3_rate - Extended battery state data frame rate (default is 1Hz)
 
 ## Verify MAVLink telemetry
 
-Set _MAVLINK_TELEMETRY_ blackbox debug mode in the firmware app and use Blackbox Explorer.
+Set _MAVLINK_TELEMETRY_ blackbox debug mode in the firmware and view the log in the Blackbox Viewer of the Betaflight App.
 
 ![image](/img/mavlink/mavlink_bbe_debug.jpg)
 

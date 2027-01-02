@@ -63,7 +63,7 @@ With all limitation mentioned before we have provided a define to override the l
 
 :::
 
-### Softserial with GPS
+## Softserial with GPS
 
 GPS modules can be used for two quite different purposes:
 
@@ -80,13 +80,13 @@ If auto-configuration is disabled, the GPS must be manually configured to boot u
 - send Nav_PVT data, nothing else, at 2 Hz.
   It can then be connected to a single Softserial Rx pin on the FC at 19200 baud. With only 2Hz data rates, rescues may be very jerky and unreliable. Don't take chances, use a real UART.
 
-### Softserial with HD OSD (displayport) over MSP
+## Softserial with HD OSD (displayport) over MSP
 
 In 4.5, the use of softserial for MSP connections, including for HD OSD's is not permitted.
 
 It is possible, but not recommended, to use softserial for MSP ports in 4.4 and earlier. Both a Tx and an Rx pin must be defined. The data rate with anything but the simplest OSD would likely overwhelm the connection. Note that softserial is limited to 19200 baud so don't use rates above that.
 
-### Enabling Softserial
+## Enabling Softserial
 
 Softserial requires custom CLI commands. An unused pin with an associated timer must be found. The most common are PPM or LED_STRIP pins. Not all such pins will work on all boards, and you may need to do some research about using softserial on your board before you can make it work.
 
@@ -116,7 +116,7 @@ Note:
 
 Oscar Liang provides a good summary of [how to set up softserial](https://oscarliang.com/betaflight-soft-serial/). Remember that the commands have changed in Betaflight 4.5.
 
-### The CLI Serial command.
+## The CLI Serial command.
 
 When Softserial is active, the `serial` CLI command will show all configured serial ports. A line starting with 30 refers to Softserial port 1, and one starting with 31 refers to Softserial port 2.
 
@@ -128,6 +128,6 @@ serial 30 2048 115200 57600 0 115200
 
 For more information, see the [Serial page](/docs/wiki/guides/current/Serial).
 
-### Historical notes:
+## Historical notes:
 
 For historical information about Softserial is available in the [Wiki Guides Archive](/docs/wiki/guides/archive/Single-Wire-Software-Serial).

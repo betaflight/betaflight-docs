@@ -77,7 +77,7 @@ A configuration mismatch here does not fail loudly. It fails by the aircraft not
 
 ## Choosing between them
 
-|                           | `feature RX_MSP`                  | MSP override                                                                                                 |
+| Aspect                    | `feature RX_MSP`                  | MSP override                                                                                                 |
 | ------------------------- | --------------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | Receiver needed           | no                                | yes                                                                                                          |
 | Who arms                  | companion computer                | pilot (physical switch)                                                                                      |

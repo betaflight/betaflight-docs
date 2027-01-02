@@ -1,6 +1,6 @@
 # HAKRCF722D
 
-### Hardware and Features
+## Hardware and Features
 
 - SCPU: STM32F722RET6
 - IMU: ICM42688

@@ -1,6 +1,6 @@
 # Debug Modes
 
-### CLI INFORMATION COMMANDS
+## CLI INFORMATION COMMANDS
 
 - "VERSION" - Shows the current firmware loaded and the last github code commit [ie: "(9f67a584b)"] for the specific build of the firmware.
 
@@ -16,7 +16,7 @@
 
 ---
 
-### DEBUG MODES
+## DEBUG MODES
 
 ## GYRO SIGNAL (https://youtu.be/A09sprstYqI)
 

@@ -44,7 +44,7 @@ https://github.com/brucesdad13/AlienWhoopF7
 
 ### MCU data sheet and reference manuals
 
-The MCUs below are a subset of what Betaflight supports today — for the full list of platforms and target names, and which are recommended for new designs, see [Supported MCU Platforms and Targets](/docs/development/manufacturer/manufacturer-design-guidelines#44-supported-mcu-platforms-and-targets). STM32F1 and STM32F3 are no longer supported by the firmware.
+The MCUs below are a subset of what Betaflight supports today — for the full list of platforms and target names, and which are recommended for new designs, see [Supported MCU Platforms and Targets](/docs/manufacturer/manufacturer-design-guidelines#44-supported-mcu-platforms-and-targets). STM32F1 and STM32F3 are no longer supported by the firmware.
 
 #### STM32F405RG
 

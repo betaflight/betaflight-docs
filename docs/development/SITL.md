@@ -59,7 +59,7 @@ Open the Betaflight Online Configurator, and in Options enable "manual connectio
 
 Then establish a connection by using address `ws://127.0.0.1:6761` in the Port field and clicking Connect.
 
-### Settings
+## Settings
 
 To avoid the simulation speed slowing down, it is suggested to set some settings, shown below:
 
@@ -68,7 +68,7 @@ In `configuration` page:
 1. `ESC/Motor`: `PWM`, disable `Motor PWM speed Sparted from PID speed`
 2. `PID loop frequency` as high as it can.
 
-### Start and Run
+## Start and Run
 
 1. Start Betaflight: `./obj/main/betaflight_SITL.elf`
 2. Start Gazebo: `gazebo --verbose ./iris_arducopter_demo.world`
@@ -114,18 +114,18 @@ $ git clone https://github.com/xuhao1/RealFlightBridge.git
 
 Import the quadcopter for RealFlight and Betaflight at **models/Quadcopter X Betaflight - flightaxis_AV.RFX** in RealFlightBridge. A detailed guide for improtanting can be found [here](https://ardupilot.org/dev/docs/sitl-with-realflight.html).
 Moreover, update the setting of RealFlight to allow API.
-![](/img/sitl/rf_settings.jpg)
+![RealFlight settings with the API turned on](/img/sitl/rf_settings.jpg)
 
 You also need to prepare a controller for running SITL.
 We recommend to use transmitter with OpenTX/EdgeTX as a game controller. In addition, mixers of channel 5 and 6 should be mapped to two switches for arming and changing mode.
-![](/img/sitl/transmitter.jpg)
+![Transmitter used as a game controller](/img/sitl/transmitter.jpg)
 
 ### SITL
 
 To running SITL, you may need to:
 
 1. Open and select the newly improted model **Quadcopter X Betaflight - flightaxis** in RealFlight.
-   ![](/img/sitl/select.jpg)
+   ![Selecting the Betaflight quadcopter model in RealFlight](/img/sitl/select.jpg)
 
    You need to restart RealFlight after you _edit_ the model in RealFlight!
 
@@ -177,13 +177,13 @@ To running SITL, you may need to:
    ```
 
    Then you can open the Betaflight App on **Windows** to connect to RealFlight via **WSL IP**.
-   ![](/img/sitl/betaflight.jpg)
+   ![Betaflight App connected to SITL](/img/sitl/betaflight.jpg)
 
    After connect to Betaflight you need to apply this [DIFF file](/sitl/BTFL_quadcopter_rf9.txt) and set the arming switch with your controller.
 
 4. Finally, you can arm and take-off the Quadcopter with Betaflight SITL in RealFlight with your controller.
 
-![](/img/sitl/SITL_RF.jpg)
+![Quadcopter flying in RealFlight with Betaflight SITL](/img/sitl/SITL_RF.jpg)
 
 ### Customize
 

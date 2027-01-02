@@ -18,7 +18,7 @@ Using the Betaflight App, select the Firmware Flasher tab and select what firmwa
    Select Target and Version in the upper left corner. Press "Load Firmware [Online]", lower right part of the screen.
 2. Load local firmware.
    Press the "Load firmware [Local]" button, you can now browse to the folder you have the local Betaflight firmware file. Select the correct firmware hex-file matching your Flight Controller.
-   ![](https://user-images.githubusercontent.com/25552059/43810531-307d9cc8-9a86-11e8-9e2c-55cbfe386258.png)
+   ![Firmware Flasher with a local firmware file loaded](https://user-images.githubusercontent.com/25552059/43810531-307d9cc8-9a86-11e8-9e2c-55cbfe386258.png)
    Leaving all options unchecked \*\* (defaults) press "Flash firmware". The Configuration tool should now erase the target and flash the selected firmware to your Flight controller. All this assumes you have the correct drivers etc setup correctly, read further on for details.
 
 There are basically two classes of USB devices used by all FCs:
@@ -43,7 +43,7 @@ Driver issues can be fixed using this handy tool: [https://impulserc.blob.core.w
 It requires .net framework v4.5. Available here: https://www.microsoft.com/en-au/download/details.aspx?id=30653
 
 If you are having trouble connecting to your flight controller:
-[![](https://img.youtube.com/vi/m4ygG6Y5zXI/0.jpg)](https://www.youtube.com/watch?v=m4ygG6Y5zXI)
+[![Video: fixing flight controller connection problems](https://img.youtube.com/vi/m4ygG6Y5zXI/0.jpg)](https://www.youtube.com/watch?v=m4ygG6Y5zXI)
 
 ### DFU flashing under Windows - USB DFU:
 
@@ -192,7 +192,7 @@ The STM32 chipset requires 3.3v of power to operate, and so on-board dedicated v
 
 Video Tutorial:
 
-[![](https://i.ytimg.com/vi/qQ86-GsXVQE/hqdefault.jpg)](https://www.youtube.com/watch?v=qQ86-GsXVQE)
+[![Video tutorial: flashing Betaflight firmware](https://i.ytimg.com/vi/qQ86-GsXVQE/hqdefault.jpg)](https://www.youtube.com/watch?v=qQ86-GsXVQE)
 
 ## Additional Tutorial Links
 

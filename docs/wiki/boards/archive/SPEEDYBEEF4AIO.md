@@ -1,10 +1,10 @@
 # SpeedyBee F4 AIO
 
-### Descriptions
+## Descriptions
 
 This SpeedyBee F4 AIO board integrates the Bluetooth module, with SpeedyBee App, we can set the FC parameter via mobile device.It runs Betaflight, with Built-in LC-Filter for 5V and 9V, and no pinned-connectors – all direct solder for optimal durability on top side. It has the current sensor and ESC power output.
 
-### Hardware Features
+## Hardware Features
 
 - MCU: STM32F405
 - IMU: MPU6000
@@ -25,7 +25,7 @@ This SpeedyBee F4 AIO board integrates the Bluetooth module, with SpeedyBee App,
 - LED pin: Used for WS2812 LED
 - Boot button: Used to easy enter DFU mode
 
-### All uarts have pad on board
+## All uarts have pad on board
 
 | Value | Identifier | RX   | TX   | Notes                                                                                          |
 | ----- | ---------- | ---- | ---- | ---------------------------------------------------------------------------------------------- |
@@ -35,21 +35,21 @@ This SpeedyBee F4 AIO board integrates the Bluetooth module, with SpeedyBee App,
 | 4     | USART4     | PA1  | PA0  | PA0 FOR RSSI/FPORT/TEL etc                                                                     |
 | 5     | USART5     | PD2  | PC12 | PAD                                                                                            |
 
-### I2C, use for Barometer or compass
+## I2C, use for Barometer or compass
 
 | Value | Identifier | function | pin | Notes |
 | ----- | ---------- | -------- | --- | ----- |
 | 1     | I2C1       | SDA      | PB7 |
 | 2     | I2C1       | SCL      | PB6 |
 
-### Buzzer/LED output
+## Buzzer/LED output
 
 | Value | Identifier | function | pin  | Notes |
 | ----- | ---------- | -------- | ---- | ----- |
 | 1     | LED0       | LED      | PB9  |
 | 2     | BEEPER     | BEE      | PC13 |
 
-### Analog signal input
+## Analog signal input
 
 | Value | Identifier | function | pin | Notes |
 | ----- | ---------- | -------- | --- | ----- |
@@ -57,7 +57,7 @@ This SpeedyBee F4 AIO board integrates the Bluetooth module, with SpeedyBee App,
 | 2     | ADC1       | CURR     | PC1 |
 | 3     | ADC1       | RSSI     | PC3 |
 
-### 7 PWM Outputs
+## 7 PWM Outputs
 
 | Value | Identifier | function | pin  | Notes        |
 | ----- | ---------- | -------- | ---- | ------------ |
@@ -69,14 +69,14 @@ This SpeedyBee F4 AIO board integrates the Bluetooth module, with SpeedyBee App,
 | 6     | TIM1_CH1   | OUPUT6   | PA8  | DMA1_Stream2 |
 | 7     | TIM4_CH3   | OUPUT7   | PB8  | DMA1_Stream5 |
 
-### LED & PPM Input
+## LED & PPM Input
 
 | Value | Identifier | function               | pin | Notes |
 | ----- | ---------- | ---------------------- | --- | ----- |
 | 1     | TIM5_CH4   | PPM                    | PA3 |
 | 2     | TIM4_CH1   | LED Strip Signal Input | PB6 |
 
-### Gyro & ACC(MPU6000)
+## Gyro & ACC(MPU6000)
 
 | Value | Identifier | function | pin  | Notes |
 | ----- | ---------- | -------- | ---- | ----- |
@@ -85,7 +85,7 @@ This SpeedyBee F4 AIO board integrates the Bluetooth module, with SpeedyBee App,
 | 3     | SPI1       | MOSI     | PA7  |
 | 4     | SPI1       | CS       | PB11 |
 
-### OSD(AT7456E)
+## OSD(AT7456E)
 
 | Value | Identifier | function | pin  | Notes |
 | ----- | ---------- | -------- | ---- | ----- |
@@ -94,7 +94,7 @@ This SpeedyBee F4 AIO board integrates the Bluetooth module, with SpeedyBee App,
 | 3     | SPI2       | MOSI     | PB15 |
 | 4     | SPI2       | CS       | PB10 |
 
-### 16Mbyte onboard flash
+## 16Mbyte onboard flash
 
 | Value | Identifier | function | pin | Notes |
 | ----- | ---------- | -------- | --- | ----- |

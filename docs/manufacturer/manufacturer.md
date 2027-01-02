@@ -1,11 +1,11 @@
 ---
-sidebar_position: 1
-sidebar_label: Manufacturer
+sidebar_position: 0
+sidebar_label: Overview
 ---
 
 # Welcome to the Manufacturer Section
 
-### Information for Manufacturers
+## Information for Manufacturers
 
 Betaflight is free, open-source flight control software for every kind of drone, and runs on hardware from many manufacturers. We work with those manufacturers so that they, and the pilots who fly their hardware, get the best out of Betaflight.
 

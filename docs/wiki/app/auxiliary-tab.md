@@ -14,7 +14,7 @@ when Ranges or Links are active.
 
 Multiple Ranges, Links can be matched, combined using boolean AND or OR operators to combine activation conditions for a Mode.
 
-### Mode Types
+## Mode Types
 
 | Option                   | Description                                                                                                                                              |
 | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |

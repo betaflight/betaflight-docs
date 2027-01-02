@@ -1,8 +1,8 @@
 # Community Presets
 
-### The below presets are _**by the community, for the community**_. You will see the BF version the preset is targeted toward and the pilot's name who published their recommended preset(s). We encourage community members to provide their own presets on this page. To do so, you simply need a Github account. Enjoy!
+## The below presets are _**by the community, for the community**_. You will see the BF version the preset is targeted toward and the pilot's name who published their recommended preset(s). We encourage community members to provide their own presets on this page. To do so, you simply need a Github account. Enjoy!
 
-### IMPORTANT: These settings are NOT provided or endorsed by the Betaflight project. They are examples that others have found helpful for their particular quad. THEY MAY NOT BE SUITABLE FOR YOUR QUAD! A better use might be to examine similar configurations to yours and get ideas on possible tuning directions rather than blindly copy/pasting someone else's settings. Always test carefully and safely.
+## IMPORTANT: These settings are NOT provided or endorsed by the Betaflight project. They are examples that others have found helpful for their particular quad. THEY MAY NOT BE SUITABLE FOR YOUR QUAD! A better use might be to examine similar configurations to yours and get ideas on possible tuning directions rather than blindly copy/pasting someone else's settings. Always test carefully and safely.
 
 To use, simply copy and paste the preset CLI commands into the CLI tab in the Betaflight App. After the paste, type "save" and hit [enter]. That will load the settings of the preset which you can see (mostly) through the Betaflight App tabs.
 
@@ -849,7 +849,7 @@ Running higher Yaw P gains is entirely possible, although sliders do not allow t
 
 ---
 
-#### Back to 4.0.x Defaults
+## Back to 4.0.x Defaults
 
 This will take your setup back to BF 4.0.x defaults
 
@@ -931,7 +931,7 @@ A clean build is when a spectrograph of the RAW gyro noise trace (Debug_Mode=Gyr
 
 ---
 
-#### Brushless Whoop Class (based on Mobula 7 w/ 2s)
+### Brushless Whoop Class (based on Mobula 7 w/ 2s)
 
 <details>
 <summary>
@@ -997,7 +997,7 @@ save
 
 ---
 
-#### 2" - 3" Quad - 11xx-12xx Motors
+### 2" - 3" Quad - 11xx-12xx Motors
 
 `(in coordination with George Hartmann)`
 
@@ -1051,7 +1051,7 @@ save
 
 ---
 
-#### 3" Quad - 14xx-15xx Motors
+### 3" Quad - 14xx-15xx Motors
 
 `(in coordination with George Hartmann)`
 
@@ -1103,7 +1103,7 @@ save
 
 </details>
 
-#### 5" Quad - Setpoint Tracker - Lower Cutoffs Filters (more filtering)
+### 5" Quad - Setpoint Tracker - Lower Cutoffs Filters (more filtering)
 
 For: 650g to 725g AUW Kwads | 1000 to 1100 deg/sec rates.
 
@@ -1176,7 +1176,7 @@ save
 
 ---
 
-#### 5" Quad - Setpoint Tracker - Higher Cutoffs Filters (less filtering)
+### 5" Quad - Setpoint Tracker - Higher Cutoffs Filters (less filtering)
 
 For: 650g to 725g AUW Kwads | 1000 to 1100 deg/sec rates.
 
@@ -1251,7 +1251,7 @@ save
 
 ---
 
-#### 6"/7" Quads
+### 6"/7" Quads
 
 <details>
 <summary>
@@ -1302,7 +1302,7 @@ save
 
 ---
 
-#### X-Class [IN PROGRESS!!!]
+### X-Class [IN PROGRESS!!!]
 
 <details>
 <summary>
@@ -1345,7 +1345,7 @@ save
 
 ---
 
-#### PID Tuning Preset
+### PID Tuning Preset
 
 <details>
 <summary>
@@ -1397,7 +1397,7 @@ save
 
 ## Pilot: RipperDrone
 
-#### 5" Quad (5s-6s)
+### 5" Quad (5s-6s)
 
 <details>
 <summary>
@@ -1434,21 +1434,21 @@ set d_min_pitch = 0
 
 ## Pilot: CUDA KEER
 
-#### [3" toothfairy with Emax RS1306b BF4.2](https://github.com/cudakeer808/betaflight/wiki/3%22-toothfairy-with-Emax-1306-4000kv-BF4.2)
+### [3" toothfairy with Emax RS1306b BF4.2](https://github.com/cudakeer808/betaflight/wiki/3%22-toothfairy-with-Emax-1306-4000kv-BF4.2)
 
-#### [Floss 2.1 hybrid with Hyperlite 2207 1922kv BF4.2 race rig](https://github.com/cudakeer808/betaflight/wiki/floss-2.1-2207-1922-BF4.2)
+### [Floss 2.1 hybrid with Hyperlite 2207 1922kv BF4.2 race rig](https://github.com/cudakeer808/betaflight/wiki/floss-2.1-2207-1922-BF4.2)
 
-#### [6" Floss 2.1 with Hyperlite 2207 1922kv BF4.0 race rig](https://github.com/cudakeer808/betaflight/wiki/floss-2.1-2207-1922-rpm_filter)
+### [6" Floss 2.1 with Hyperlite 2207 1922kv BF4.0 race rig](https://github.com/cudakeer808/betaflight/wiki/floss-2.1-2207-1922-rpm_filter)
 
-#### [5" Massive Droner with T-Motor F60pro II](https://github.com/cudakeer808/betaflight/wiki/Massive-Droner-2207-1750kv)
+### [5" Massive Droner with T-Motor F60pro II](https://github.com/cudakeer808/betaflight/wiki/Massive-Droner-2207-1750kv)
 
 ---
 
 ## Pilot: TehLlama
 
-#### 6" Neutron-R with BrotherHobby R6 2207 Race Rig
+### 6" Neutron-R with BrotherHobby R6 2207 Race Rig
 
-##### [Build Details](https://rotorbuilds.com/build/18676)
+#### [Build Details](https://rotorbuilds.com/build/18676)
 
 <details>
 <summary>
@@ -1511,7 +1511,7 @@ set yaw_srate = 60
 
 These are presets to apply to BF 4.0.x to get the defaults of an older versions of Betaflight. This WILL give you the same flight experience as an older release if that is what you like, but want the new features of BF 4.0.x.
 
-#### Revert to BF 3.5.X
+### Revert to BF 3.5.X
 
 <details>
 <summary>
@@ -1579,7 +1579,7 @@ save
 
 ---
 
-#### Revert to BF 3.4.X
+### Revert to BF 3.4.X
 
 <details>
 <summary>
@@ -1654,7 +1654,7 @@ save
 
 ---
 
-#### Revert to BF 3.2.x & 3.3.X (they were the same)
+### Revert to BF 3.2.x & 3.3.X (they were the same)
 
 <details>
 <summary>

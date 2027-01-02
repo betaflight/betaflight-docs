@@ -1,4 +1,4 @@
-# Blackbox Explorer MinMax Control
+# Blackbox Viewer MinMax Control
 
 The MinMax control feature can control curves scale and placement quickly and full.
 The current MinMax curves settings are showed at 'Configure graphs' dialog box in the "Minimum" and "Maximum" columns.
@@ -118,6 +118,6 @@ The all are centered.
 
 The MinMax values curves settings are stored in the workspace.
 ![image](/img/blackbox/min-max_14.jpg)
-The Blackbox explorer has two preinstalled workspaces inside.
+The Blackbox Viewer in the Betaflight App has two preinstalled workspaces.
 You can select it from menu by press Shift+W keys.
 ![image](/img/blackbox/min-max_15.jpg)

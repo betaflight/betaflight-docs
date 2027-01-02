@@ -10,7 +10,7 @@ https://github.com/MJ666/Flight-Controllers
 
 This targets supports various variants of brushed and brushless flight controllers. All published designs are flight tested by various people. The intention here is to make these flight controllers available and enable skilled users and in some cases RC vendors to build them.
 
-### General hardware specifications
+## General hardware specifications
 
 - STM32F405RGT6 MCU (ALIENFLIGHTF4)
 - MPU6050/6500/9250/ICM-20602 accelerometer/gyro(/mag) sensor unit
@@ -43,7 +43,7 @@ set serialrx_provider = 1   (0 for 1024bit, 1 for 2048bit)
 set spektrum_sat_bind = 5
 ```
 
-### This receiver is based on the uSky and OpenSky projects. http://www.fishpepper.de
+## This receiver is based on the uSky and OpenSky projects. http://www.fishpepper.de
 
 For more detail of the different bind modes please refer the CleanFlight Spektrum Bind document.
 
@@ -51,11 +51,11 @@ Deltang receivers in serial mode will work like any other Spektrum satellite com
 
 The pin layout for the AlienFlight F1 is very similar to NAZE32 or the related clones (MW32, Flip32, etc.). The pin layout for the AlienFlight F3 is similar to Sparky. The new AlienFlightF3 V2 design have the sensor connected via SPI and some slightly different pin layout. All AlienFlight F3 flight controllers running the same firmware which takes care on the differences with a hardware detection. The AlienFlight F4 and F7 have their individual pin layouts and are independent designs.
 
-### OpenSky receiver with telemetry is enabled by default if present on the board.
+## OpenSky receiver with telemetry is enabled by default if present on the board.
 
 The AlienFlight firmware will be built as target ALIENFLIGHTF1, ALIENFLIGHTF3, ALIENFLIGHTF4 or ALIENFLIGHTNGF7. The firmware image will come with alternative default settings which will give the user a plug and play experience. There is no computer needed to get this into the air with a small Quadcopter. A preconfigured custom mixer for an Octocopter is part of the default settings to allow clean straight wiring with the AlienFlight. The mixer can be activated with "mixer custom" in the CLI. To use the AlienFlight controller in a Hexa- or Octocopter or to do some more tuning additional configuration changes can be done as usual in the CLI or the Betaflight App.
 
-### Flashing the firmware
+## Flashing the firmware
 
 The firmware can be updated with the Betaflight App as for any other target. All AlienFlight boards have a boot jumper which need to be closed for initial flashing or for recovery from a broken firmware.
 

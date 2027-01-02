@@ -6,11 +6,11 @@ An OSD Profile is a screen or page of OSD elements. Three OSD Profiles are suppo
 
 Currently (Configurator 10.4.0) OSD Profiles can only be configured via the CLI. Layout your OSD using the configurator and save. Elements in the same position but on different profiles will overlap in the configurator at this stage. OSD Profiles can either be selected via an adjustment range (Adjustments tab, after enabling Expert Mode) or by setting the osd_profile parameter with the set command in the CLI. The selected OSD Profile can either be controlled from a switch on your radio or you can configure different profiles and select the one you want by using the `set osd_profile=2` command in the CLI and saving.
 
-###### OSD Configuration
+### OSD Configuration
 
 1. Configure your OSD via the OSD tab in the configurator, i.e. element layout, font etc. as before.
 
-###### OPTION 1: Configure an adjustment range to change OSD Profile from your radio
+### OPTION 1: Configure an adjustment range to change OSD Profile from your radio
 
 1. Turn on Expert mode - see top right of configurator screen "Enable Expert Mode".
 2. The OSD Profile selection is performed using an adjustment configured via the Adjustments tab.
@@ -24,14 +24,14 @@ Currently (Configurator 10.4.0) OSD Profiles can only be configured via the CLI.
 4. Copy the adjrange configured in step 2. above and paste it in the command window. Change the '1' following the range of the channel to '29' and press enter. Type `save` and press enter. The configured adjrange will now be saved and the FC will reboot.
 5. Configure the AUX channel on your radio. When this channel is changed the selected OSD Profile will change displaying all the elements configured for the selected profile. Note that elements are assigned to profile 1 by default. To revert back to not using OSD Profiles, go to the CLI and select and type `set osd_profile=1` press enter, followed by `save` and enter. Keep in mind that elements configured to be only visible on profile 2 and 3 will need to reconfigured and will not be visible on profile 1.
 
-###### OPTION 2: Use the CLI to select an OSD Profile (i.e. not selecting the OSD Profile with your radio)
+### OPTION 2: Use the CLI to select an OSD Profile (i.e. not selecting the OSD Profile with your radio)
 
 1. Open the CLI.
 2. Type `get osd_profile` followed by enter to display the currently selected profile.
 3. Type `set osd_profile=x` where x is the profile number 1,2 or 3 and press enter.
 4. Type `save` followed by enter to save the selected profile.
 
-###### CONFIGURE OSD PROFILES
+### CONFIGURE OSD PROFILES
 
 The steps below are only required if using The Configurator 10.4.0 or earlier.
 
@@ -45,7 +45,7 @@ The steps below are only required if using The Configurator 10.4.0 or earlier.
 
 4. Repeat steps 2 & 3 for every element to be configured.
 
-###### OSD PROFILE CONFIG VALUES
+### OSD PROFILE CONFIG VALUES
 
 The OSD Profile config is stored in the higher order bits, bits 11, 12 & 13 of an OSD element, eg. osd_vbat_pos. This means the initial value, after being configured in the OSD tab needs to be adjusted to add the OSD Profile configuration of the element. To calculate the new value, take the current (initially configured value) of the OSD element and convert it to HEX. Determine which OSD Profiles this element should be visible on and select the corresponding HEX value from the table below. Perform an OR operation between the initial OSD element value (in HEX) and the HEX value from the table. Convert the result to decimal and set the OSD element to this value using the `set` command in the CLI.
 

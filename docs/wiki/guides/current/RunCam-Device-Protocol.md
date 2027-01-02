@@ -144,11 +144,23 @@ Depending on the device some shortcut keys are also supported. For example keepi
 
 #### List of confirmed compatible cameras
 
-| Swift series       | Compatible |     | Eagle series  | Compatible |     | Sparrow series | Compatible |     | Owl series | Compatible |     | Sky series | Compatible |     | Nano | Compatible |
-| ------------------ | ---------- | --- | ------------- | ---------- | --- | -------------- | ---------- | --- | ---------- | ---------- | --- | ---------- | ---------- | --- | ---- | ---------- |
-| Swift 2            | Yes        |     | Micro Eagle   | Yes        |     | Sparrow        | Yes        |     | Owl 2      | Yes        |     | SKYPLUS    | Yes        |     | Nano | No         |
-| Micro Swift 2      | Yes        |     | Eagle 2 Pro   | Yes        |     | Micro Sparrow  | Yes        |     | Owl        | No         |     | SKY        | Yes        |     |      |            |
-| Swift 2 Rotor Riot | Yes        |     | Night Eagle 2 | Yes        |     |                |            |     |            |            |     |
-| Micro Swift        | Yes        |     | Eagle 2       | Yes        |     |                |            |     |            |            |     |
-| Swift Mini 2       | Yes        |     | Eagle         | No         |     |                |            |     |            |            |
-| Swift Mini         | Yes        |     |               |            |     |                |            |     |
+| Series  | Camera             | Compatible |
+| ------- | ------------------ | ---------- |
+| Swift   | Swift 2            | Yes        |
+| Swift   | Micro Swift 2      | Yes        |
+| Swift   | Swift 2 Rotor Riot | Yes        |
+| Swift   | Micro Swift        | Yes        |
+| Swift   | Swift Mini 2       | Yes        |
+| Swift   | Swift Mini         | Yes        |
+| Eagle   | Micro Eagle        | Yes        |
+| Eagle   | Eagle 2 Pro        | Yes        |
+| Eagle   | Night Eagle 2      | Yes        |
+| Eagle   | Eagle 2            | Yes        |
+| Eagle   | Eagle              | No         |
+| Sparrow | Sparrow            | Yes        |
+| Sparrow | Micro Sparrow      | Yes        |
+| Owl     | Owl 2              | Yes        |
+| Owl     | Owl                | No         |
+| Sky     | SKYPLUS            | Yes        |
+| Sky     | SKY                | Yes        |
+| Nano    | Nano               | No         |

@@ -30,7 +30,7 @@ Betaflight has 2 different goals.
 
 2) from scientific point of view it is good to keep improving and introduce new features where those who like to experiment can play with ans give valuable feedback. These are mostly burried in the cli
 
-### Betaflight 3.0.1 (3.0 patch 1)
+## Betaflight 3.0.1 (3.0 patch 1)
 
 - Finalized OSD Code. (More OSD configuration options)
 - Changed Relaxation Parameter to act as transition (Helps better against bounce backs on higher rates with high setpoint weight). Config's two sliders are now Dterm Setpoint and Dterm Transition. See addition to the 2DOF PIDC description.
@@ -42,7 +42,7 @@ Betaflight has 2 different goals.
 
 ## Betaflight 3.0.0-RC14 (F4 Support)
 
-#### Final Release
+### Final Release
 
 This is really a major release. The full detailed change list can be found in the commit history.
 [https://github.com/betaflight/betaflight/commits/master]
@@ -540,7 +540,7 @@ Set dterm setpoint to 0 and no bounce back at all. Gonna try to go higher on P o
 
 ## Discussions on using the New configurator
 
-#### There are ? marks next to many of the setting Fields. Mouse Over these for a short Explanation of what they do.
+### There are ? marks next to many of the setting Fields. Mouse Over these for a short Explanation of what they do.
 
 - measurement and error is now the d term slider thingy.
 all the way to the right is error, all the way to the left is measurement. can vary.

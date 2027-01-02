@@ -1,4 +1,4 @@
-### Note for Serial RX configuration (v3.3.0 and later)
+## Note for Serial RX configuration (v3.3.0 and later)
 
 FF*PIKOBLX target explicitly sets `serialrx_inverted` to `ON` as target default value to accommodate Furious FPV's non-standard non-inverting SBUS receiver. This setting \_inverts* the protocol standard of _inverted_ signal and bring it to _non-inverting_ state.
 

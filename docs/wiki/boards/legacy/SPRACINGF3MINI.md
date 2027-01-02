@@ -51,7 +51,7 @@ Full pinout details are available in the manual, here:
 
 http://seriouslypro.com/spracingf3mini#manual
 
-#### Main Section
+### Main Section
 
 The main section is the square part of the board with the 30.5mm mounting holes.
 

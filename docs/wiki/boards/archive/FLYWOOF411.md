@@ -12,28 +12,28 @@ This board use the STM32F411CEU6 microcontroller and have the following features
 - Supports I2C device extend(baro/compass/OLED etc)
 - Supports GPS
 
-### All uarts have pad on board
+## All uarts have pad on board
 
 | Value | Identifier | RX  | TX  | Notes                          |
 | ----- | ---------- | --- | --- | ------------------------------ |
 | 1     | USART1     | PB7 | PB6 | FOR SBUS IN(inverter build in) |
 | 2     | USART2     | PA3 | PA2 | FOR VTX SM/IRC ETC             |
 
-### I2C with GPS port together.Use for BARO or compass etc
+## I2C with GPS port together.Use for BARO or compass etc
 
 | Value | Identifier | function | pin | Notes           |
 | ----- | ---------- | -------- | --- | --------------- |
 | 1     | I2C1       | SDA      | PB9 | with GPS outlet |
 | 2     | I2C1       | SCL      | PB8 | with GPS outlet |
 
-### Buzzer/LED output
+## Buzzer/LED output
 
 | Value | Identifier | function | pin  | Notes |
 | ----- | ---------- | -------- | ---- | ----- |
 | 1     | LED0       | LED      | PC13 |
 | 2     | BEEPER     | BEE      | PC14 |
 
-### VBAT input with 1/10 divider ratio,Current signal input,Analog/digit RSSI input
+## VBAT input with 1/10 divider ratio,Current signal input,Analog/digit RSSI input
 
 | Value | Identifier | function | pin | Notes        |
 | ----- | ---------- | -------- | --- | ------------ |
@@ -41,7 +41,7 @@ This board use the STM32F411CEU6 microcontroller and have the following features
 | 2     | ADC1       | CURR     | PA1 | DMA2_Stream0 |
 | 3     | ADC1       | RSSI     | PB1 | DMA2_Stream0 |
 
-### 8 Outputs, 1 PPM input
+## 8 Outputs, 1 PPM input
 
 | Value | Identifier | function | pin  | Notes        |
 | ----- | ---------- | -------- | ---- | ------------ |
@@ -56,7 +56,7 @@ This board use the STM32F411CEU6 microcontroller and have the following features
 | 9     | TIM2_CH3   | CAM_C    | PB10 | DMA1_Stream1 |
 | 10    | TIM2_CH4   | LED      | PB11 | DMA1_Stream6 |
 
-### Gyro & ACC ICM20689
+## Gyro & ACC ICM20689
 
 | Value | Identifier | function | pin | Notes |
 | ----- | ---------- | -------- | --- | ----- |
@@ -65,7 +65,7 @@ This board use the STM32F411CEU6 microcontroller and have the following features
 | 3     | SPI1       | MOSI     | PA7 |
 | 4     | SPI1       | CS       | PA4 |
 
-### OSD MAX7456
+## OSD MAX7456
 
 | Value | Identifier | function | pin  | Notes |
 | ----- | ---------- | -------- | ---- | ----- |
@@ -74,7 +74,7 @@ This board use the STM32F411CEU6 microcontroller and have the following features
 | 3     | SPI3       | MOSI     | PB15 |
 | 4     | SPI3       | CS       | PB12 |
 
-### 16Mbyte flash
+## 16Mbyte flash
 
 | Value | Identifier | function | pin  | Notes |
 | ----- | ---------- | -------- | ---- | ----- |
@@ -83,7 +83,7 @@ This board use the STM32F411CEU6 microcontroller and have the following features
 | 3     | SPI3       | MOSI     | PB15 |
 | 4     | SPI3       | CS       | PB2  |
 
-### SWD
+## SWD
 
 | Pin | Function | Notes |
 | --- | -------- | ----- |

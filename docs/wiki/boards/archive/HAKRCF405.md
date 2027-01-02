@@ -1,6 +1,6 @@
 # HAKRCF405
 
-### Hardware and Features
+## Hardware and Features
 
 - STM32CubeMX
 - MCU STM32F405RGT6
