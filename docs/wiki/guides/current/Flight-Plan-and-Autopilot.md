@@ -46,7 +46,7 @@ The SITL target has the flight plan in its default build.
 
 You can make a flight plan in three ways:
 
-- **Betaflight App.** Use the [Flight Plan tab](/docs/wiki/app/flight-plan-tab). Click the map to add waypoints, then click **Save**.
+- **Betaflight App.** Use the [Flight Plan tab](/docs/wiki/app/flight-plan-tab). Click the map to add waypoints, then click **Save to FC (USB/MSP)**. With a MAVLink link, you can also upload the plan from this tab.
 - **CLI.** Use the `waypoint` command. Refer to [The waypoint Command](#the-waypoint-command).
 - **MAVLink.** Upload a mission from QGroundControl. Refer to [MAVLink Missions](#mavlink-missions).
 
@@ -65,16 +65,17 @@ On a wing, the altitude of a `LAND` waypoint is the ground elevation at the touc
 
 ## Waypoint Types
 
-| Type         | App name        | Multirotor                                                                                                                                                                                                   | Wing                                                                                                                                                                                                             |
-| ------------ | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `FLYOVER`    | Fly Over        | Flies to the point. If the waypoint is in the middle of the plan and its duration is 0, the aircraft flies through it and does not stop. It turns when it is in `ap_waypoint_arrival_radius` (maximum 12 m). | Flies along the line to the point. It turns when it is level with the point or in `ap_waypoint_arrival_radius`.                                                                                                  |
-| `FLYBY`      | Fly By          | Same as `FLYOVER`, but the aircraft starts the turn farther from the point. This distance increases with the corner speed, to a maximum of 12 m. This gives a smoother corner.                               | Same as `FLYOVER`, but the wing starts the turn before the point. The distance increases with the turn angle. This gives a smoother corner.                                                                      |
-| `HOLD`       | Fly Hold        | Flies to the point and stops. It holds there for the duration, then it continues. Arrival uses `ap_waypoint_hold_radius` and the altitude.                                                                   | Flies a circle (a loiter) around the point for the duration, then it continues. The radius is `ap_wing_loiter_radius`. The direction is `ap_wing_loiter_direction`. The wing climbs or descends to the altitude. |
-| `LAND`       | Land            | Flies to the point, waits for the duration, then descends. When it detects touchdown, it disarms.                                                                                                            | Flies to the point, waits for the duration, then lands with a circuit. Refer to [Wing Landing](#wing-landing). When it detects touchdown, it disarms.                                                            |
-| `TAKEOFF`    | Take Off        | Climbs in place to the waypoint altitude. The aircraft ignores the latitude and longitude. After the climb, it waits for the duration.                                                                       | Flies a straight line on its current course, with a maximum bank of 15 degrees, and climbs to the waypoint altitude. It ignores the latitude and longitude. After the climb, it loiters for the duration.        |
-| `ALT_CHANGE` | Change Altitude | Modifier. The next waypoint with a position uses this altitude, not its own altitude.                                                                                                                        | Same as multirotor.                                                                                                                                                                                              |
-| `DELAY`      | Delay           | Modifier. The aircraft flies the next leg more slowly, so that the leg takes approximately the duration. It does not stop and wait.                                                                          | Modifier. If the wing gets to the next waypoint before the duration ends, it loiters there until the duration ends.                                                                                              |
-| `YAW_RATE`   | Yaw Rate Cap    | Modifier. Sets the maximum yaw rate. The speed field holds the rate in degrees per second.                                                                                                                   | No effect.                                                                                                                                                                                                       |
+| Type         | App name         | Multirotor                                                                                                                                                                                                   | Wing                                                                                                                                                                                                             |
+| ------------ | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `FLYOVER`    | Fly Over         | Flies to the point. If the waypoint is in the middle of the plan and its duration is 0, the aircraft flies through it and does not stop. It turns when it is in `ap_waypoint_arrival_radius` (maximum 12 m). | Flies along the line to the point. It turns when it is level with the point or in `ap_waypoint_arrival_radius`.                                                                                                  |
+| `FLYBY`      | Fly By           | Same as `FLYOVER`, but the aircraft starts the turn farther from the point. This distance increases with the corner speed, to a maximum of 12 m. This gives a smoother corner.                               | Same as `FLYOVER`, but the wing starts the turn before the point. The distance increases with the turn angle. This gives a smoother corner.                                                                      |
+| `HOLD`       | Fly Hold         | Flies to the point and stops. It holds there for the duration, then it continues. Arrival uses `ap_waypoint_hold_radius` and the altitude.                                                                   | Flies a circle (a loiter) around the point for the duration, then it continues. The radius is `ap_wing_loiter_radius`. The direction is `ap_wing_loiter_direction`. The wing climbs or descends to the altitude. |
+| `LAND`       | Land             | Flies to the point, waits for the duration, then descends. When it detects touchdown, it disarms.                                                                                                            | Flies to the point, waits for the duration, then lands with a circuit. Refer to [Wing Landing](#wing-landing). When it detects touchdown, it disarms.                                                            |
+| `TAKEOFF`    | Take Off         | Climbs in place to the waypoint altitude. The aircraft ignores the latitude and longitude. After the climb, it waits for the duration.                                                                       | Flies a straight line on its current course, with a maximum bank of 15 degrees, and climbs to the waypoint altitude. It ignores the latitude and longitude. After the climb, it loiters for the duration.        |
+| `ALT_CHANGE` | Change Altitude  | Modifier. The next waypoint with a position uses this altitude, not its own altitude.                                                                                                                        | Same as multirotor.                                                                                                                                                                                              |
+| `DELAY`      | Delay            | Modifier. The aircraft flies the next leg more slowly, so that the leg takes approximately the duration. It does not stop and wait.                                                                          | Modifier. If the wing gets to the next waypoint before the duration ends, it loiters there until the duration ends.                                                                                              |
+| `YAW_RATE`   | Yaw Rate Cap     | Modifier. Sets the maximum yaw rate. The speed field holds the rate in degrees per second.                                                                                                                   | No effect.                                                                                                                                                                                                       |
+| `RTL`        | Return to Launch | Firmware 2027.6 or later. Flies home and lands, the same as the RTL mode. Then the mission is complete. It has no position.                                                                                  | Firmware 2027.6 or later. Flies home and lands with a circuit. Then the mission is complete. It has no position.                                                                                                 |
 
 A modifier has no position. The aircraft does not fly to it. The map in the Betaflight App does not show modifiers.
 
@@ -82,7 +83,7 @@ For all types, a duration of 0 on a `HOLD` gives no hold. The aircraft continues
 
 A `LAND` waypoint always ends the mission.
 
-On a multirotor, if the last waypoint with a position is `FLYOVER` or `FLYBY`, the aircraft stops on that point. On a multirotor or a wing, if a `FLYOVER` or `FLYBY` waypoint has a duration more than 0, the aircraft holds on that point for the duration.
+On a multirotor, if the last waypoint with a position is `FLYOVER` or `FLYBY`, the aircraft stops on that point. On a multirotor or a wing, if a `FLYOVER` or `FLYBY` waypoint has a duration more than 0, the aircraft holds on that point for the duration. Firmware 2026.6 does not hold on these points.
 
 ### Hold Patterns
 
@@ -116,7 +117,7 @@ On a wing, the CLI does not show `ap_landing_descent_rate`. To change the descen
 
 :::caution
 
-When you click **Save** in the Flight Plan tab, the Betaflight App sets the vertical rate of all waypoints to 0 and the yaw of all waypoints to `DEFAULT`. If you use these values, set them with the CLI after you save in the app.
+The Flight Plan tab of the Betaflight App cannot change the vertical rate and the yaw of a waypoint. Set them with the CLI. A plan that the app loads over USB/MSP keeps these values. A mission that the app reads over MAVLink does not have them, and they are lost if you then save that plan.
 
 :::
 
@@ -150,11 +151,12 @@ If one of these conditions becomes false, the autopilot disengages. The AUTOPILO
 - If you move the yaw stick more than `ap_stick_deadband`, you control the yaw.
 - When the mission is complete or stopped, the sticks operate as in position hold.
 
-To get full control, set the AUTOPILOT switch to off. If you set the switch to on again, the mission starts again at waypoint 1.
+To get full control, set the AUTOPILOT switch to off. If you set the switch to on again, the mission continues from the waypoint where it stopped. In firmware 2026.6 and 2026.12, it starts again at waypoint 1.
 
 ### End of a Multirotor Mission
 
 - If the last waypoint is `LAND`, the aircraft lands and disarms.
+- If the last waypoint is `RTL` (firmware 2027.6 or later), the aircraft flies home, lands and disarms.
 - If not, the aircraft holds position at the last waypoint. The OSD shows `WP COMPLETE`.
 
 ## Fly a Mission on a Wing
@@ -188,11 +190,12 @@ You can also fly the wing manually and then set the AUTOPILOT switch to on. The 
 - The autopilot ignores the pitch and throttle sticks while it flies a leg.
 - On the final approach of a landing, move the roll or pitch stick more than 30% to go around.
 
-To get full control, set the AUTOPILOT switch to off. If you set the switch to on again, the mission starts again at waypoint 1.
+To get full control, set the AUTOPILOT switch to off. If you set the switch to on again, the mission continues from the waypoint where it stopped. In firmware 2026.6 and 2026.12, it starts again at waypoint 1.
 
 ### End of a Wing Mission
 
 - If the last waypoint is `LAND`, the wing lands and disarms.
+- If the last waypoint is `RTL` (firmware 2027.6 or later), the wing flies home, lands and disarms.
 - If not, the wing loiters around the last waypoint. The OSD shows `WP COMPLETE`.
 
 ## Wing Landing
@@ -253,7 +256,7 @@ After a stop, set the AUTOPILOT switch to off to get control.
 
 ### Geofence
 
-Set `ap_max_distance_from_home` to the maximum distance from home, in metres. A value of 0 turns the geofence off. The geofence needs a home position. It operates only in flight.
+Set `ap_max_distance_from_home` to the maximum distance from home, in metres. A value of 0 turns the geofence off. The geofence needs a home position. It operates only while a mission flies. It does not operate in guided flight from a ground station.
 
 When the aircraft goes too far, `ap_geofence_action` sets what it does. The default is `LAND` on a multirotor and `RTH` on a wing.
 
@@ -310,17 +313,17 @@ waypoint remove <idx>
 waypoint clear
 ```
 
-| Argument     | Unit and values                                                                        |
-| ------------ | -------------------------------------------------------------------------------------- |
-| `idx`        | Index, starting at 0. `insert` moves the next waypoints up. `remove` moves them down.  |
-| `lat`, `lon` | Decimal degrees, up to 7 decimal places.                                               |
-| `alt`        | Centimetres AMSL. For example, `39800` is 398 m AMSL.                                  |
-| `spd`        | cm/s. 0 uses `ap_max_velocity`. For `YAW_RATE`, degrees per second. A wing ignores it. |
-| `type`       | `FLYOVER`, `FLYBY`, `HOLD`, `LAND`, `TAKEOFF`, `ALT_CHANGE`, `DELAY`, `YAW_RATE`.      |
-| `dur`        | Deciseconds. For example, `200` is 20 seconds.                                         |
-| `pat`        | `NONE`, `ORBIT`, `FIGURE8`. A wing ignores it.                                         |
-| `vrate`      | Optional. cm/s. 0 uses the default.                                                    |
-| `yaw`        | Optional. `DEFAULT`, `FACE_TARGET`, `FACE_NEXT`, `HOLD`. A wing ignores it.            |
+| Argument     | Unit and values                                                                                                     |
+| ------------ | ------------------------------------------------------------------------------------------------------------------- |
+| `idx`        | Index, starting at 0. `insert` moves the next waypoints up. `remove` moves them down.                               |
+| `lat`, `lon` | Decimal degrees, up to 7 decimal places.                                                                            |
+| `alt`        | Centimetres AMSL. For example, `39800` is 398 m AMSL.                                                               |
+| `spd`        | cm/s. 0 uses `ap_max_velocity`. For `YAW_RATE`, degrees per second. A wing ignores it.                              |
+| `type`       | `FLYOVER`, `FLYBY`, `HOLD`, `LAND`, `TAKEOFF`, `ALT_CHANGE`, `DELAY`, `YAW_RATE`, `RTL` (firmware 2027.6 or later). |
+| `dur`        | Deciseconds. For example, `200` is 20 seconds.                                                                      |
+| `pat`        | `NONE`, `ORBIT`, `FIGURE8`. A wing ignores it.                                                                      |
+| `vrate`      | Optional. cm/s. 0 uses the default.                                                                                 |
+| `yaw`        | Optional. `DEFAULT`, `FACE_TARGET`, `FACE_NEXT`, `HOLD`. A wing ignores it.                                         |
 
 The changes stay in memory until you type `save`. `diff` and `dump` show the flight plan under `# waypoint`. They start with `waypoint clear`, so when you paste a diff, it replaces the flight plan.
 
@@ -554,21 +557,36 @@ The Blackbox Viewer in the Betaflight App shows these names. Other debug modes f
 
 ## MAVLink Missions
 
-If the build has MAVLink telemetry, QGroundControl can upload and download the flight plan. The flight controller saves an uploaded plan. You cannot upload a plan while the AUTOPILOT mode is on.
+If the build has MAVLink telemetry, QGroundControl can upload and download the flight plan. The flight controller saves an uploaded plan.
 
-| MAVLink command                                  | Waypoint type                      |
-| ------------------------------------------------ | ---------------------------------- |
-| `NAV_WAYPOINT`, `NAV_SPLINE_WAYPOINT`            | `FLYBY` (param 1 is the hold time) |
-| `NAV_LOITER_TIME`, `NAV_LOITER_TO_ALT`           | `HOLD`                             |
-| `NAV_LOITER_TURNS`                               | `HOLD` with `ORBIT`                |
-| `NAV_LOITER_UNLIM`                               | `HOLD` with the maximum duration   |
-| `NAV_LAND`, `NAV_VTOL_LAND`, `NAV_PAYLOAD_PLACE` | `LAND`                             |
-| `NAV_TAKEOFF`, `NAV_VTOL_TAKEOFF`                | `TAKEOFF`                          |
-| `NAV_CONTINUE_AND_CHANGE_ALT`                    | `ALT_CHANGE`                       |
-| `NAV_DELAY`                                      | `DELAY`                            |
-| `SET_YAW_SPEED`                                  | `YAW_RATE`                         |
+The table and the upload rules below are for firmware 2027.6 or later. You cannot upload a plan while the aircraft flies the mission. Pause the mission first. If the aircraft is armed, the flight controller saves the plan after you disarm. If the power stops before that, the new plan is lost.
 
-The flight controller does not accept `NAV_RETURN_TO_LAUNCH`. It does not use geofence items. Refer to [MAVLink and ELRS](/docs/wiki/guides/current/MAVLinkELRS).
+After an upload to a paused mission, the new plan does not start by itself, and a continue command does not work. To start the new plan from its first item, send the mission start command or select the Autopilot mode from the ground station. If you paused the mission with the AUTOPILOT switch, you can also set the switch to on.
+
+| MAVLink command                                  | Waypoint type                                                        |
+| ------------------------------------------------ | -------------------------------------------------------------------- |
+| `NAV_WAYPOINT`                                   | `FLYOVER`, or `FLYBY` if param 3 is not 0. Param 1 is the hold time. |
+| `NAV_SPLINE_WAYPOINT`                            | `FLYBY`. Param 1 is the hold time.                                   |
+| `NAV_LOITER_TIME`, `NAV_LOITER_TO_ALT`           | `HOLD`                                                               |
+| `NAV_LOITER_TURNS`                               | `HOLD` with `ORBIT`                                                  |
+| `NAV_LOITER_UNLIM`                               | `HOLD` with the maximum duration                                     |
+| `NAV_LAND`, `NAV_VTOL_LAND`, `NAV_PAYLOAD_PLACE` | `LAND`                                                               |
+| `NAV_TAKEOFF`, `NAV_VTOL_TAKEOFF`                | `TAKEOFF`                                                            |
+| `NAV_CONTINUE_AND_CHANGE_ALT`                    | `ALT_CHANGE`                                                         |
+| `NAV_DELAY`                                      | `DELAY`                                                              |
+| `NAV_RETURN_TO_LAUNCH`                           | `RTL`                                                                |
+| `DO_CHANGE_SPEED`                                | No waypoint. Sets the speed of the waypoints after it.               |
+
+Firmware 2026.6 and 2026.12 are different:
+
+- They do not have the `RTL` waypoint type. Firmware 2026.12 refuses a mission that contains `NAV_RETURN_TO_LAUNCH`. Firmware 2026.6 accepts this command only as the last item, and then ignores it: the aircraft does not fly home.
+- `NAV_WAYPOINT` is always `FLYBY`. Firmware 2026.6 does not hold at a `FLYBY` waypoint, and ignores the hold time.
+- They accept `NAV_SET_YAW_SPEED` as `YAW_RATE`. Firmware 2027.6 refuses a mission that contains it.
+- They refuse a mission that contains `DO_CHANGE_SPEED`.
+- You cannot upload a plan while the AUTOPILOT mode is on.
+- Firmware 2026.6 refuses a geofence upload.
+
+The flight controller accepts a geofence upload, but does not save it and does not use it. Use `ap_max_distance_from_home` instead. Refer to [Geofence](#geofence). Refer to [MAVLink and ELRS](/docs/wiki/guides/current/MAVLinkELRS).
 
 ## Test in Simulation
 
